@@ -1,0 +1,12 @@
+/* Frame for component demos (demo.html / example-N.html). Not part of any component. */
+html, body { margin: 0; }
+body.gc-demo {
+  font-family: var(--gc-font, system-ui, sans-serif);
+  color: var(--gc-color-text, #1d2320);
+  background: var(--gc-color-bg, #fbfaf7);
+  line-height: 1.5;
+}
+.gc-demo--centered .gc-demo-stage { min-height: 100vh; box-sizing: border-box; display: grid; place-items: center; padding: 24px; }
+.gc-demo--padded .gc-demo-stage { box-sizing: border-box; padding: 24px; }
+.gc-demo--fullscreen .gc-demo-stage { min-height: 100vh; }
+.gc-demo--example .gc-demo-stage { box-sizing: border-box; padding: 24px; display: flow-root; }

@@ -1,0 +1,34 @@
+.gc-field { display: grid; gap: var(--gc-space-1); font-family: var(--gc-font); }
+.gc-field__label { font-size: var(--gc-text-sm); font-weight: var(--gc-weight-medium); color: var(--gc-color-text); }
+.gc-field__required { color: var(--gc-color-danger); }
+.gc-field__optional { font-weight: 400; color: var(--gc-color-text-muted); }
+
+.gc-field__input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 42px;
+  padding: 0 var(--gc-space-3);
+  border: 1px solid var(--gc-color-border-strong);
+  border-radius: var(--gc-radius);
+  background: var(--gc-color-surface);
+  color: var(--gc-color-text);
+  font: var(--gc-text-md) / 1.4 var(--gc-font);
+  transition: border-color var(--gc-duration) var(--gc-ease), box-shadow var(--gc-duration) var(--gc-ease);
+}
+.gc-field__input::placeholder { color: var(--gc-color-text-muted); opacity: .75; }
+.gc-field__input:hover { border-color: var(--gc-color-text-muted); }
+.gc-field__input:focus { outline: none; border-color: var(--gc-color-accent); box-shadow: var(--gc-focus-ring); }
+.gc-field__input:disabled { background: var(--gc-color-sunken); color: var(--gc-color-text-muted); cursor: not-allowed; }
+
+.gc-field__input[aria-invalid="true"] { border-color: var(--gc-color-danger); border-width: 2px; padding-left: calc(var(--gc-space-3) - 1px); }
+.gc-field__input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px var(--gc-color-danger-soft); }
+
+.gc-field__hint,
+.gc-field__error { margin: 0; font-size: var(--gc-text-sm); }
+.gc-field__hint { color: var(--gc-color-text-muted); }
+.gc-field__error { color: var(--gc-color-danger); display: flex; gap: var(--gc-space-1); }
+.gc-field__error::before { content: "!"; flex: none; display: inline-grid; place-items: center; width: 1.2em; height: 1.2em; margin-top: .1em; border-radius: 50%; background: var(--gc-color-danger); color: #fff; font-size: .75em; font-weight: 700; }
+
+.gc-field__control { position: relative; }
+.gc-field__icon { position: absolute; left: var(--gc-space-3); top: 50%; width: 18px; height: 18px; transform: translateY(-50%); fill: none; stroke: var(--gc-color-text-muted); stroke-width: 1.8; stroke-linecap: round; pointer-events: none; }
+.gc-field__control .gc-field__input { padding-left: calc(var(--gc-space-3) + 26px); }

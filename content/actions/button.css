@@ -1,0 +1,63 @@
+.gc-button {
+  --_bg: var(--gc-color-accent);
+  --_bg-hover: var(--gc-color-accent-hover);
+  --_fg: var(--gc-color-accent-contrast);
+  --_border: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gc-space-2);
+  min-height: 40px;
+  padding: 0 var(--gc-space-4);
+  border: 1px solid var(--_border);
+  border-radius: var(--gc-radius);
+  background: var(--_bg);
+  color: var(--_fg);
+  font: var(--gc-weight-medium) var(--gc-text-sm) / 1 var(--gc-font);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--gc-duration) var(--gc-ease), border-color var(--gc-duration) var(--gc-ease), box-shadow var(--gc-duration) var(--gc-ease);
+}
+.gc-button:hover { background: var(--_bg-hover); }
+.gc-button:focus-visible { outline: none; box-shadow: var(--gc-focus-ring); }
+.gc-button:active { transform: translateY(1px); }
+
+.gc-button--secondary {
+  --_bg: var(--gc-color-surface);
+  --_bg-hover: var(--gc-color-sunken);
+  --_fg: var(--gc-color-text);
+  --_border: var(--gc-color-border-strong);
+}
+.gc-button--ghost {
+  --_bg: transparent;
+  --_bg-hover: var(--gc-color-accent-soft);
+  --_fg: var(--gc-color-accent);
+}
+.gc-button--danger {
+  --_bg: var(--gc-color-danger);
+  --_bg-hover: var(--gc-color-danger-hover);
+  --_fg: #fff;
+}
+
+.gc-button--sm { min-height: 32px; padding: 0 var(--gc-space-3); font-size: var(--gc-text-xs); border-radius: var(--gc-radius-sm); }
+.gc-button--lg { min-height: 48px; padding: 0 var(--gc-space-5); font-size: var(--gc-text-md); }
+
+.gc-button__icon { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+.gc-button:disabled,
+.gc-button[aria-disabled="true"] { opacity: .5; cursor: not-allowed; transform: none; }
+.gc-button:disabled:hover { background: var(--_bg); }
+
+.gc-button[aria-busy="true"]::before {
+  content: "";
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: gc-button-spin .7s linear infinite;
+}
+.gc-button[aria-busy="true"] { opacity: .8; }
+@keyframes gc-button-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .gc-button[aria-busy="true"]::before { animation-duration: 2s; } }

@@ -1,0 +1,15 @@
+{
+  "name": "greencrate-components",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GreenCrate web component library: Markdown docs + HTML/CSS/JS per component -> static site with live previews and JSON for people and AI.",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "new": "node scripts/new.mjs"
+  }
+}

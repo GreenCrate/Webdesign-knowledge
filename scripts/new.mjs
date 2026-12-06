@@ -1,0 +1,60 @@
+#!/usr/bin/env node
+// Scaffold a component:  npm run new -- <section> <id> ["Title"]
+// Creates content/<section>/<id>.md, .html and .css (add a .js yourself if it needs behaviour).
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const [section, id, titleArg] = process.argv.slice(2);
+const sections = fs.readdirSync(path.join(ROOT, 'content'), { withFileTypes: true })
+  .filter((d) => d.isDirectory() && !d.name.startsWith('_')).map((d) => d.name);
+if (!section || !id) {
+  console.error(`Usage: npm run new -- <section> <id> ["Title"]\nSections: ${sections.join(', ')}`);
+  process.exit(1);
+}
+if (!sections.includes(section)) { console.error(`Unknown section "${section}". Sections: ${sections.join(', ')}`); process.exit(1); }
+if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) { console.error('The id must be lowercase-kebab-case, e.g. "date-picker".'); process.exit(1); }
+const dir = path.join(ROOT, 'content', section);
+if (fs.existsSync(path.join(dir, `${id}.md`))) { console.error(`content/${section}/${id}.md already exists.`); process.exit(1); }
+
+const title = titleArg || id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
+const cls = `gc-${id}`;
+const today = new Date().toISOString().slice(0, 10);
+const type = section === 'page-sections' ? 'pattern' : 'component';
+const files = {
+  md: `---
+title: ${title}
+type: ${type}
+status: draft
+summary: One sentence on what ${title.toLowerCase()} is for.
+tags: []
+related: []
+specs:
+  Element: <div>
+  Base class: ${cls}
+  JavaScript: None
+# source: https://where-you-found-it.example
+# credit: Original author or site
+# license: MIT
+updated: ${today}
+---
+## Usage {#usage}
+
+When to use it, and how to put it on a page.
+
+## Variants {#variants}
+
+\`\`\`html preview "Variant name"
+<div class="${cls} ${cls}--variant">Variant</div>
+\`\`\`
+
+## Accessibility {#accessibility}
+
+- Roles, labels and keyboard support.
+`,
+  html: `<div class="${cls}">${title}</div>\n`,
+  css: `.${cls} {\n  padding: var(--gc-space-4);\n  border-radius: var(--gc-radius);\n  background: var(--gc-color-surface);\n  color: var(--gc-color-text);\n  font-family: var(--gc-font);\n}\n`,
+};
+for (const [ext, body] of Object.entries(files)) fs.writeFileSync(path.join(dir, `${id}.${ext}`), body);
+console.log(`Created content/${section}/${id}.md, .html and .css. Run "npm run dev" to see it.`);
