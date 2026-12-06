@@ -1,5 +1,6 @@
 /*
- * Design tokens.
+ * Design tokens. Default colours come from the Ultraviolet palette
+ * (Midnight #1c023e, Violet #6307ad, Electric #8327ea, Orchid #e551c2).
  * Include this file once per page; every component reads these custom properties.
  * Rebrand by changing values here, never by editing component CSS.
  */
@@ -16,17 +17,20 @@
   --ui-weight-bold: 650;
 
   /* Colour */
-  --ui-color-bg: #fbfaf7;
+  --ui-color-electric: #8327ea;
+  --ui-color-orchid: #e551c2;
+  --ui-gradient-brand: linear-gradient(180deg, #1c023e 0%, #6307ad 33%, #8327ea 67%, #e551c2 100%);
+  --ui-color-bg: #faf8fd;
   --ui-color-surface: #ffffff;
-  --ui-color-sunken: #f4f2ec;
-  --ui-color-text: #1d2320;
-  --ui-color-text-muted: #59615c;
-  --ui-color-border: #e6e3da;
-  --ui-color-border-strong: #c9c4b6;
-  --ui-color-accent: #2f7d5b;
-  --ui-color-accent-hover: #256a4c;
+  --ui-color-sunken: #f3eff9;
+  --ui-color-text: #1c0f2e;
+  --ui-color-text-muted: #5b5170;
+  --ui-color-border: #e8e1f2;
+  --ui-color-border-strong: #c9bcdc;
+  --ui-color-accent: #6307ad;
+  --ui-color-accent-hover: #4b0585;
   --ui-color-accent-contrast: #ffffff;
-  --ui-color-accent-soft: #e5f1ea;
+  --ui-color-accent-soft: #f0e6fb;
   --ui-color-info: #2b5f9e;
   --ui-color-info-soft: #e7eff9;
   --ui-color-success: #2f7d5b;
@@ -36,7 +40,7 @@
   --ui-color-danger: #b42318;
   --ui-color-danger-hover: #961d14;
   --ui-color-danger-soft: #fbe9e7;
-  --ui-color-backdrop: rgb(20 26 23 / .45);
+  --ui-color-backdrop: rgb(28 2 62 / .5);
 
   /* Space (4 px scale) */
   --ui-space-1: 4px;
@@ -53,10 +57,10 @@
   --ui-radius: 10px;
   --ui-radius-lg: 16px;
   --ui-radius-pill: 999px;
-  --ui-shadow-sm: 0 1px 2px rgb(30 40 35 / .08);
-  --ui-shadow: 0 4px 14px -4px rgb(30 40 35 / .16);
-  --ui-shadow-lg: 0 18px 48px -12px rgb(30 40 35 / .3);
-  --ui-focus-ring: 0 0 0 3px rgb(47 125 91 / .35);
+  --ui-shadow-sm: 0 1px 2px rgb(28 2 62 / .08);
+  --ui-shadow: 0 4px 14px -4px rgb(28 2 62 / .16);
+  --ui-shadow-lg: 0 18px 48px -12px rgb(28 2 62 / .3);
+  --ui-focus-ring: 0 0 0 3px rgb(131 39 234 / .4);
 
   /* Motion */
   --ui-duration: 150ms;

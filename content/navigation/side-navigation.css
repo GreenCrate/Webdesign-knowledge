@@ -87,6 +87,9 @@
 .ui-sidenav-shell__content > div:first-child { grid-column: 1 / -1; height: 110px; background: linear-gradient(135deg, var(--ui-color-accent-soft), var(--ui-color-info-soft)); }
 .ui-sidenav-shell__scrim { position: absolute; inset: 0; background: var(--ui-color-backdrop); opacity: 0; transition: opacity var(--_t); }
 .ui-sidenav-shell[data-open] .ui-sidenav-shell__scrim { opacity: 1; }
+/* Only overlay dims the page; in other modes the scrim is an invisible click-to-close layer. */
+.ui-sidenav-shell:not([data-mode="overlay"]) .ui-sidenav-shell__scrim { background: transparent; cursor: pointer; }
+.ui-sidenav-shell[data-mode="rail"] .ui-sidenav-shell__scrim { background: rgb(0 0 0 / .12); }
 
 /* Overlay: slides over the page with a scrim */
 .ui-sidenav-shell[data-mode="overlay"] .ui-sidenav { transform: translateX(-100%); box-shadow: var(--ui-shadow-lg); }
@@ -98,10 +101,23 @@
 .ui-sidenav-shell[data-mode="push"][data-open] .ui-sidenav { transform: none; }
 .ui-sidenav-shell[data-mode="push"][data-open] .ui-sidenav-shell__main { transform: translateX(var(--_w)); }
 
-/* Reveal: the page slides away and shrinks, the menu waits behind it */
-.ui-sidenav-shell[data-mode="reveal"] .ui-sidenav { z-index: 0; border: 0; background: var(--_bg); }
-.ui-sidenav-shell[data-mode="reveal"] .ui-sidenav-shell__main { z-index: 1; }
-.ui-sidenav-shell[data-mode="reveal"][data-open] .ui-sidenav-shell__main { transform: translateX(calc(var(--_w) - 24px)) scale(.86); border-radius: var(--ui-radius-lg); box-shadow: var(--ui-shadow-lg); }
+/* Push back: the page shrinks back and slides right, revealing the menu behind it (see the Push back menu) */
+.ui-sidenav-shell[data-mode="push-back"] { --_pb-bg: linear-gradient(160deg, var(--ui-color-accent), color-mix(in srgb, var(--ui-color-accent) 25%, #000)); background: var(--_pb-bg); }
+.ui-sidenav-shell[data-mode="push-back"] .ui-sidenav { z-index: 0; border: 0; background: none; color: #fff; justify-content: center; }
+.ui-sidenav-shell[data-mode="push-back"] .ui-sidenav__brand small { color: rgb(255 255 255 / .7); }
+.ui-sidenav-shell[data-mode="push-back"] .ui-sidenav__link { color: rgb(255 255 255 / .78); font-size: var(--ui-text-md); border-radius: 0; border-left: 3px solid rgb(255 255 255 / .25);
+  opacity: 0; transform: translateX(-20px); transition: opacity var(--_t), transform var(--_t), border-color var(--ui-duration), color var(--ui-duration); }
+.ui-sidenav-shell[data-mode="push-back"] .ui-sidenav__link:hover { background: rgb(255 255 255 / .08); color: #fff; }
+.ui-sidenav-shell[data-mode="push-back"] .ui-sidenav__link[aria-current="page"] { background: none; color: #fff; border-color: #fff; }
+.ui-sidenav-shell[data-mode="push-back"] .ui-sidenav__link:focus-visible { box-shadow: none; outline: 2px solid #fff; outline-offset: 2px; }
+.ui-sidenav-shell[data-mode="push-back"] .ui-sidenav__sub { border-color: rgb(255 255 255 / .25); }
+.ui-sidenav-shell[data-mode="push-back"][data-open] .ui-sidenav__link { opacity: 1; transform: none; }
+.ui-sidenav-shell[data-mode="push-back"][data-open] .ui-sidenav__list > li:nth-child(2) .ui-sidenav__link { transition-delay: 40ms; }
+.ui-sidenav-shell[data-mode="push-back"][data-open] .ui-sidenav__list > li:nth-child(3) .ui-sidenav__link { transition-delay: 80ms; }
+.ui-sidenav-shell[data-mode="push-back"][data-open] .ui-sidenav__list > li:nth-child(4) .ui-sidenav__link { transition-delay: 120ms; }
+.ui-sidenav-shell[data-mode="push-back"][data-open] .ui-sidenav__list > li:nth-child(n + 5) .ui-sidenav__link { transition-delay: 160ms; }
+.ui-sidenav-shell[data-mode="push-back"] .ui-sidenav-shell__main { z-index: 1; transform-origin: left center; }
+.ui-sidenav-shell[data-mode="push-back"][data-open] .ui-sidenav-shell__main { transform: translateX(calc(var(--_w) - 16px)) scale(.8); border-radius: var(--ui-radius-lg); box-shadow: -18px 0 50px rgb(0 0 0 / .4); overflow: hidden; }
 
 /* Icon rail: always visible; opens full width over the page */
 .ui-sidenav-shell[data-mode="rail"] .ui-sidenav-shell__main { margin-left: var(--_rail); }
@@ -137,5 +153,6 @@
 .ui-sidenav-shell[data-mode="two-level"]:not([data-open]) .ui-sidenav__panel { width: 0; padding-inline: 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ui-sidenav-shell[data-mode="reveal"][data-open] .ui-sidenav-shell__main { transform: translateX(calc(var(--_w) - 24px)); }
+  .ui-sidenav-shell[data-mode="push-back"][data-open] .ui-sidenav-shell__main { transform: translateX(calc(var(--_w) - 16px)); }
+  .ui-sidenav-shell[data-mode="push-back"][data-open] .ui-sidenav__link { transition-delay: 0s !important; }
 }

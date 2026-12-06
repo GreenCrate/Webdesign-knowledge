@@ -2,13 +2,13 @@
 title: Side navigation
 type: component
 status: beta
-summary: An app sidebar with eight ways to open it (overlay, push, reveal, icon rail, expanding, floating) plus accordion and two-level menus.
+summary: An app sidebar with eight ways to open it (overlay, push, push back, icon rail, expanding, floating) plus accordion and two-level menus.
 tags: [sidebar, navigation, drawer, menu, accordion, responsive]
 related: [glass-sidebar, push-back-menu, tabs]
 specs:
   Element: <nav> inside a .ui-sidenav-shell
   Base classes: ui-sidenav-shell, ui-sidenav
-  Open styles: data-mode = overlay, push, reveal, rail, expanding, floating, two-level
+  Open styles: data-mode = overlay, push, push-back, rail, expanding, floating, two-level
   Accordion: button[aria-expanded] + .ui-sidenav__sub
   JavaScript: Required (side-navigation.js, 2 KB)
   Hook: data-ui-sidenav
@@ -27,8 +27,8 @@ Wrap the `<nav class="ui-sidenav">` and the page content (`ui-sidenav-shell__mai
 | --- | --- | --- |
 | `overlay` | The menu slides in over the page, with a dimmed scrim | Mobile, occasional navigation |
 | `push` | The menu slides in and pushes the page aside | Tablets, keeping context |
-| `reveal` | The page slides and shrinks away, revealing the menu behind it | Playful mobile apps |
-| `rail` | Always shows an icon rail; opening slides the full menu over the page | Dense apps on desktop |
+| `push-back` | The page shrinks back and slides right, revealing the menu behind it; links slide in one by one (the [[push-back-menu]] style) | Playful mobile apps |
+| `rail` | Always shows an icon rail; opening slides the full menu over the page, and a click on the page or <kbd>Escape</kbd> folds it back | Dense apps on desktop |
 | `expanding` | The rail widens in place to show labels, narrowing the page | Desktop apps |
 | `floating` | A rounded panel pops in, detached from the edges | Compact tools, dashboards |
 | `two-level` | An icon rail picks a section and a second panel lists its pages | Large apps with many sections |
@@ -99,8 +99,8 @@ Set the shell's height (it fills its parent), and add `data-open` in the markup 
 ## Accessibility {#accessibility}
 
 - The toggle has `aria-controls` and `aria-expanded`, and its label switches between "Open menu" and "Close menu".
-- On open, focus moves to the current link (or the first one); <kbd>Escape</kbd> or a click on the scrim closes the menu and returns focus to the toggle.
-- While a covering menu (overlay, push, reveal, floating) is open on its own, the page behind is `inert`, so keyboard and screen-reader users stay in the menu.
+- On open, focus moves to the current link (or the first one); <kbd>Escape</kbd> or a click on the page closes the menu and returns focus to the toggle.
+- While a covering menu (overlay, push, push back, floating, or the opened icon rail) is open, the page behind is `inert`, so keyboard and screen-reader users stay in the menu.
 - In the icon rail, labels are visually hidden but still read out; in two-level mode the rail is an ARIA tab list with arrow-key navigation.
 - Accordion buttons expose their state with `aria-expanded`; the current page uses `aria-current="page"`.
 - All slide and scale motion uses `--ui-duration`, so it is removed with `prefers-reduced-motion`.

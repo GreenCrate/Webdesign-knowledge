@@ -1,6 +1,8 @@
 // Side navigation: open/close, accordion groups and two-level sections for [data-ui-sidenav].
 (() => {
-  const COVERING = ['overlay', 'push', 'reveal', 'floating'];
+  // Modes where the open menu covers or displaces the page: the page goes inert, Escape and a click on it close the menu.
+  const COVERING = ['overlay', 'push', 'push-back', 'floating'];
+  const CLOSABLE = [...COVERING, 'rail'];
   document.querySelectorAll('[data-ui-sidenav]:not([data-ui-ready])').forEach((shell) => {
     shell.setAttribute('data-ui-ready', '');
     const nav = shell.querySelector('.ui-sidenav');
@@ -11,13 +13,14 @@
     const content = () => [...main.children].filter((el) => el !== scrim && !el.contains(toggle));
     const sync = () => {
       const open = shell.hasAttribute('data-open');
-      const covering = COVERING.includes(shell.dataset.mode);
+      const mode = shell.dataset.mode;
+      const covering = COVERING.includes(mode);
       toggle?.setAttribute('aria-expanded', String(open));
       toggle?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      if (scrim) scrim.hidden = !(open && shell.dataset.mode === 'overlay');
+      if (scrim) scrim.hidden = !(open && CLOSABLE.includes(mode));
       // Hidden menus leave the tab order; covered pages become inert.
       nav.inert = !open && covering;
-      content().forEach((el) => { el.inert = open && covering; });
+      content().forEach((el) => { el.inert = open && CLOSABLE.includes(mode); });
     };
     const setOpen = (open, { focus = true } = {}) => {
       shell.toggleAttribute('data-open', open);
@@ -30,7 +33,7 @@
     toggle?.addEventListener('click', () => setOpen(!shell.hasAttribute('data-open')));
     scrim?.addEventListener('click', () => setOpen(false));
     shell.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && shell.hasAttribute('data-open') && COVERING.includes(shell.dataset.mode)) setOpen(false);
+      if (e.key === 'Escape' && shell.hasAttribute('data-open') && CLOSABLE.includes(shell.dataset.mode)) setOpen(false);
     });
     // Re-sync when the mode changes (for example from a settings switch).
     new MutationObserver(sync).observe(shell, { attributes: true, attributeFilter: ['data-mode'] });

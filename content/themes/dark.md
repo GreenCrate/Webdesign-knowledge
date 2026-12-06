@@ -2,12 +2,12 @@
 title: Dark
 type: theme
 status: beta
-summary: A dark mode for every component, with softened surfaces, a brighter green accent and stronger focus rings.
+summary: A dark mode for every component, with deep midnight-violet surfaces, a lighter violet accent and orchid focus rings.
 tags: [dark, mode, night]
-related: [forest-and-sand, high-contrast]
+related: [ultraviolet, high-contrast]
 specs:
   Applies with: data-theme="dark"
-  Based on: Forest and sand
+  Based on: Ultraviolet
   Tokens changed: colours, shadows, focus ring
   Auto: Optional prefers-color-scheme snippet
 previewHeight: 420

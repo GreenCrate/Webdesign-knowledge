@@ -21,7 +21,7 @@ updated: 2026-12-06
 
 Put the menu (`ui-pushback__menu`) and the page (`ui-pushback__page`) side by side inside `ui-pushback`. Any button with `data-ui-pushback-toggle` opens and closes it. When open, the page scales down and moves right with rounded corners, and the menu links slide in with a short stagger. Clicking the visible edge of the page closes the menu.
 
-It suits mobile apps and portfolio sites with a handful of top-level links. For app sidebars use [[side-navigation]] (its `reveal` mode is a calmer relative of this).
+It suits mobile apps and portfolio sites with a handful of top-level links. The same open style is available in [[side-navigation]] as `data-mode="push-back"`, for full app sidebars.
 
 ## Accessibility {#accessibility}
 

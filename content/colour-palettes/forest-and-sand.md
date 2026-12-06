@@ -2,8 +2,8 @@
 title: Forest and sand
 type: palette
 status: stable
-summary: Calm greens with warm neutral sand tones; the colours behind the library's default tokens.
-tags: [green, neutral, warm, default]
+summary: Calm greens with warm neutral sand tones, for natural and trustworthy products.
+tags: [green, neutral, warm]
 related: [dark, ocean-dusk]
 colors:
   Pine: "#1f5c42"
