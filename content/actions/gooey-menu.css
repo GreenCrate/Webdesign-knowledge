@@ -1,0 +1,42 @@
+.ui-gooey {
+  --_size: 56px;
+  --_item: 44px;
+  --_gap: 70px;
+  --_c: var(--ui-color-accent);
+  --_t: 520ms cubic-bezier(.5, -.4, .3, 1.5);
+  position: relative;
+  width: var(--_size);
+  height: var(--_size);
+}
+.ui-gooey svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The liquid layer: blurred blobs, sharpened by the SVG filter. */
+.ui-gooey__blobs { position: absolute; inset: -40px; filter: var(--goo, url(#ui-goo)); pointer-events: none; }
+.ui-gooey__blobs span {
+  position: absolute; left: 40px; top: 40px; width: var(--_size); height: var(--_size); border-radius: 50%; background: var(--_c);
+  transition: transform var(--_t); transition-delay: calc((4 - var(--i, 0)) * 30ms);
+}
+.ui-gooey__blobs span[style] { width: var(--_item); height: var(--_item); margin: calc((var(--_size) - var(--_item)) / 2); }
+
+.ui-gooey__main,
+.ui-gooey__item {
+  position: absolute; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: var(--ui-color-accent-contrast); cursor: pointer;
+}
+.ui-gooey__main { inset: 0; z-index: 2; }
+.ui-gooey__main svg { width: 26px; height: 26px; transition: transform var(--_t); }
+.ui-gooey__item { left: calc((var(--_size) - var(--_item)) / 2); top: calc((var(--_size) - var(--_item)) / 2); width: var(--_item); height: var(--_item); opacity: 0;
+  transition: transform var(--_t), opacity calc(var(--ui-duration) * 2); transition-delay: calc((4 - var(--i, 0)) * 30ms); }
+.ui-gooey__main:focus-visible,
+.ui-gooey__item:focus-visible { outline: 2px solid var(--ui-color-text); outline-offset: 3px; }
+.ui-gooey__item:hover { background: rgb(255 255 255 / .16); }
+
+.ui-gooey[data-open] .ui-gooey__main svg { transform: rotate(135deg); }
+.ui-gooey[data-open] :is(.ui-gooey__blobs span[style], .ui-gooey__item) { transform: translateX(calc(var(--i) * var(--_gap))); transition-delay: calc(var(--i) * 45ms); }
+.ui-gooey[data-open] .ui-gooey__item { opacity: 1; }
+
+.ui-gooey--up[data-open] :is(.ui-gooey__blobs span[style], .ui-gooey__item) { transform: translateY(calc(var(--i) * var(--_gap) * -1)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-gooey { --_t: 1ms linear; }
+}

@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "resource.schema.json",
+  "title": "Component",
+  "description": "One component as published in data/resources/{id}.json. Sources: content/{section}/{id}.md (docs + YAML frontmatter) and {id}.html, {id}.css, {id}.js.",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "type",
+    "section",
+    "summary",
+    "url"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Stable, globally unique id. Defaults to the file name."
+    },
+    "title": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "description": "component (needs {id}.html), pattern (a composed page section, needs {id}.html), or another free-form kind such as utility or guide."
+    },
+    "section": {
+      "type": "string",
+      "description": "Id of the section (folder) that holds the resource."
+    },
+    "summary": {
+      "type": "string",
+      "description": "One sentence shown on cards and in llms.txt."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "specs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number",
+          "boolean",
+          "array"
+        ]
+      },
+      "description": "Ordered key/value facts shown in the Specs panel."
+    },
+    "source": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "updated": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Ids this resource links to (related + [[wiki links]] in the body)."
+    },
+    "backlinks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Ids of resources that link here."
+    },
+    "url": {
+      "type": "string",
+      "description": "HTML page for people."
+    },
+    "permalink": {
+      "type": "string",
+      "description": "Id-based URL that keeps working if the resource moves section."
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "json": {
+          "type": "string"
+        },
+        "markdown": {
+          "type": "string"
+        }
+      }
+    },
+    "preview": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Preview image URL."
+    },
+    "body": {
+      "type": "string",
+      "description": "Markdown body. [[id]], [[id|label]] and [[id#anchor]] are links to other resources."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "stable",
+        "beta",
+        "draft",
+        "deprecated"
+      ],
+      "description": "Maturity. Defaults to beta."
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Ids of components whose CSS/JS must be loaded too."
+    },
+    "files": {
+      "type": "object",
+      "properties": {
+        "html": {
+          "type": "string"
+        },
+        "css": {
+          "type": "string"
+        },
+        "js": {
+          "type": "string"
+        }
+      },
+      "description": "URLs of the raw component files."
+    },
+    "demo": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Standalone live demo page."
+    },
+    "code": {
+      "type": "object",
+      "properties": {
+        "html": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "css": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "js": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "description": "The component source, ready to copy."
+    },
+    "license": {
+      "type": "string",
+      "description": "License of the original resource, when adapted from elsewhere."
+    },
+    "credit": {
+      "type": "string",
+      "description": "Original author or site, when adapted from elsewhere."
+    }
+  },
+  "additionalProperties": true
+}

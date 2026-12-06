@@ -1,0 +1,34 @@
+.ui-field { display: grid; gap: var(--ui-space-1); font-family: var(--ui-font); }
+.ui-field__label { font-size: var(--ui-text-sm); font-weight: var(--ui-weight-medium); color: var(--ui-color-text); }
+.ui-field__required { color: var(--ui-color-danger); }
+.ui-field__optional { font-weight: 400; color: var(--ui-color-text-muted); }
+
+.ui-field__input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 42px;
+  padding: 0 var(--ui-space-3);
+  border: 1px solid var(--ui-color-border-strong);
+  border-radius: var(--ui-radius);
+  background: var(--ui-color-surface);
+  color: var(--ui-color-text);
+  font: var(--ui-text-md) / 1.4 var(--ui-font);
+  transition: border-color var(--ui-duration) var(--ui-ease), box-shadow var(--ui-duration) var(--ui-ease);
+}
+.ui-field__input::placeholder { color: var(--ui-color-text-muted); opacity: .75; }
+.ui-field__input:hover { border-color: var(--ui-color-text-muted); }
+.ui-field__input:focus { outline: none; border-color: var(--ui-color-accent); box-shadow: var(--ui-focus-ring); }
+.ui-field__input:disabled { background: var(--ui-color-sunken); color: var(--ui-color-text-muted); cursor: not-allowed; }
+
+.ui-field__input[aria-invalid="true"] { border-color: var(--ui-color-danger); border-width: 2px; padding-left: calc(var(--ui-space-3) - 1px); }
+.ui-field__input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px var(--ui-color-danger-soft); }
+
+.ui-field__hint,
+.ui-field__error { margin: 0; font-size: var(--ui-text-sm); }
+.ui-field__hint { color: var(--ui-color-text-muted); }
+.ui-field__error { color: var(--ui-color-danger); display: flex; gap: var(--ui-space-1); }
+.ui-field__error::before { content: "!"; flex: none; display: inline-grid; place-items: center; width: 1.2em; height: 1.2em; margin-top: .1em; border-radius: 50%; background: var(--ui-color-danger); color: #fff; font-size: .75em; font-weight: 700; }
+
+.ui-field__control { position: relative; }
+.ui-field__icon { position: absolute; left: var(--ui-space-3); top: 50%; width: 18px; height: 18px; transform: translateY(-50%); fill: none; stroke: var(--ui-color-text-muted); stroke-width: 1.8; stroke-linecap: round; pointer-events: none; }
+.ui-field__control .ui-field__input { padding-left: calc(var(--ui-space-3) + 26px); }

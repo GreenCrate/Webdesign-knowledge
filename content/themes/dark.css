@@ -1,0 +1,29 @@
+/* Dark theme: apply with <html data-theme="dark"> */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ui-color-bg: #121614;
+  --ui-color-surface: #1b201d;
+  --ui-color-sunken: #232925;
+  --ui-color-text: #e8ede9;
+  --ui-color-text-muted: #a3aea7;
+  --ui-color-border: #2e3631;
+  --ui-color-border-strong: #46504a;
+  --ui-color-accent: #5cc195;
+  --ui-color-accent-hover: #79d0aa;
+  --ui-color-accent-contrast: #0e1a14;
+  --ui-color-accent-soft: #1d3329;
+  --ui-color-info: #7fb2ec;
+  --ui-color-info-soft: #1c2a3b;
+  --ui-color-success: #5cc195;
+  --ui-color-success-soft: #1d3329;
+  --ui-color-warning: #e6b35c;
+  --ui-color-warning-soft: #352a17;
+  --ui-color-danger: #f07b6e;
+  --ui-color-danger-hover: #f49a90;
+  --ui-color-danger-soft: #3a1f1c;
+  --ui-color-backdrop: rgb(0 0 0 / .6);
+  --ui-shadow-sm: 0 1px 2px rgb(0 0 0 / .4);
+  --ui-shadow: 0 6px 18px -6px rgb(0 0 0 / .55);
+  --ui-shadow-lg: 0 24px 56px -12px rgb(0 0 0 / .7);
+  --ui-focus-ring: 0 0 0 3px rgb(92 193 149 / .5);
+}

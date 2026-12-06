@@ -1,0 +1,53 @@
+.ui-morph {
+  --ui-morph-w: 260px;
+  --ui-morph-h: 196px;
+  --_t: calc(var(--ui-duration) * 2.6) cubic-bezier(.3, 1.2, .4, 1);
+  position: relative;
+  width: 112px;
+  height: 44px;
+  font-family: var(--ui-font);
+}
+.ui-morph svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+/* The shape that grows */
+.ui-morph::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--ui-radius-pill);
+  background: var(--ui-color-accent);
+  box-shadow: var(--ui-shadow);
+  transition: width var(--_t), height var(--_t), border-radius var(--_t), background-color var(--_t), box-shadow var(--_t);
+}
+.ui-morph[data-open]::before { width: var(--ui-morph-w); height: var(--ui-morph-h); border-radius: var(--ui-radius-lg); background: var(--ui-color-surface); box-shadow: 0 0 0 1px var(--ui-color-border), var(--ui-shadow-lg); }
+
+.ui-morph__trigger {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: var(--ui-space-2); width: 100%; height: 100%;
+  padding: 0; border: 0; border-radius: var(--ui-radius-pill); background: none; color: var(--ui-color-accent-contrast);
+  font: var(--ui-weight-bold) var(--ui-text-sm) var(--ui-font); cursor: pointer; transition: opacity var(--ui-duration);
+}
+.ui-morph__trigger:focus-visible { outline: none; box-shadow: var(--ui-focus-ring); }
+.ui-morph[data-open] .ui-morph__trigger { opacity: 0; pointer-events: none; }
+
+.ui-morph__panel {
+  position: absolute; top: 0; left: 0; display: grid; gap: var(--ui-space-1); width: var(--ui-morph-w); padding: var(--ui-space-3);
+  box-sizing: border-box; visibility: hidden; color: var(--ui-color-text);
+}
+.ui-morph[data-open] .ui-morph__panel { visibility: visible; }
+.ui-morph__head { display: flex; align-items: center; justify-content: space-between; padding: 0 0 var(--ui-space-2) var(--ui-space-2); }
+.ui-morph__close { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 1px solid var(--ui-color-border-strong); border-radius: 50%; background: none; color: var(--ui-color-text-muted); cursor: pointer; }
+.ui-morph__option {
+  display: flex; align-items: center; gap: var(--ui-space-3); min-height: 38px; padding: 0 var(--ui-space-3);
+  border: 0; border-radius: var(--ui-radius); background: var(--ui-color-sunken); color: var(--ui-color-text); font: var(--ui-weight-medium) var(--ui-text-sm) var(--ui-font); text-align: left; cursor: pointer;
+}
+.ui-morph__option:hover { background: var(--ui-color-accent-soft); }
+:is(.ui-morph__option, .ui-morph__close):focus-visible { outline: none; box-shadow: var(--ui-focus-ring); }
+.ui-morph__head, .ui-morph__option { opacity: 0; transform: translateY(6px); transition: opacity var(--ui-duration), transform var(--ui-duration); }
+.ui-morph[data-open] :is(.ui-morph__head, .ui-morph__option) { opacity: 1; transform: none; transition-delay: calc(180ms + var(--i, 0) * 50ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-morph { --_t: 1ms linear; }
+  .ui-morph[data-open] :is(.ui-morph__head, .ui-morph__option) { transition-delay: 0s; }
+}
