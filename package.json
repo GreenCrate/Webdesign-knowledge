@@ -4,12 +4,17 @@
   "private": true,
   "description": "Web component library: Markdown docs + HTML/CSS/JS per component -> static site with live previews and JSON for people and AI.",
   "type": "module",
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "serve": "node scripts/serve.mjs",
-    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "build": "knowledge build",
+    "serve": "knowledge serve",
+    "dev": "knowledge dev",
     "test": "node --test tests/*.test.mjs",
     "new": "node scripts/new.mjs"
+  },
+  "dependencies": {
+    "knowledge-wiki": "git+https://github.com/GreenCrate/knowledge.git#v0.2.0"
   }
 }

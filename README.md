@@ -1,15 +1,27 @@
 # Webdesign Knowledge
 
-A common web component library. Every component is plain HTML, CSS and (when needed) a little JavaScript, built on one shared set of design tokens. A small dependency-free Node script turns the library into a static site with live previews and copy-ready code for people, and JSON, Markdown and `llms.txt` for tools and AI.
+A common web component library. Every component is plain HTML, CSS and (when needed) a little JavaScript, built on one shared set of design tokens. The [knowledge-wiki engine](https://github.com/GreenCrate/knowledge) turns the library into a static site with live previews and copy-ready code for people, and JSON, Markdown and `llms.txt` for tools and AI.
 
 ```bash
+npm install                                  # once, and after bumping the engine version
 npm run dev                                  # build, then serve on http://localhost:4321
 npm run build                                # content/ -> dist/
 npm test
 npm run new -- <section> <id> ["Title"]      # scaffold a new component
 ```
 
-Needs Node 18 or newer. There are no npm dependencies.
+Needs Node 18 or newer. The only dependency is the engine, installed from a git tag of the private `GreenCrate/knowledge` repo (your git credentials are used).
+
+## Engine and updates
+
+The build, layout, base styles, theme switch and the `robots.txt` / `llms.txt` / JSON output come from the shared engine, so improvements to the template reach this site too. This repo keeps only:
+
+- `content/`: components, palettes, themes and site text
+- `knowledge.config.mjs`: labels and icons, and loads `scripts/components.mjs`, the plugin that adds live demos, code tabs, palettes, themes and `data/components/`
+- `static/custom.css` and `static/custom.js`: the Ultraviolet site colours (light and dark) and component-page styles and behaviour; `static/demo.css` and `static/favicon.svg`
+- `schema/resource.schema.json`: the component schema, used instead of the engine's
+
+To take a new engine release, change the tag in `package.json` (`…knowledge.git#v0.3.0`), run `npm install`, then `npm run build && npm test`. The engine's README lists the config keys and plugin hooks. CI installs the engine with a `KNOWLEDGE_READ_TOKEN` repository secret (a token with read access to `GreenCrate/knowledge`).
 
 ## Categories
 
@@ -30,7 +42,7 @@ Each folder in `content/` is a category in the sidebar:
 | `colour-palettes` | Colour palettes | named colour sets (`type: palette`) |
 | `themes` | Themes | dark mode, high contrast, brand looks (`type: theme`) |
 
-To add a category, create `content/<folder>/_section.md` with `title`, `description`, `icon` (see `scripts/icons.mjs`) and `order`.
+To add a category, create `content/<folder>/_section.md` with `title`, `description`, `icon` (see the engine's `engine/icons.mjs`, or add your own with `icons` in `knowledge.config.mjs`) and `order`.
 
 ## Adding a component
 
@@ -180,4 +192,4 @@ Set `baseUrl` in `content/_site.md` to the public URL to get absolute URLs, cano
 
 ## Styling the site itself
 
-The site's own look (sidebar, cards, code panels) is in `static/style.css`; the component demo frame is `static/demo.css`. Neither affects the components, which only read `content/_tokens.css`.
+The site's base look comes from the engine. `static/custom.css` overrides its colour variables (light and dark) and styles the component pages (playground, code panels, status badges); the component demo frame is `static/demo.css`. Neither affects the components, which only read `content/_tokens.css`.

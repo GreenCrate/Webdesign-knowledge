@@ -23,6 +23,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # The wiki engine comes from the private GreenCrate/knowledge repo (see package.json).
+      # KNOWLEDGE_READ_TOKEN: a fine-grained token with read access to that repo's contents.
+      - run: git config --global url."https://x-access-token:${{ secrets.KNOWLEDGE_READ_TOKEN }}@github.com/GreenCrate/knowledge".insteadOf "https://github.com/GreenCrate/knowledge"
+      - run: npm install --no-audit --no-fund
       - run: npm test
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3

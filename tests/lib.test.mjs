@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
-import { parseYamlSubset, renderMarkdown, findWikiLinks } from '../scripts/lib.mjs';
+import { parseYamlSubset, renderMarkdown, findWikiLinks } from 'knowledge-wiki/lib';
 
 test('frontmatter subset: scalars, lists and maps', () => {
   const d = parseYamlSubset([
@@ -27,7 +27,7 @@ test('headings get stable, unique anchors', () => {
 });
 
 test('build succeeds and writes HTML, data, robots.txt and llms.txt', () => {
-  execFileSync('node', ['scripts/build.mjs'], { env: { ...process.env, OUT_DIR: 'dist-test' } });
+  execFileSync('node', ['node_modules/knowledge-wiki/bin/knowledge.mjs', 'build'], { env: { ...process.env, OUT_DIR: 'dist-test' } });
   try {
     const index = JSON.parse(fs.readFileSync('dist-test/data/index.json', 'utf8'));
     assert.ok(index.resources.length > 0);
@@ -63,7 +63,7 @@ test('kbd is the only raw tag allowed in prose', () => {
 });
 
 test('components publish code, demos and tokens', () => {
-  execFileSync('node', ['scripts/build.mjs'], { env: { ...process.env, OUT_DIR: 'dist-test-c' } });
+  execFileSync('node', ['node_modules/knowledge-wiki/bin/knowledge.mjs', 'build'], { env: { ...process.env, OUT_DIR: 'dist-test-c' } });
   try {
     assert.ok(fs.existsSync('dist-test-c/data/tokens.css'));
     const index = JSON.parse(fs.readFileSync('dist-test-c/data/index.json', 'utf8'));
