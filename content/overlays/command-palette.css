@@ -1,0 +1,37 @@
+.ui-cmdk {
+  width: min(560px, calc(100vw - 2 * var(--ui-space-4)));
+  margin: 12vh auto auto;
+  padding: var(--ui-space-2);
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-color-surface);
+  color: var(--ui-color-text);
+  box-shadow: var(--ui-shadow-lg);
+  font-family: var(--ui-font);
+}
+.ui-cmdk::backdrop { background: var(--ui-color-backdrop); }
+.ui-cmdk[open] { animation: ui-cmdk-drop calc(var(--ui-duration) * 2.4) cubic-bezier(.2, 1.2, .3, 1); }
+@keyframes ui-cmdk-drop { from { opacity: 0; transform: translateY(-28px) scale(.97); } }
+
+.ui-cmdk__search { display: flex; align-items: center; gap: var(--ui-space-3); padding: 0 var(--ui-space-3); border-bottom: 1px solid var(--ui-color-border); }
+.ui-cmdk__search svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--ui-color-text-muted); stroke-width: 1.8; stroke-linecap: round; }
+.ui-cmdk__input { flex: 1; min-width: 0; height: 50px; border: 0; outline: 0; background: none; color: inherit; font: var(--ui-text-lg) var(--ui-font); }
+.ui-cmdk__kbd { padding: 2px 7px; border: 1px solid var(--ui-color-border-strong); border-radius: var(--ui-radius-sm); color: var(--ui-color-text-muted); font: var(--ui-text-xs) var(--ui-font-mono); }
+.ui-cmdk__list { max-height: 300px; margin: 0; padding: var(--ui-space-2) 0 0; overflow-y: auto; list-style: none; }
+.ui-cmdk__option {
+  display: flex; align-items: center; gap: var(--ui-space-3); min-height: 40px; padding: 0 var(--ui-space-3);
+  border-radius: var(--ui-radius); cursor: pointer; font-size: var(--ui-text-sm);
+  animation: ui-cmdk-in calc(var(--ui-duration) * 2) var(--ui-ease) both; animation-delay: calc(var(--n, 0) * 40ms);
+}
+@keyframes ui-cmdk-in { from { opacity: 0; transform: translateY(6px); } }
+.ui-cmdk__option[hidden] { display: none; }
+.ui-cmdk__option[aria-selected="true"] { background: var(--ui-color-accent-soft); }
+.ui-cmdk__option[aria-selected="true"]::after { content: "↵"; margin-left: auto; color: var(--ui-color-text-muted); }
+.ui-cmdk__option mark { background: none; color: inherit; font-weight: var(--ui-weight-bold); }
+.ui-cmdk__dot { flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--c, var(--ui-color-accent)); }
+.ui-cmdk__empty { margin: 0; padding: var(--ui-space-5); text-align: center; color: var(--ui-color-text-muted); font-size: var(--ui-text-sm); }
+.ui-cmdk__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-cmdk[open], .ui-cmdk__option { animation: none; }
+}

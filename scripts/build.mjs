@@ -25,7 +25,7 @@ const STATUSES = ['stable', 'beta', 'draft', 'deprecated'];
 const CODE_TYPES = ['component', 'pattern'];
 const LAYOUTS = ['centered', 'padded', 'fullscreen'];
 const KNOWN_KEYS = ['id', 'title', 'type', 'summary', 'tags', 'related', 'specs', 'source', 'updated', 'order', 'preview',
-  'status', 'layout', 'previewHeight', 'requires', 'colors'];
+  'status', 'layout', 'previewHeight', 'requires', 'colors', 'gradient'];
 const HEX_RE = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
 // Components a theme is shown on when it has no <id>.html of its own (see content/_theme-showcase.html).
 const THEME_SHOWCASE_REQUIRES = ['button', 'text-field', 'alert', 'card', 'tabs'];
@@ -42,11 +42,18 @@ const luminance = (hex) => {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
 const contrast = (a, b) => { const [x, y] = [luminance(a), luminance(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
-function paletteCss(title, colors) {
-  return `/* ${title} */\n:root {\n${Object.entries(colors).map(([n, v]) => `  --color-${slugify(n)}: ${String(v).toLowerCase()};`).join('\n')}\n}\n`;
+// gradient: an angle in degrees; colours become evenly spaced stops in frontmatter order.
+const gradientCss = (colors, angle) => {
+  const list = Object.values(colors).map((v) => String(v).toLowerCase());
+  return `linear-gradient(${angle}deg, ${list.map((c, i) => `${c} ${Math.round((i / Math.max(list.length - 1, 1)) * 100)}%`).join(', ')})`;
+};
+function paletteCss(id, title, colors, angle) {
+  const vars = Object.entries(colors).map(([n, v]) => `  --color-${slugify(n)}: ${String(v).toLowerCase()};`);
+  if (angle != null) vars.push(`  --gradient-${id}: ${gradientCss(colors, angle)};`);
+  return `/* ${title} */\n:root {\n${vars.join('\n')}\n}\n`;
 }
-function paletteHtml(colors) {
-  return `<ul class="palette">\n${Object.entries(colors).map(([n, v]) => {
+function paletteHtml(colors, angle) {
+  return `${angle != null ? `<div class="palette-gradient" style="background:${gradientCss(colors, angle)}"><code>${angle}° · ${Object.keys(colors).length} stops</code></div>\n` : ''}<ul class="palette">\n${Object.entries(colors).map(([n, v]) => {
     const hex = String(v).toLowerCase();
     const onWhite = contrast(hex, '#ffffff');
     const onBlack = contrast(hex, '#000000');
@@ -129,8 +136,10 @@ for (const dir of fs.readdirSync(CONTENT, { withFileTypes: true })) {
         fail(`${where}: a palette needs a colors: map of Name: "#hex"`);
       } else {
         for (const [n, v] of Object.entries(colors)) if (!HEX_RE.test(String(v))) fail(`${where}: colour "${n}" must be a hex value like "#2f7d5b"`);
-        if (!code.css) code.css = paletteCss(d.title || id, colors);
-        demoHtml = code.html || paletteHtml(colors);
+        const angle = d.gradient == null ? null : Number(d.gradient);
+        if (angle != null && Number.isNaN(angle)) fail(`${where}: gradient must be an angle in degrees, like 180`);
+        if (!code.css) code.css = paletteCss(id, d.title || id, colors, angle);
+        demoHtml = code.html || paletteHtml(colors, angle);
       }
     }
     if (type === 'theme') {
@@ -156,6 +165,7 @@ for (const dir of fs.readdirSync(CONTENT, { withFileTypes: true })) {
       related: d.related || [],
       requires: d.requires || (type === 'theme' && !code.html ? THEME_SHOWCASE_REQUIRES : []),
       colors: type === 'palette' ? d.colors : null,
+      gradient: type === 'palette' && d.gradient != null ? Number(d.gradient) : null,
       demoHtml,
       specs: d.specs || {},
       source: d.source || null,
@@ -296,6 +306,7 @@ const resourceRecord = (r, full) => ({
   tags: r.tags,
   requires: r.requires,
   ...(r.colors ? { colors: r.colors } : {}),
+  ...(r.gradient != null ? { gradient: r.gradient } : {}),
   ...(full ? { specs: r.specs, ...r.extra } : {}),
   files: Object.fromEntries(Object.entries(r.files).map(([k, f]) => [k, abs(f)])),
   demo: demoUrl(r) ? abs(demoUrl(r)) : null,

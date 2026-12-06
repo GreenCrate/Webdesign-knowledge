@@ -1,0 +1,21 @@
+<button class="ui-button ui-button--secondary" type="button" data-ui-cmdk-open="cmdk">
+  Search commands <kbd class="ui-cmdk__kbd">⌘K</kbd>
+</button>
+
+<dialog class="ui-cmdk" id="cmdk" data-ui-cmdk data-demo-query="set" aria-label="Command palette">
+  <div class="ui-cmdk__search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
+    <input class="ui-cmdk__input" type="text" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" placeholder="Type a command or search…" autocomplete="off" spellcheck="false">
+    <kbd class="ui-cmdk__kbd">⌘K</kbd>
+  </div>
+  <ul class="ui-cmdk__list" id="cmdk-list" role="listbox" aria-label="Commands">
+    <li class="ui-cmdk__option" role="option" id="cmdk-1"><span class="ui-cmdk__dot" style="--c:#7c6cff"></span><span class="ui-cmdk__label">Settings</span></li>
+    <li class="ui-cmdk__option" role="option" id="cmdk-2"><span class="ui-cmdk__dot" style="--c:#22d3ee"></span><span class="ui-cmdk__label">Set status</span></li>
+    <li class="ui-cmdk__option" role="option" id="cmdk-3"><span class="ui-cmdk__dot" style="--c:#d958a8"></span><span class="ui-cmdk__label">Setup guide</span></li>
+    <li class="ui-cmdk__option" role="option" id="cmdk-4"><span class="ui-cmdk__dot" style="--c:#f5c542"></span><span class="ui-cmdk__label">New project</span></li>
+    <li class="ui-cmdk__option" role="option" id="cmdk-5"><span class="ui-cmdk__dot" style="--c:#52b788"></span><span class="ui-cmdk__label">Invite people</span></li>
+    <li class="ui-cmdk__option" role="option" id="cmdk-6"><span class="ui-cmdk__dot" style="--c:#5aa9ff"></span><span class="ui-cmdk__label">Switch theme</span></li>
+  </ul>
+  <p class="ui-cmdk__empty" hidden>No matching commands.</p>
+  <p class="ui-cmdk__status" role="status"></p>
+</dialog>
