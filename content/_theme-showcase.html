@@ -1,0 +1,35 @@
+<div style="display:grid;gap:20px;width:min(640px,100%)">
+  <div class="ui-tabs ui-tabs--pills" data-ui-tabs>
+    <div class="ui-tabs__list" role="tablist" aria-label="Theme preview">
+      <button class="ui-tabs__tab" role="tab" id="th-a" aria-controls="th-a-p" aria-selected="true">Overview</button>
+      <button class="ui-tabs__tab" role="tab" id="th-b" aria-controls="th-b-p" aria-selected="false" tabindex="-1">Details</button>
+    </div>
+    <div class="ui-tabs__panel" role="tabpanel" id="th-a-p" aria-labelledby="th-a" tabindex="0" hidden><p style="margin:0">Tabs, cards, fields, alerts and buttons in this theme.</p></div>
+    <div class="ui-tabs__panel" role="tabpanel" id="th-b-p" aria-labelledby="th-b" tabindex="0" hidden><p style="margin:0">Tabs, cards, fields, alerts and buttons in this theme.</p></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;align-items:start">
+    <article class="ui-card">
+      <div class="ui-card__body">
+        <p class="ui-card__eyebrow">Project</p>
+        <h3 class="ui-card__title">Spring launch</h3>
+        <p class="ui-card__text">Landing page, email and social assets for the new collection.</p>
+      </div>
+      <div class="ui-card__actions">
+        <button class="ui-button ui-button--sm" type="button">Open</button>
+        <button class="ui-button ui-button--sm ui-button--secondary" type="button">Share</button>
+      </div>
+    </article>
+    <div style="display:grid;gap:14px">
+      <div class="ui-field">
+        <label class="ui-field__label" for="th-email">Email</label>
+        <input class="ui-field__input" id="th-email" type="email" placeholder="name@example.com">
+      </div>
+      <div class="ui-alert ui-alert--success" role="status"><p class="ui-alert__text">Settings saved.</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="ui-button" type="button">Primary</button>
+        <button class="ui-button ui-button--ghost" type="button">Ghost</button>
+        <button class="ui-button ui-button--danger" type="button">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>

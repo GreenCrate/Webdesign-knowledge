@@ -51,8 +51,20 @@ export function parseYamlSubset(src) {
   return out;
 }
 
+// Drop a trailing "  # comment" that is outside quotes. A value that starts with # (like #2f7d5b) is kept.
+function stripComment(s) {
+  let q = null;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (q) { if (ch === q) q = null; continue; }
+    if (ch === '"' || ch === "'") q = ch;
+    else if (ch === '#' && i > 0 && /\s/.test(s[i - 1])) return s.slice(0, i);
+  }
+  return s;
+}
+
 function parseScalarOrList(s) {
-  s = s.trim();
+  s = stripComment(s).trim();
   if (s.startsWith('[') && s.endsWith(']')) {
     const inner = s.slice(1, -1).trim();
     if (!inner) return [];

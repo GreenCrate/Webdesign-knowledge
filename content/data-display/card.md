@@ -8,7 +8,7 @@ related: [button, stack]
 requires: [button]
 specs:
   Element: <article>
-  Base class: gc-card
+  Base class: ui-card
   Parts: __media, __body, __title, __text, __actions
   Variants: --link (whole card clickable), --flat
   JavaScript: None
@@ -19,25 +19,25 @@ updated: 2026-12-06
 
 Use a card for one item in a collection: a product, an article, a project. Put cards in a grid or a [[stack]]. Keep the title short and the text to two or three lines.
 
-If the whole card should open one page, add `gc-card--link` and put the link on the title. A pseudo-element stretches the link over the card, so there is only one link to tab to and screen readers hear the title as its name. Buttons from [[button]] can go in `__actions` on normal cards.
+If the whole card should open one page, add `ui-card--link` and put the link on the title. A pseudo-element stretches the link over the card, so there is only one link to tab to and screen readers hear the title as its name. Buttons from [[button]] can go in `__actions` on normal cards.
 
 ## Variants {#variants}
 
 ```html preview "Whole-card link"
-<article class="gc-card gc-card--link" style="max-width:300px">
-  <div class="gc-card__body">
-    <h3 class="gc-card__title"><a href="#">Design tokens</a></h3>
-    <p class="gc-card__text">Colours, spacing and type shared by every component.</p>
+<article class="ui-card ui-card--link" style="max-width:300px">
+  <div class="ui-card__body">
+    <h3 class="ui-card__title"><a href="#">Design tokens</a></h3>
+    <p class="ui-card__text">Colours, spacing and type shared by every component.</p>
   </div>
 </article>
 ```
 
 ```html preview "Flat, no media"
-<article class="gc-card gc-card--flat" style="max-width:300px">
-  <div class="gc-card__body">
-    <p class="gc-card__eyebrow">Release</p>
-    <h3 class="gc-card__title">Version 1.2</h3>
-    <p class="gc-card__text">Adds tabs and dialog. No breaking changes.</p>
+<article class="ui-card ui-card--flat" style="max-width:300px">
+  <div class="ui-card__body">
+    <p class="ui-card__eyebrow">Release</p>
+    <h3 class="ui-card__title">Version 1.2</h3>
+    <p class="ui-card__text">Adds tabs and dialog. No breaking changes.</p>
   </div>
 </article>
 ```

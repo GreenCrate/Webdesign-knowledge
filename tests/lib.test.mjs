@@ -80,3 +80,8 @@ test('components publish code, demos and tokens', () => {
     fs.rmSync('dist-test-c', { recursive: true, force: true });
   }
 });
+
+test('frontmatter strips inline comments but keeps hex values', () => {
+  const d = parseYamlSubset(['type: component   # a comment', 'tags: [a, b]  # c', 'colors:', '  Moss: "#2f7d5b"', '  Sand: #e9dcc3  # warm', 'title: "Issue # 3"'].join('\n'));
+  assert.deepEqual(d, { type: 'component', tags: ['a', 'b'], colors: { Moss: '#2f7d5b', Sand: '#e9dcc3' }, title: 'Issue # 3' });
+});

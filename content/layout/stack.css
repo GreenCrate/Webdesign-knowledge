@@ -1,14 +1,14 @@
-.gc-stack,
-.gc-cluster { --gc-gap: var(--gc-space-4); gap: var(--gc-gap); margin: 0; padding: 0; }
-.gc-stack { display: flex; flex-direction: column; }
-.gc-cluster { display: flex; flex-wrap: wrap; align-items: center; }
-.gc-cluster--between { justify-content: space-between; }
+.ui-stack,
+.ui-cluster { --ui-gap: var(--ui-space-4); gap: var(--ui-gap); margin: 0; padding: 0; }
+.ui-stack { display: flex; flex-direction: column; }
+.ui-cluster { display: flex; flex-wrap: wrap; align-items: center; }
+.ui-cluster--between { justify-content: space-between; }
 
-.gc-stack--tight,
-.gc-cluster--tight { --gc-gap: var(--gc-space-2); }
-.gc-stack--loose,
-.gc-cluster--loose { --gc-gap: var(--gc-space-6); }
+.ui-stack--tight,
+.ui-cluster--tight { --ui-gap: var(--ui-space-2); }
+.ui-stack--loose,
+.ui-cluster--loose { --ui-gap: var(--ui-space-6); }
 
-ul.gc-stack,
-ul.gc-cluster,
-ol.gc-stack { list-style: none; }
+ul.ui-stack,
+ul.ui-cluster,
+ol.ui-stack { list-style: none; }

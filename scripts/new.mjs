@@ -19,7 +19,7 @@ const dir = path.join(ROOT, 'content', section);
 if (fs.existsSync(path.join(dir, `${id}.md`))) { console.error(`content/${section}/${id}.md already exists.`); process.exit(1); }
 
 const title = titleArg || id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
-const cls = `gc-${id}`;
+const cls = `ui-${id}`;
 const today = new Date().toISOString().slice(0, 10);
 const type = section === 'page-sections' ? 'pattern' : 'component';
 const files = {
@@ -54,7 +54,7 @@ When to use it, and how to put it on a page.
 - Roles, labels and keyboard support.
 `,
   html: `<div class="${cls}">${title}</div>\n`,
-  css: `.${cls} {\n  padding: var(--gc-space-4);\n  border-radius: var(--gc-radius);\n  background: var(--gc-color-surface);\n  color: var(--gc-color-text);\n  font-family: var(--gc-font);\n}\n`,
+  css: `.${cls} {\n  padding: var(--ui-space-4);\n  border-radius: var(--ui-radius);\n  background: var(--ui-color-surface);\n  color: var(--ui-color-text);\n  font-family: var(--ui-font);\n}\n`,
 };
 for (const [ext, body] of Object.entries(files)) fs.writeFileSync(path.join(dir, `${id}.${ext}`), body);
 console.log(`Created content/${section}/${id}.md, .html and .css. Run "npm run dev" to see it.`);

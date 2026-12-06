@@ -1,8 +1,8 @@
 {
-  "name": "greencrate-components",
+  "name": "webdesign-knowledge",
   "version": "0.1.0",
   "private": true,
-  "description": "GreenCrate web component library: Markdown docs + HTML/CSS/JS per component -> static site with live previews and JSON for people and AI.",
+  "description": "Web component library: Markdown docs + HTML/CSS/JS per component -> static site with live previews and JSON for people and AI.",
   "type": "module",
   "engines": { "node": ">=18" },
   "scripts": {

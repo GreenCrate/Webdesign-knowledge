@@ -1,68 +1,68 @@
 /*
- * GreenCrate design tokens.
+ * Design tokens.
  * Include this file once per page; every component reads these custom properties.
  * Rebrand by changing values here, never by editing component CSS.
  */
 :root {
   /* Typography */
-  --gc-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
-  --gc-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --gc-text-xs: .75rem;
-  --gc-text-sm: .875rem;
-  --gc-text-md: 1rem;
-  --gc-text-lg: 1.125rem;
-  --gc-text-xl: 1.375rem;
-  --gc-weight-medium: 550;
-  --gc-weight-bold: 650;
+  --ui-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
+  --ui-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ui-text-xs: .75rem;
+  --ui-text-sm: .875rem;
+  --ui-text-md: 1rem;
+  --ui-text-lg: 1.125rem;
+  --ui-text-xl: 1.375rem;
+  --ui-weight-medium: 550;
+  --ui-weight-bold: 650;
 
   /* Colour */
-  --gc-color-bg: #fbfaf7;
-  --gc-color-surface: #ffffff;
-  --gc-color-sunken: #f4f2ec;
-  --gc-color-text: #1d2320;
-  --gc-color-text-muted: #59615c;
-  --gc-color-border: #e6e3da;
-  --gc-color-border-strong: #c9c4b6;
-  --gc-color-accent: #2f7d5b;
-  --gc-color-accent-hover: #256a4c;
-  --gc-color-accent-contrast: #ffffff;
-  --gc-color-accent-soft: #e5f1ea;
-  --gc-color-info: #2b5f9e;
-  --gc-color-info-soft: #e7eff9;
-  --gc-color-success: #2f7d5b;
-  --gc-color-success-soft: #e5f1ea;
-  --gc-color-warning: #8a5a0e;
-  --gc-color-warning-soft: #fbf1dc;
-  --gc-color-danger: #b42318;
-  --gc-color-danger-hover: #961d14;
-  --gc-color-danger-soft: #fbe9e7;
-  --gc-color-backdrop: rgb(20 26 23 / .45);
+  --ui-color-bg: #fbfaf7;
+  --ui-color-surface: #ffffff;
+  --ui-color-sunken: #f4f2ec;
+  --ui-color-text: #1d2320;
+  --ui-color-text-muted: #59615c;
+  --ui-color-border: #e6e3da;
+  --ui-color-border-strong: #c9c4b6;
+  --ui-color-accent: #2f7d5b;
+  --ui-color-accent-hover: #256a4c;
+  --ui-color-accent-contrast: #ffffff;
+  --ui-color-accent-soft: #e5f1ea;
+  --ui-color-info: #2b5f9e;
+  --ui-color-info-soft: #e7eff9;
+  --ui-color-success: #2f7d5b;
+  --ui-color-success-soft: #e5f1ea;
+  --ui-color-warning: #8a5a0e;
+  --ui-color-warning-soft: #fbf1dc;
+  --ui-color-danger: #b42318;
+  --ui-color-danger-hover: #961d14;
+  --ui-color-danger-soft: #fbe9e7;
+  --ui-color-backdrop: rgb(20 26 23 / .45);
 
   /* Space (4 px scale) */
-  --gc-space-1: 4px;
-  --gc-space-2: 8px;
-  --gc-space-3: 12px;
-  --gc-space-4: 16px;
-  --gc-space-5: 24px;
-  --gc-space-6: 32px;
-  --gc-space-7: 48px;
-  --gc-space-8: 64px;
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-5: 24px;
+  --ui-space-6: 32px;
+  --ui-space-7: 48px;
+  --ui-space-8: 64px;
 
   /* Shape and depth */
-  --gc-radius-sm: 6px;
-  --gc-radius: 10px;
-  --gc-radius-lg: 16px;
-  --gc-radius-pill: 999px;
-  --gc-shadow-sm: 0 1px 2px rgb(30 40 35 / .08);
-  --gc-shadow: 0 4px 14px -4px rgb(30 40 35 / .16);
-  --gc-shadow-lg: 0 18px 48px -12px rgb(30 40 35 / .3);
-  --gc-focus-ring: 0 0 0 3px rgb(47 125 91 / .35);
+  --ui-radius-sm: 6px;
+  --ui-radius: 10px;
+  --ui-radius-lg: 16px;
+  --ui-radius-pill: 999px;
+  --ui-shadow-sm: 0 1px 2px rgb(30 40 35 / .08);
+  --ui-shadow: 0 4px 14px -4px rgb(30 40 35 / .16);
+  --ui-shadow-lg: 0 18px 48px -12px rgb(30 40 35 / .3);
+  --ui-focus-ring: 0 0 0 3px rgb(47 125 91 / .35);
 
   /* Motion */
-  --gc-duration: 150ms;
-  --gc-ease: cubic-bezier(.2, .7, .2, 1);
+  --ui-duration: 150ms;
+  --ui-ease: cubic-bezier(.2, .7, .2, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { --gc-duration: 0ms; }
+  :root { --ui-duration: 0ms; }
 }

@@ -25,7 +25,42 @@ const STATUSES = ['stable', 'beta', 'draft', 'deprecated'];
 const CODE_TYPES = ['component', 'pattern'];
 const LAYOUTS = ['centered', 'padded', 'fullscreen'];
 const KNOWN_KEYS = ['id', 'title', 'type', 'summary', 'tags', 'related', 'specs', 'source', 'updated', 'order', 'preview',
-  'status', 'layout', 'previewHeight', 'requires'];
+  'status', 'layout', 'previewHeight', 'requires', 'colors'];
+const HEX_RE = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
+// Components a theme is shown on when it has no <id>.html of its own (see content/_theme-showcase.html).
+const THEME_SHOWCASE_REQUIRES = ['button', 'text-field', 'alert', 'card', 'tabs'];
+const SHOWCASE = path.join(CONTENT, '_theme-showcase.html');
+
+// --- Colour palettes -------------------------------------------------------
+const hexToRgb = (hex) => {
+  let h = hex.slice(1);
+  if (h.length === 3) h = [...h].map((c) => c + c).join('');
+  return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+};
+const luminance = (hex) => {
+  const [r, g, b] = hexToRgb(hex).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a, b) => { const [x, y] = [luminance(a), luminance(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+function paletteCss(title, colors) {
+  return `/* ${title} */\n:root {\n${Object.entries(colors).map(([n, v]) => `  --color-${slugify(n)}: ${String(v).toLowerCase()};`).join('\n')}\n}\n`;
+}
+function paletteHtml(colors) {
+  return `<ul class="palette">\n${Object.entries(colors).map(([n, v]) => {
+    const hex = String(v).toLowerCase();
+    const onWhite = contrast(hex, '#ffffff');
+    const onBlack = contrast(hex, '#000000');
+    const text = onWhite >= onBlack ? '#ffffff' : '#000000';
+    const ratio = Math.max(onWhite, onBlack);
+    const grade = ratio >= 7 ? 'AAA' : ratio >= 4.5 ? 'AA' : ratio >= 3 ? 'AA large' : 'Fail';
+    return `  <li class="palette__swatch">
+    <span class="palette__chip" style="background:${hex};color:${text}">Aa</span>
+    <span class="palette__name">${esc(n)}</span>
+    <code class="palette__hex">${hex}</code>
+    <span class="palette__contrast">${ratio.toFixed(1)}:1 ${grade} with ${text === '#ffffff' ? 'white' : 'black'} text</span>
+  </li>`;
+  }).join('\n')}\n</ul>\n`;
+}
 
 const errors = [];
 const fail = (msg) => errors.push(msg);
@@ -87,6 +122,21 @@ for (const dir of fs.readdirSync(CONTENT, { withFileTypes: true })) {
     const code = { html: readCode('.html'), css: readCode('.css'), js: readCode('.js') };
     const type = d.type || 'component';
     if (CODE_TYPES.includes(type) && !code.html) fail(`${where}: a ${type} needs markup in ${id}.html`);
+    let demoHtml = code.html;
+    if (type === 'palette') {
+      const colors = d.colors;
+      if (!colors || typeof colors !== 'object' || Array.isArray(colors) || !Object.keys(colors).length) {
+        fail(`${where}: a palette needs a colors: map of Name: "#hex"`);
+      } else {
+        for (const [n, v] of Object.entries(colors)) if (!HEX_RE.test(String(v))) fail(`${where}: colour "${n}" must be a hex value like "#2f7d5b"`);
+        if (!code.css) code.css = paletteCss(d.title || id, colors);
+        demoHtml = code.html || paletteHtml(colors);
+      }
+    }
+    if (type === 'theme') {
+      if (!code.css) fail(`${where}: a theme needs its token overrides in ${id}.css`);
+      demoHtml = code.html || (fs.existsSync(SHOWCASE) ? fs.readFileSync(SHOWCASE, 'utf8') : null);
+    }
     const status = d.status || 'beta';
     if (!STATUSES.includes(status)) fail(`${where}: status must be one of ${STATUSES.join(', ')}`);
     const layout = d.layout || 'centered';
@@ -96,15 +146,17 @@ for (const dir of fs.readdirSync(CONTENT, { withFileTypes: true })) {
       title: d.title || id,
       type,
       status,
-      layout,
-      previewHeight: Number(d.previewHeight) || 280,
+      layout: d.layout || (type === 'palette' ? 'padded' : layout),
+      previewHeight: Number(d.previewHeight) || (type === 'palette' ? 460 : type === 'theme' ? 420 : 280),
       code,
       hasCode: Boolean(code.html || code.css || code.js),
       summary: d.summary || '',
       section: section.id,
       tags: d.tags || [],
       related: d.related || [],
-      requires: d.requires || [],
+      requires: d.requires || (type === 'theme' && !code.html ? THEME_SHOWCASE_REQUIRES : []),
+      colors: type === 'palette' ? d.colors : null,
+      demoHtml,
       specs: d.specs || {},
       source: d.source || null,
       updated: d.updated || null,
@@ -198,7 +250,7 @@ function demoPage(r, markup, { title, layout }) {
   const up = '../../';
   const chain = withRequires(r);
   return `<!doctype html>
-<html lang="en">
+<html lang="en"${r.type === 'theme' ? ` data-theme="${r.id}"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -208,8 +260,8 @@ function demoPage(r, markup, { title, layout }) {
 <link rel="stylesheet" href="${up}assets/demo.css">
 ${chain.filter((c) => c.files.css).map((c) => `<link rel="stylesheet" href="${up}${c.files.css}">`).join('\n')}
 </head>
-<body class="gc-demo gc-demo--${layout}">
-<div class="gc-demo-stage">
+<body class="ui-demo ui-demo--${layout}">
+<div class="ui-demo-stage">
 ${markup.trim()}
 </div>
 ${chain.filter((c) => c.files.js).map((c) => `<script src="${up}${c.files.js}"></script>`).join('\n')}
@@ -217,9 +269,9 @@ ${chain.filter((c) => c.files.js).map((c) => `<script src="${up}${c.files.js}"><
 </html>
 `;
 }
-const demoUrl = (r) => (r.code.html ? `${urlOf(r.id)}demo.html` : null);
+const demoUrl = (r) => (r.demoHtml ? `${urlOf(r.id)}demo.html` : null);
 for (const r of resources) {
-  if (r.code.html) write(`${r.section}/${r.id}/demo.html`, demoPage(r, r.code.html, { title: `${r.title} · preview`, layout: r.layout }));
+  if (r.demoHtml) write(`${r.section}/${r.id}/demo.html`, demoPage(r, r.demoHtml, { title: `${r.title} · preview`, layout: r.layout }));
 }
 
 // Previews
@@ -243,6 +295,7 @@ const resourceRecord = (r, full) => ({
   summary: r.summary,
   tags: r.tags,
   requires: r.requires,
+  ...(r.colors ? { colors: r.colors } : {}),
   ...(full ? { specs: r.specs, ...r.extra } : {}),
   files: Object.fromEntries(Object.entries(r.files).map(([k, f]) => [k, abs(f)])),
   demo: demoUrl(r) ? abs(demoUrl(r)) : null,
@@ -307,8 +360,11 @@ const llms = [
   '',
   '1. Include tokens.css once per page.',
   '2. Add the component CSS, paste its HTML, and add its JS (if any) at the end of <body>.',
-  '3. Class names use the `gc-` prefix with BEM-style modifiers (`gc-button--secondary`). JS hooks use `data-gc-*` attributes.',
+  '3. Class names use the `ui-` prefix with BEM-style modifiers (`ui-button--secondary`). JS hooks use `data-ui-*` attributes.',
   '4. Keep the accessibility notes in each component (roles, labels, keyboard support).',
+  '',
+  'Colour palettes (`type: palette`) list their colours in `colors` and publish them as CSS custom properties (`--color-<name>`).',
+  'Themes (`type: theme`) are CSS files that override the tokens inside `[data-theme="<id>"]`; set that attribute on <html> to apply one.',
   '',
   ...sections.flatMap((s) => [
     `## ${s.title}`,
@@ -451,7 +507,7 @@ function previewHtml(r, up, cls = '', live = false) {
   return `<span class="preview-fallback ${cls}" aria-hidden="true">${icon(typeIcon(r.type))}</span>`;
 }
 function typeIcon(type) {
-  return { component: 'box', pattern: 'panels', utility: 'code', guide: 'book', document: 'file' }[type] || 'box';
+  return { component: 'box', pattern: 'panels', palette: 'palette', theme: 'theme', utility: 'code', guide: 'book', document: 'file' }[type] || 'box';
 }
 const statusBadge = (r) => `<span class="status status-${r.status}">${esc(capitalize(r.status))}</span>`;
 

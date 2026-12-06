@@ -1,8 +1,6 @@
-# GreenCrate Components
+# Webdesign Knowledge
 
-GreenCrate's common web component library. Every component is plain HTML, CSS and (when needed) a little JavaScript, built on one shared set of design tokens. A small dependency-free Node script turns the library into a static site with live previews and copy-ready code for people, and JSON, Markdown and `llms.txt` for tools and AI.
-
-It is built on the [GreenCrate knowledge](https://github.com/GreenCrate/knowledge) wiki template.
+A common web component library. Every component is plain HTML, CSS and (when needed) a little JavaScript, built on one shared set of design tokens. A small dependency-free Node script turns the library into a static site with live previews and copy-ready code for people, and JSON, Markdown and `llms.txt` for tools and AI.
 
 ```bash
 npm run dev                                  # build, then serve on http://localhost:4321
@@ -29,6 +27,8 @@ Each folder in `content/` is a category in the sidebar:
 | `media` | Media | image, video, gallery, carousel, icon |
 | `typography` | Typography | headings, prose, quote, code |
 | `page-sections` | Page sections | hero, feature grid, pricing, call to action, footer (`type: pattern`) |
+| `colour-palettes` | Colour palettes | named colour sets (`type: palette`) |
+| `themes` | Themes | dark mode, high contrast, brand looks (`type: theme`) |
 
 To add a category, create `content/<folder>/_section.md` with `title`, `description`, `icon` (see `scripts/icons.mjs`) and `order`.
 
@@ -65,7 +65,7 @@ related: [button]               # ids shown under "Links to"
 requires: [button]              # components whose CSS/JS this one needs (loaded in its demos)
 specs:                          # ordered facts for the Specs panel
   Element: <label> + <input>
-  Base class: gc-field
+  Base class: ui-field
   JavaScript: None
   Keyboard: Native
 layout: centered                # preview frame: centered | padded | fullscreen
@@ -89,7 +89,7 @@ When to use it and how to put it on a page. Link others with [[button]].
 
 ## Variants {#variants}
 ```html preview "Error state"
-<div class="gc-field">…</div>
+<div class="ui-field">…</div>
 ```
 
 ## Accessibility {#accessibility}
@@ -100,18 +100,50 @@ A fenced block marked `html preview "Title"` becomes a live example with a "Show
 
 ### 3. Code conventions
 
-- **Tokens, not values.** Use the custom properties in `content/_tokens.css` (`var(--gc-color-accent)`, `var(--gc-space-4)`, `var(--gc-radius)` …). Add a token there before hard-coding a new colour.
-- **Class names** start with `gc-` and use BEM: `gc-card`, `gc-card__title`, `gc-card--flat`. Private custom properties inside a component start with `--_`.
-- **JavaScript** is optional, framework-free, and hooks onto `data-gc-*` attributes (`data-gc-tabs`, `data-gc-dialog-open`). Wrap it in an IIFE, make it safe to load twice, and make the HTML correct before it runs (for example `hidden` on inactive tab panels).
-- **Accessibility first.** Native elements over ARIA, visible labels, `:focus-visible` rings with `--gc-focus-ring`, and `prefers-reduced-motion` respected.
+- **Tokens, not values.** Use the custom properties in `content/_tokens.css` (`var(--ui-color-accent)`, `var(--ui-space-4)`, `var(--ui-radius)` …). Add a token there before hard-coding a new colour.
+- **Class names** start with `ui-` and use BEM: `ui-card`, `ui-card__title`, `ui-card--flat`. Private custom properties inside a component start with `--_`.
+- **JavaScript** is optional, framework-free, and hooks onto `data-ui-*` attributes (`data-ui-tabs`, `data-ui-dialog-open`). Wrap it in an IIFE, make it safe to load twice, and make the HTML correct before it runs (for example `hidden` on inactive tab panels).
+- **Accessibility first.** Native elements over ARIA, visible labels, `:focus-visible` rings with `--ui-focus-ring`, and `prefers-reduced-motion` respected.
 - Inline `style="…"` in the `.html` file is fine for demo-only layout (spacing between example items); the component itself lives in the `.css`.
+
+### Adding a colour palette
+
+A palette needs only `content/colour-palettes/<id>.md`. List the colours in order; quote hex values:
+
+```markdown
+---
+title: Ocean dusk
+type: palette
+summary: Deep blues with a coral accent.
+colors:
+  Navy: "#1e3a5f"
+  Teal: "#1f7a8c"
+  Coral: "#e8684a"
+---
+```
+
+The build draws the swatches, shows each colour's contrast with white or black text (AA / AAA), and generates the CSS tab as custom properties (`--color-navy` …). Add `<id>.css` or `<id>.html` yourself only to override those.
+
+### Adding a theme
+
+A theme is `content/themes/<id>.md` plus `<id>.css` that overrides the `--ui-*` tokens inside `[data-theme="<id>"]`:
+
+```css
+[data-theme="dark"] {
+  --ui-color-bg: #121614;
+  --ui-color-text: #e8ede9;
+  --ui-color-accent: #5cc195;
+}
+```
+
+Apply it with `<html data-theme="dark">`. Its preview renders `content/_theme-showcase.html` (tabs, card, field, alert, buttons) in the theme; give the theme its own `<id>.html` to show something else.
 
 ### Adding a resource found elsewhere
 
 When a component comes from a site, a CodePen, a library or a screenshot:
 
 1. Pick the category, then run `npm run new -- <section> <id>`.
-2. Rewrite the markup and styles to the conventions above: `gc-` classes, tokens instead of the original colours and sizes, no framework or external dependencies.
+2. Rewrite the markup and styles to the conventions above: `ui-` classes, tokens instead of the original colours and sizes, no framework or external dependencies.
 3. Put the original URL in `source`, the author in `credit` and its `license`. Only adapt code whose license allows it; otherwise rebuild the idea from scratch.
 4. Fill in Usage, Variants and Accessibility, set `status` (start with `draft` or `beta`), then `npm run build && npm test`.
 

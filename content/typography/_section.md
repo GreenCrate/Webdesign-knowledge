@@ -4,4 +4,4 @@ description: Text styles and text blocks, such as headings, body text, prose, qu
 icon: type
 order: 9
 ---
-Typography components set type on top of the `--gc-text-*` and `--gc-font*` tokens.
+Typography components set type on top of the `--ui-text-*` and `--ui-font*` tokens.

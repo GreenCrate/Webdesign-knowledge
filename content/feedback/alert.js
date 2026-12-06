@@ -1,12 +1,12 @@
-// GreenCrate alert: [data-gc-dismiss] buttons remove their alert.
+// Alert: [data-ui-dismiss] buttons remove their alert.
 (() => {
-  if (window.__gcAlert) return;
-  window.__gcAlert = true;
+  if (window.__uiAlert) return;
+  window.__uiAlert = true;
   document.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-gc-dismiss]');
-    const alert = btn?.closest('.gc-alert');
+    const btn = e.target.closest('[data-ui-dismiss]');
+    const alert = btn?.closest('.ui-alert');
     if (!alert) return;
-    const ok = alert.dispatchEvent(new CustomEvent('gc-alert:dismiss', { bubbles: true, cancelable: true }));
+    const ok = alert.dispatchEvent(new CustomEvent('ui-alert:dismiss', { bubbles: true, cancelable: true }));
     if (ok) alert.remove();
   });
 })();

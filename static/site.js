@@ -105,14 +105,14 @@
   const fit = (f) => {
     try {
       const doc = f.contentDocument;
-      const stage = doc?.querySelector('.gc-demo-stage') || doc?.body;
+      const stage = doc?.querySelector('.ui-demo-stage') || doc?.body;
       if (stage) f.style.height = `${Math.max(Math.ceil(stage.getBoundingClientRect().height), Number(f.dataset.minHeight) || 0)}px`;
     } catch { /* cross-origin, keep default height */ }
   };
   document.querySelectorAll('iframe[data-autosize]').forEach((f) => {
     f.addEventListener('load', () => {
       fit(f);
-      try { new ResizeObserver(() => fit(f)).observe(f.contentDocument.querySelector('.gc-demo-stage') || f.contentDocument.body); } catch { /* ignore */ }
+      try { new ResizeObserver(() => fit(f)).observe(f.contentDocument.querySelector('.ui-demo-stage') || f.contentDocument.body); } catch { /* ignore */ }
     });
     if (f.contentDocument?.readyState === 'complete') fit(f);
   });

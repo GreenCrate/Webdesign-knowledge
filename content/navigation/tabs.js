@@ -1,8 +1,8 @@
-// GreenCrate tabs: WAI-ARIA tabs pattern with automatic activation.
-// Enhances every [data-gc-tabs] element; safe to load more than once.
+// Tabs: WAI-ARIA tabs pattern with automatic activation.
+// Enhances every [data-ui-tabs] element; safe to load more than once.
 (() => {
-  document.querySelectorAll('[data-gc-tabs]:not([data-gc-ready])').forEach((root) => {
-    root.setAttribute('data-gc-ready', '');
+  document.querySelectorAll('[data-ui-tabs]:not([data-ui-ready])').forEach((root) => {
+    root.setAttribute('data-ui-ready', '');
     const tabs = [...root.querySelectorAll('[role="tab"]')];
     const select = (tab, focus = true) => {
       for (const t of tabs) {
@@ -13,7 +13,7 @@
         if (panel) panel.hidden = !on;
       }
       if (focus) tab.focus();
-      root.dispatchEvent(new CustomEvent('gc-tabs:change', { detail: { tab } }));
+      root.dispatchEvent(new CustomEvent('ui-tabs:change', { detail: { tab } }));
     };
     tabs.forEach((tab, i) => {
       tab.addEventListener('click', () => select(tab));

@@ -1,12 +1,20 @@
 /* Frame for component demos (demo.html / example-N.html). Not part of any component. */
 html, body { margin: 0; }
-body.gc-demo {
-  font-family: var(--gc-font, system-ui, sans-serif);
-  color: var(--gc-color-text, #1d2320);
-  background: var(--gc-color-bg, #fbfaf7);
+body.ui-demo {
+  font-family: var(--ui-font, system-ui, sans-serif);
+  color: var(--ui-color-text, #1d2320);
+  background: var(--ui-color-bg, #fbfaf7);
   line-height: 1.5;
 }
-.gc-demo--centered .gc-demo-stage { min-height: 100vh; box-sizing: border-box; display: grid; place-items: center; padding: 24px; }
-.gc-demo--padded .gc-demo-stage { box-sizing: border-box; padding: 24px; }
-.gc-demo--fullscreen .gc-demo-stage { min-height: 100vh; }
-.gc-demo--example .gc-demo-stage { box-sizing: border-box; padding: 24px; display: flow-root; }
+.ui-demo--centered .ui-demo-stage { min-height: 100vh; box-sizing: border-box; display: grid; place-items: center; padding: 24px; }
+.ui-demo--padded .ui-demo-stage { box-sizing: border-box; padding: 24px; }
+.ui-demo--fullscreen .ui-demo-stage { min-height: 100vh; }
+.ui-demo--example .ui-demo-stage { box-sizing: border-box; padding: 24px; display: flow-root; }
+
+/* Generated colour palette swatches */
+.palette { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; font-family: var(--ui-font, system-ui, sans-serif); }
+.palette__swatch { display: grid; gap: 2px; padding: 6px 6px 10px; border: 1px solid var(--ui-color-border, #e6e3da); border-radius: 12px; background: #fff; }
+.palette__chip { display: grid; place-items: center; height: 84px; margin-bottom: 6px; border-radius: 8px; font-size: 22px; font-weight: 650; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06); }
+.palette__name { padding: 0 6px; font-weight: 600; font-size: 14px; color: #1d2320; }
+.palette__hex { padding: 0 6px; font: 13px var(--ui-font-mono, monospace); color: #4a524d; }
+.palette__contrast { padding: 0 6px; font-size: 12px; color: #6b736e; }
