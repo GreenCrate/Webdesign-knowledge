@@ -10,7 +10,7 @@ npm test
 npm run new -- <section> <id> ["Title"]      # scaffold a new component
 ```
 
-Needs Node 18 or newer. The only dependency is the engine, installed from a git tag of the private `GreenCrate/knowledge` repo (your git credentials are used).
+Needs Node 18 or newer. The only dependency is the engine, installed from a git tag of the public `GreenCrate/knowledge` repo.
 
 ## Engine and updates
 
@@ -21,7 +21,7 @@ The build, layout, base styles, theme switch and the `robots.txt` / `llms.txt` /
 - `static/custom.css` and `static/custom.js`: the Ultraviolet site colours (light and dark) and component-page styles and behaviour; `static/demo.css` and `static/favicon.svg`
 - `schema/resource.schema.json`: the component schema, used instead of the engine's
 
-To take a new engine release, change the tag in `package.json` (`…knowledge.git#v0.3.0`), run `npm install`, then `npm run build && npm test`. The engine's README lists the config keys and plugin hooks. CI installs the engine with a `KNOWLEDGE_READ_TOKEN` repository secret (a token with read access to `GreenCrate/knowledge`).
+To take a new engine release, change the tag in `package.json` (`…knowledge.git#v0.3.0`), run `npm install`, then `npm run build && npm test`. The engine's README lists the config keys and plugin hooks.
 
 ## Categories
 
