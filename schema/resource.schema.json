@@ -136,9 +136,17 @@
         },
         "js": {
           "type": "string"
+        },
+        "sampleCss": {
+          "type": "string",
+          "description": "Styles for the examples' sample content (<id>.demo.css); not part of the component."
+        },
+        "sampleJs": {
+          "type": "string",
+          "description": "Behaviour for the examples' sample content (<id>.demo.js); not part of the component."
         }
       },
-      "description": "URLs of the raw component files."
+      "description": "URLs of the raw component files. The HTML has the site's preview frames (ui-demo-*) removed."
     },
     "demo": {
       "type": [
@@ -169,15 +177,107 @@
           ]
         }
       },
-      "description": "The component source, ready to copy."
+      "description": "The component source, ready to copy. The HTML has the site's preview frames removed; with several variants, each is under a comment with its name."
     },
     "license": {
       "type": "string",
-      "description": "License of the original resource, when adapted from elsewhere."
+      "description": "Licence of the code: MIT (the library's, see LICENSE) unless the component's frontmatter names another."
     },
     "credit": {
       "type": "string",
-      "description": "Original author or site, when adapted from elsewhere."
+      "description": "Who had the idea or made the original, when a design is adapted from someone else's post or site."
+    },
+    "variants": {
+      "type": "array",
+      "description": "Present when a component shows several variants: one copy-ready snippet each, in page order.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "html"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "hint": {
+            "type": "string",
+            "description": "Short description from the example's caption."
+          },
+          "group": {
+            "type": "string",
+            "description": "Group heading the variant sits under on the page."
+          },
+          "fillsContainer": {
+            "type": "boolean",
+            "description": "Screen-sized: fills its parent, so give the wrapper a width and height."
+          },
+          "frame": {
+            "type": "string",
+            "enum": [
+              "phone",
+              "window",
+              "device"
+            ],
+            "description": "The frame the site previews it in."
+          },
+          "html": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "install": {
+      "type": "object",
+      "description": "Everything to load, in order: tokens, then required components, then the component.",
+      "properties": {
+        "order": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "\"tokens\" followed by component ids."
+        },
+        "css": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "js": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "bundle": {
+      "type": "object",
+      "description": "One-file bundles: tokens, required components, the component and its sample content styles; html is a standalone page with all of it inlined.",
+      "properties": {
+        "css": {
+          "type": "string"
+        },
+        "js": {
+          "type": "string"
+        },
+        "html": {
+          "type": "string"
+        }
+      }
+    },
+    "useWhen": {
+      "type": "string",
+      "description": "One sentence: the situation this component is the right choice for."
+    },
+    "avoidWhen": {
+      "type": "string",
+      "description": "One sentence: when not to use it, naming the better choice where there is one."
     }
   },
   "additionalProperties": true

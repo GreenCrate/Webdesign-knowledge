@@ -28,12 +28,16 @@ title: ${title}
 type: ${type}
 status: draft
 summary: One sentence on what ${title.toLowerCase()} is for.
+useWhen: "One sentence: the situation it is the right choice for."
+avoidWhen: "One sentence: when not to use it, and what to use instead."
 tags: []
 related: []
 specs:
   Element: <div>
   Base class: ${cls}
   JavaScript: None
+  Keyboard: Native
+  Reduced motion: No motion
 # source: https://where-you-found-it.example
 # credit: Original author or site
 # license: MIT
@@ -45,6 +49,11 @@ When to use it, and how to put it on a page.
 
 ## Variants {#variants}
 
+| Variant | Class | Use for |
+| --- | --- | --- |
+| Default | \`${cls}\` | The usual case |
+| Variant | \`${cls}--variant\` | When it differs |
+
 \`\`\`html preview "Variant name"
 <div class="${cls} ${cls}--variant">Variant</div>
 \`\`\`
@@ -52,6 +61,10 @@ When to use it, and how to put it on a page.
 ## Accessibility {#accessibility}
 
 - Roles, labels and keyboard support.
+
+## Sources {#sources}
+
+- [Publisher: Title](https://example.com/)
 `,
   html: `<div class="${cls}">${title}</div>\n`,
   css: `.${cls} {\n  padding: var(--ui-space-4);\n  border-radius: var(--ui-radius);\n  background: var(--ui-color-surface);\n  color: var(--ui-color-text);\n  font-family: var(--ui-font);\n}\n`,

@@ -1,22 +1,94 @@
-/* Frame for component demos (demo.html / example-N.html). Not part of any component. */
+/* Frame and shared kit for component demos (demo.html / example-N.html). Not part of any component:
+   everything here only lays out the previews, so every page shows its examples the same way.
+   A page's own demo-only styles live in content/<section>/<id>.demo.css. */
 html, body { margin: 0; }
 body.ui-demo {
   font-family: var(--ui-font, system-ui, sans-serif);
-  color: var(--ui-color-text, #1d2320);
-  background: var(--ui-color-bg, #fbfaf7);
+  color: var(--ui-color-text);
+  background: var(--ui-color-bg);
   line-height: 1.5;
 }
-.ui-demo--centered .ui-demo-stage { min-height: 100vh; box-sizing: border-box; display: grid; place-items: center; padding: 24px; }
-.ui-demo--padded .ui-demo-stage { box-sizing: border-box; padding: 24px; }
+.ui-demo-stage { box-sizing: border-box; }
+.ui-demo--centered .ui-demo-stage { min-height: 100vh; display: grid; place-items: center; padding: var(--ui-space-5); }
+.ui-demo--padded .ui-demo-stage { padding: var(--ui-space-5); }
 .ui-demo--fullscreen .ui-demo-stage { min-height: 100vh; }
-.ui-demo--example .ui-demo-stage { box-sizing: border-box; padding: 24px; display: flow-root; }
+.ui-demo--example .ui-demo-stage { padding: var(--ui-space-5); display: flow-root; }
 
-/* Generated colour palette swatches */
-.palette { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; font-family: var(--ui-font, system-ui, sans-serif); }
-.palette__swatch { display: grid; gap: 2px; padding: 6px 6px 10px; border: 1px solid var(--ui-color-border, #e6e3da); border-radius: 12px; background: #fff; }
-.palette__chip { display: grid; place-items: center; height: 84px; margin-bottom: 6px; border-radius: 8px; font-size: 22px; font-weight: 650; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06); }
-.palette__name { padding: 0 6px; font-weight: 600; font-size: 14px; color: #1d2320; }
-.palette__hex { padding: 0 6px; font: 13px var(--ui-font-mono, monospace); color: #4a524d; }
-.palette__contrast { padding: 0 6px; font-size: 12px; color: #6b736e; }
-.palette-gradient { position: relative; height: 120px; margin-bottom: 16px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08); }
-.palette-gradient code { position: absolute; left: 10px; bottom: 8px; padding: 2px 8px; border-radius: 6px; background: rgb(255 255 255 / .85); font: 12px var(--ui-font-mono, monospace); color: #1d2320; }
+/* Gallery: a grid of numbered examples. Set --ui-demo-min (column width) and --ui-demo-max (grid width) inline. */
+.ui-demo-gallery {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--ui-demo-min, 220px), 100%), 1fr));
+  gap: var(--ui-space-5) var(--ui-space-4); width: min(var(--ui-demo-max, 1000px), 100%); margin-inline: auto;
+}
+.ui-demo-group { grid-column: 1 / -1; margin: var(--ui-space-3) 0 calc(var(--ui-space-2) * -1); font-size: var(--ui-text-xs); font-weight: var(--ui-weight-bold); letter-spacing: .08em; text-transform: uppercase; color: var(--ui-color-text-muted); }
+.ui-demo-group:first-child { margin-top: 0; }
+.ui-demo-item { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--ui-space-2); min-width: 0; margin: 0; }
+.ui-demo-item--wide { grid-column: 1 / -1; }
+.ui-demo-item > figcaption { font-size: var(--ui-text-sm); font-weight: var(--ui-weight-medium); color: var(--ui-color-text); }
+.ui-demo-item > figcaption > span { margin-right: 6px; color: var(--ui-color-accent); font-variant-numeric: tabular-nums; }
+.ui-demo-item > figcaption > small { margin-left: 6px; font-size: var(--ui-text-xs); font-weight: 400; color: var(--ui-color-text-muted); }
+
+/* Tile: a quiet stage for one small example. */
+.ui-demo-tile { display: grid; place-items: center; min-width: 0; min-height: var(--ui-demo-h, 120px); box-sizing: border-box; padding: var(--ui-space-4); border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-lg); background: var(--ui-color-sunken); }
+/* Screen: a framed app screen. --phone gives it a phone's shape. */
+.ui-demo-screen { position: relative; min-width: 0; box-sizing: border-box; overflow: hidden; border: 1.5px solid var(--ui-color-border-strong); border-radius: 28px; background: var(--ui-color-bg); box-shadow: var(--ui-shadow); }
+.ui-demo-screen--phone { width: 100%; max-width: 280px; aspect-ratio: 9 / 19; margin-inline: auto; }
+/* A desktop window: full column width, fixed height, so a row of windows lines up. */
+.ui-demo-screen--window { display: grid; grid-template-rows: minmax(0, 1fr); width: 100%; height: var(--ui-demo-h, 420px); }
+.ui-demo-screen--window > * { min-width: 0; min-height: 0; }
+/* Device: a screen that takes the shape of the preview width picked above the preview.
+   Full (or any width of 600 px and more) shows desktop windows and Tablet shows landscape tablets, both one per row and filled edge to edge by their content, Mobile (under 600 px) shows phones.
+   The page sets data-ui-preview="tablet" on <html> for Tablet, since the Tablet and Full frames can be the same width. */
+.ui-demo-gallery:has(> .ui-demo-item > .ui-demo-screen--device) { --_cols: 100%; grid-template-columns: repeat(auto-fill, minmax(min(var(--_cols), 100%), 1fr)); width: min(1200px, 100%); }
+.ui-demo-screen--device { display: grid; grid-template-rows: minmax(0, 1fr); width: 100%; aspect-ratio: 16 / 9; min-height: 340px; max-height: 560px; --ui-demo-radius: 14px; border-radius: var(--ui-demo-radius); }
+.ui-demo-screen--device > * { min-width: 0; min-height: 0; }
+.ui-demo-item--wide > .ui-demo-screen--device { aspect-ratio: auto; min-height: 420px; max-height: none; }
+[data-ui-preview="tablet"] .ui-demo-screen--device { aspect-ratio: 4 / 3; min-height: 0; max-height: 600px; --ui-demo-radius: 22px; }
+@media (max-width: 599px) {
+  html:not([data-ui-preview="tablet"]) .ui-demo-gallery:has(> .ui-demo-item > .ui-demo-screen--device) { --_cols: 100%; }
+  html:not([data-ui-preview="tablet"]) .ui-demo-screen--device { aspect-ratio: 9 / 16; min-height: 0; max-height: 640px; --ui-demo-radius: 28px; }
+}
+[data-ui-preview="tablet"] .ui-demo-item--wide > .ui-demo-screen--device { aspect-ratio: auto; min-height: 420px; max-height: none; }
+@media (max-width: 599px) { html:not([data-ui-preview="tablet"]) .ui-demo-item--wide > .ui-demo-screen--device { aspect-ratio: auto; max-height: none; } }
+/* Room below or beside a control that opens something, so the open state fits the preview. */
+.ui-demo-room { display: grid; justify-items: var(--ui-demo-x, center); align-content: var(--ui-demo-y, start); width: min(var(--ui-demo-w, 420px), 100%); min-height: var(--ui-demo-h, 240px); margin-inline: auto; }
+/* Placeholder block for layout examples. */
+.ui-demo-box { padding: var(--ui-space-2) var(--ui-space-3); border-radius: var(--ui-radius-sm); background: var(--ui-color-accent-soft); color: var(--ui-color-accent); font: var(--ui-weight-medium) var(--ui-text-sm) var(--ui-font); }
+
+/* Before and after: the same content twice, side by side. */
+.ui-demo-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ui-space-4); font-family: var(--ui-font); color: var(--ui-color-text); }
+.ui-demo-compare__side { display: grid; gap: var(--ui-space-2); align-content: start; min-width: 0; }
+.ui-demo-compare__tag { justify-self: start; padding: 2px 10px; border-radius: var(--ui-radius-pill); background: var(--ui-color-accent-soft); color: var(--ui-color-accent); font-size: var(--ui-text-xs); font-weight: var(--ui-weight-bold); letter-spacing: .04em; text-transform: uppercase; }
+.ui-demo-compare__tag--before { background: var(--ui-color-danger-soft); color: var(--ui-color-danger); }
+.ui-demo-compare__tag--after { background: var(--ui-color-success-soft); color: var(--ui-color-success); }
+.ui-demo-compare__note { margin: 0; font-size: var(--ui-text-xs); color: var(--ui-color-text-muted); }
+@media (max-width: 520px) { .ui-demo-compare { grid-template-columns: 1fr; } }
+
+/* Principles: one tab per principle plus "All" (static/demo.js). Without JavaScript every principle shows. */
+.ui-principles { display: grid; gap: var(--ui-space-5); font-family: var(--ui-font); color: var(--ui-color-text); }
+.ui-principles__tabs { display: flex; flex-wrap: wrap; gap: var(--ui-space-1); justify-self: start; max-width: 100%; padding: var(--ui-space-1); border: 1px solid var(--ui-color-border); border-radius: 22px; background: var(--ui-color-surface); }
+.ui-principles__tabs [role="tab"] { flex: none; min-height: 36px; padding: 0 14px; border: 0; border-radius: var(--ui-radius-pill); background: none; color: var(--ui-color-text-muted); font: var(--ui-weight-bold) var(--ui-text-sm) var(--ui-font); white-space: nowrap; cursor: pointer; transition: background-color var(--ui-duration) var(--ui-ease), color var(--ui-duration) var(--ui-ease); }
+.ui-principles__tabs [role="tab"]:hover { color: var(--ui-color-text); }
+.ui-principles__tabs [role="tab"][aria-selected="true"] { background: var(--ui-color-accent); color: var(--ui-color-accent-contrast); }
+.ui-principles__tabs [role="tab"]:focus-visible { outline: none; box-shadow: var(--ui-focus-ring); }
+.ui-principles:not([data-ready]) .ui-principles__tabs { display: none; }
+.ui-principles__panel { display: grid; gap: var(--ui-space-7); }
+.ui-principles__item { display: grid; gap: var(--ui-space-3); }
+.ui-principles__item[hidden] { display: none; }
+/* Once the tabs run, every principle sits in the same grid cell, so the view keeps the height of the tallest one. */
+.ui-principles[data-ready] .ui-principles__item { grid-area: 1 / 1; align-content: start; }
+.ui-principles[data-ready] .ui-principles__item[hidden] { display: grid; visibility: hidden; }
+.ui-principles__title { display: flex; align-items: center; gap: 10px; margin: 0; font-size: var(--ui-text-lg); font-weight: var(--ui-weight-bold); }
+.ui-principles__title span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ui-color-sunken); font-size: var(--ui-text-xs); font-variant-numeric: tabular-nums; }
+
+/* Generated colour palette swatches. The chips show the palette's own colours; the frame follows the theme. */
+.palette { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--ui-space-4); font-family: var(--ui-font); }
+.palette__swatch { display: grid; gap: 2px; padding: 6px 6px 10px; border: 1px solid var(--ui-color-border); border-radius: 12px; background: var(--ui-color-surface); }
+.palette__chip { display: grid; place-items: center; height: 84px; margin-bottom: 6px; border-radius: 8px; font-size: 22px; font-weight: var(--ui-weight-bold); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-color-shadow) 8%, transparent); }
+.palette__name { padding: 0 6px; font-weight: var(--ui-weight-bold); font-size: var(--ui-text-sm); color: var(--ui-color-text); }
+.palette__hex { padding: 0 6px; font: 13px var(--ui-font-mono); color: var(--ui-color-text-muted); }
+.palette__contrast { padding: 0 6px; font-size: var(--ui-text-xs); color: var(--ui-color-text-muted); }
+.palette-gradient { position: relative; height: 120px; margin-bottom: var(--ui-space-4); border-radius: 12px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-color-shadow) 10%, transparent); }
+.palette-gradient code { position: absolute; left: 10px; bottom: 8px; padding: 2px 8px; border-radius: 6px; background: color-mix(in srgb, var(--ui-color-surface) 88%, transparent); font: 12px var(--ui-font-mono); color: var(--ui-color-text); }
+
+/* Off screen (see static/demo.js): animations wait until the demo is visible again. */
+html[data-ui-offscreen] *, html[data-ui-offscreen] *::before, html[data-ui-offscreen] *::after { animation-play-state: paused !important; }

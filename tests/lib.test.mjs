@@ -74,8 +74,37 @@ test('components publish code, demos and tokens', () => {
       assert.ok(fs.existsSync(`dist-test-c/data/components/${r.id}.html`), `${r.id} raw html`);
     }
     // A demo loads the CSS of the components it requires before its own.
-    const card = fs.readFileSync('dist-test-c/data-display/card/demo.html', 'utf8');
-    assert.ok(card.indexOf('button.css') > -1 && card.indexOf('button.css') < card.indexOf('card.css'));
+    const card = fs.readFileSync('dist-test-c/layout/cards/demo.html', 'utf8');
+    assert.ok(card.indexOf('button.css') > -1 && card.indexOf('button.css') < card.indexOf('cards.css'));
+    // Tools get copy-ready code: no preview frames, variants split out, bundles in load order, a licence.
+    assert.equal(index.license, 'MIT');
+    for (const r of index.resources.filter((x) => ['component', 'pattern'].includes(x.type))) {
+      const full = JSON.parse(fs.readFileSync(`dist-test-c/data/resources/${r.id}.json`, 'utf8'));
+      const snippets = [full.code.html, ...(full.variants || []).map((v) => v.html)];
+      assert.ok(snippets.every((h) => !/class="[^"]*\bui-demo-/.test(h)), `${r.id}: no demo-kit classes in published HTML`);
+      assert.ok(full.license, `${r.id} has a license`);
+      assert.equal(full.install.order[0], 'tokens');
+      assert.equal(full.install.order.at(-1), r.id);
+      assert.ok(fs.existsSync(`dist-test-c/data/bundles/${r.id}.css`) && fs.existsSync(`dist-test-c/data/bundles/${r.id}.html`), `${r.id} bundle`);
+    }
+    const nav = JSON.parse(fs.readFileSync('dist-test-c/data/resources/side-navigation.json', 'utf8'));
+    assert.ok(nav.variants.length > 1 && nav.variants.every((v) => v.id && v.title && v.html));
+    const bundle = fs.readFileSync('dist-test-c/data/bundles/input-fields.css', 'utf8');
+    assert.ok(bundle.indexOf('--- tokens ---') < bundle.indexOf('--- text-field ---') && bundle.indexOf('--- text-field ---') < bundle.indexOf('--- input-fields ---'));
+    // Agents get a token reference, a choosing guide and the rules for new UI.
+    const tokens = JSON.parse(fs.readFileSync('dist-test-c/data/tokens.json', 'utf8')).tokens;
+    assert.ok(tokens.length > 40 && tokens.every((t) => t.name.startsWith('--ui-') && t.group && t.value));
+    assert.ok(tokens.find((t) => t.name === '--ui-palette-accent').dark, 'dark values are listed');
+    const llms = fs.readFileSync('dist-test-c/llms.txt', 'utf8');
+    for (const h of ['## Choosing a component', '## Design tokens', '## Rules for building new UI with this library']) assert.ok(llms.includes(h), h);
+    assert.ok(nav.useWhen && nav.avoidWhen);
+    // Page weight: palettes and themes for the site are separate files loaded on demand, and card previews load when near the viewport.
+    assert.ok(fs.statSync('dist-test-c/assets/custom.css').size < 40_000, 'custom.css holds no per-theme CSS');
+    assert.ok(fs.existsSync('dist-test-c/assets/looks/liquid-glass.css'));
+    const home = fs.readFileSync('dist-test-c/index.html', 'utf8');
+    assert.ok(!/<span class="live-thumb"[^>]*><iframe src=/.test(home), 'card previews start without a src');
+    // llms-full.txt stays small enough for a context window: long demo markup and the CSS/JS are linked.
+    assert.ok(fs.statSync('dist-test-c/llms-full.txt').size < 200_000, 'llms-full.txt under 200 KB');
   } finally {
     fs.rmSync('dist-test-c', { recursive: true, force: true });
   }

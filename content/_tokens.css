@@ -16,21 +16,25 @@
   --ui-weight-medium: 550;
   --ui-weight-bold: 650;
 
-  /* Colour */
-  --ui-color-electric: #8327ea;
-  --ui-color-orchid: #e551c2;
-  --ui-gradient-brand: linear-gradient(180deg, #1c023e 0%, #6307ad 33%, #8327ea 67%, #e551c2 100%);
-  --ui-color-bg: #faf8fd;
-  --ui-color-surface: #ffffff;
-  --ui-color-sunken: #f3eff9;
-  --ui-color-text: #1c0f2e;
-  --ui-color-text-muted: #5b5170;
-  --ui-color-border: #e8e1f2;
-  --ui-color-border-strong: #c9bcdc;
-  --ui-color-accent: #6307ad;
-  --ui-color-accent-hover: #4b0585;
-  --ui-color-accent-contrast: #ffffff;
-  --ui-color-accent-soft: #f0e6fb;
+  /* Palette layer (Ultraviolet). A colour palette sets these with data-palette="<id>";
+     data-mode="dark" switches them to the palette's dark values (themes/dark.css for Ultraviolet). */
+  --ui-palette-bg: #faf8fd;
+  --ui-palette-surface: #ffffff;
+  --ui-palette-sunken: #f3eff9;
+  --ui-palette-text: #1c0f2e;
+  --ui-palette-text-muted: #5b5170;
+  --ui-palette-border: #e8e1f2;
+  --ui-palette-border-strong: #c9bcdc;
+  --ui-palette-accent: #6307ad;
+  --ui-palette-accent-hover: #4b0585;
+  --ui-palette-accent-contrast: #ffffff;
+  --ui-palette-accent-soft: #f0e6fb;
+  --ui-palette-electric: #8327ea;
+  --ui-palette-orchid: #e551c2;
+  --ui-palette-glow: #6307ad;
+  --ui-palette-gradient: linear-gradient(180deg, #1c023e 0%, #6307ad 33%, #8327ea 67%, #e551c2 100%);
+
+  /* Status colours (not part of a palette) */
   --ui-color-info: #2b5f9e;
   --ui-color-info-soft: #e7eff9;
   --ui-color-success: #2f7d5b;
@@ -41,6 +45,11 @@
   --ui-color-danger-hover: #961d14;
   --ui-color-danger-soft: #fbe9e7;
   --ui-color-backdrop: rgb(28 2 62 / .5);
+  --ui-color-on-status: #ffffff;        /* text and icons on a solid status colour (danger button, alert icon) */
+
+  /* Fixed roles that are not part of a palette */
+  --ui-color-on-media: #ffffff;         /* text over photos, video and dark scrims */
+  --ui-color-shadow: #1c023e;           /* base colour for shadows and scrims: color-mix(in srgb, var(--ui-color-shadow) 20%, transparent) */
 
   /* Space (4 px scale) */
   --ui-space-1: 4px;
@@ -60,13 +69,36 @@
   --ui-shadow-sm: 0 1px 2px rgb(28 2 62 / .08);
   --ui-shadow: 0 4px 14px -4px rgb(28 2 62 / .16);
   --ui-shadow-lg: 0 18px 48px -12px rgb(28 2 62 / .3);
-  --ui-focus-ring: 0 0 0 3px rgb(131 39 234 / .4);
 
   /* Motion */
   --ui-duration: 150ms;
   --ui-ease: cubic-bezier(.2, .7, .2, 1);
 }
 
+/* Colour tokens the components read. They point at the palette layer; a theme (data-theme="<id>")
+   remaps them to change the style, for example frosted glass or high contrast. Repeated on the
+   attribute selectors so a palette, mode or theme set on a wrapper element works too. */
+:root, [data-palette], [data-mode], [data-theme] {
+  --ui-color-bg: var(--ui-palette-bg);
+  --ui-color-surface: var(--ui-palette-surface);
+  --ui-color-sunken: var(--ui-palette-sunken);
+  --ui-color-text: var(--ui-palette-text);
+  --ui-color-text-muted: var(--ui-palette-text-muted);
+  --ui-color-border: var(--ui-palette-border);
+  --ui-color-border-strong: var(--ui-palette-border-strong);
+  --ui-color-accent: var(--ui-palette-accent);
+  --ui-color-accent-hover: var(--ui-palette-accent-hover);
+  --ui-color-accent-contrast: var(--ui-palette-accent-contrast);
+  --ui-color-accent-soft: var(--ui-palette-accent-soft);
+  --ui-color-electric: var(--ui-palette-electric);
+  --ui-color-orchid: var(--ui-palette-orchid);
+  --ui-gradient-brand: var(--ui-palette-gradient);
+  --ui-focus-ring: 0 0 0 3px color-mix(in srgb, var(--ui-palette-electric) 45%, transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root { --ui-duration: 0ms; }
 }
+
+/* The one shared utility: text for screen readers only (status messages, names for icon-only controls). */
+.ui-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
