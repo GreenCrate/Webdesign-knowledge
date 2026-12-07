@@ -36,7 +36,7 @@ test('build succeeds and writes HTML, data, robots.txt and llms.txt', () => {
       assert.ok(fs.existsSync(`dist-test/data/resources/${r.id}.json`), r.id);
       assert.ok(fs.existsSync(`dist-test/id/${r.id}/index.html`), r.id);
     }
-    assert.match(fs.readFileSync('dist-test/robots.txt', 'utf8'), /Allow: \/data\//);
+    assert.match(fs.readFileSync('dist-test/robots.txt', 'utf8'), /Allow: \/(\S+\/)?data\//);
     assert.ok(fs.existsSync('dist-test/llms.txt'));
   } finally {
     fs.rmSync('dist-test', { recursive: true, force: true });

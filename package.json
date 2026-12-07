@@ -15,6 +15,6 @@
     "new": "node scripts/new.mjs"
   },
   "dependencies": {
-    "knowledge-wiki": "git+https://github.com/GreenCrate/knowledge.git#v0.2.0"
+    "knowledge-wiki": "git+https://github.com/GreenCrate/knowledge.git#v0.3.0"
   }
 }
