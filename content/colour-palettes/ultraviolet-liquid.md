@@ -12,16 +12,15 @@ colors:
   Orchid: "#e551c2"
   Lavender: "#d075fc"
 specs:
-  Colours: 4
-  Gradient: 4 stops, 180°
   Mood: Bold, luxurious
+  Use for: Background Midnight, buttons Ultraviolet, gradients with Orchid
 source: https://one.design
 credit: one.design, "Folder papers" series, no. 49 (Liquid)
 updated: 2026-12-06
 ---
 ## Usage {#usage}
 
-Midnight is a deep background; Ultraviolet and Orchid make strong buttons and gradients. Compare with the cooler [[ultraviolet]] study, which shares the first and last colours.
+Midnight is a deep background; Ultraviolet and Orchid make strong buttons and gradients. Compare with the cooler [[ultraviolet]] study, which shares Midnight and Orchid.
 
 ## Accessibility {#accessibility}
 

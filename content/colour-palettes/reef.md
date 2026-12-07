@@ -12,9 +12,8 @@ colors:
   Sky: "#91e0f7"
   Lilac: "#f0c0fd"
 specs:
-  Colours: 4
-  Gradient: Liquid gradient, 4 stops, 180°
-  RGB: 1 92 136 · 2 196 161 · 145 224 247 · 240 192 253
+  Mood: Fresh, oceanic
+  Use for: Text panels on Ocean, accent Lagoon, soft fills Sky and Lilac
 source: https://www.threads.com/@mergerocks
 credit: merge (@mergerocks), "Gradient studies" 02
 updated: 2026-12-06

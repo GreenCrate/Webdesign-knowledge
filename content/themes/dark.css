@@ -1,17 +1,22 @@
-/* Dark theme: apply with <html data-theme="dark"> */
-[data-theme="dark"] {
+/* Dark mode: apply with <html data-mode="dark">. Works with any palette and theme.
+   The palette values below are Ultraviolet's; other palettes bring their own dark values. */
+[data-mode="dark"] {
   color-scheme: dark;
-  --ui-color-bg: #120a1c;
-  --ui-color-surface: #1b1229;
-  --ui-color-sunken: #251a37;
-  --ui-color-text: #f1eafb;
-  --ui-color-text-muted: #b4a8c8;
-  --ui-color-border: #30254a;
-  --ui-color-border-strong: #4a3c66;
-  --ui-color-accent: #b48cff;
-  --ui-color-accent-hover: #c9abff;
-  --ui-color-accent-contrast: #1c023e;
-  --ui-color-accent-soft: #2d1a4d;
+  --ui-palette-bg: #120a1c;
+  --ui-palette-surface: #1b1229;
+  --ui-palette-sunken: #251a37;
+  --ui-palette-text: #f1eafb;
+  --ui-palette-text-muted: #b4a8c8;
+  --ui-palette-border: #30254a;
+  --ui-palette-border-strong: #4a3c66;
+  --ui-palette-accent: #b48cff;
+  --ui-palette-accent-hover: #c9abff;
+  --ui-palette-accent-contrast: #1c023e;
+  --ui-palette-accent-soft: #2d1a4d;
+  --ui-palette-electric: #a46bff;
+  --ui-palette-orchid: #e551c2;
+  --ui-palette-glow: #8327ea;
+
   --ui-color-info: #7fb2ec;
   --ui-color-info-soft: #1c2a3b;
   --ui-color-success: #5cc195;
@@ -22,8 +27,9 @@
   --ui-color-danger-hover: #f49a90;
   --ui-color-danger-soft: #3a1f1c;
   --ui-color-backdrop: rgb(0 0 0 / .6);
+  --ui-color-on-status: #120a1c;
+  --ui-color-shadow: #000000;
   --ui-shadow-sm: 0 1px 2px rgb(0 0 0 / .4);
   --ui-shadow: 0 6px 18px -6px rgb(0 0 0 / .55);
   --ui-shadow-lg: 0 24px 56px -12px rgb(0 0 0 / .7);
-  --ui-focus-ring: 0 0 0 3px rgb(229 81 194 / .55);
 }

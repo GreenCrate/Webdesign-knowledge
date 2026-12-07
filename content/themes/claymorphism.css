@@ -1,0 +1,21 @@
+/* Claymorphism: apply with <html data-theme="claymorphism">. Style only. Puffy, rounded shapes in soft palette
+   tints, lit from the top left: an outer drop shadow plus a light inner highlight and a darker inner shade. */
+[data-theme="claymorphism"] {
+  --_hi: color-mix(in srgb, #ffffff 70%, transparent);
+  --_lo: color-mix(in srgb, var(--ui-palette-accent) 22%, transparent);
+  --ui-color-surface: color-mix(in srgb, var(--ui-palette-electric) 10%, var(--ui-palette-surface));
+  --ui-color-sunken: color-mix(in srgb, var(--ui-palette-orchid) 12%, var(--ui-palette-surface));
+  --ui-color-border: transparent;
+  --ui-radius-sm: 16px;
+  --ui-radius: 22px;
+  --ui-radius-lg: 32px;
+  --ui-shadow-sm: 0 6px 12px -4px var(--_lo), inset 2px 2px 4px var(--_hi), inset -2px -2px 4px var(--_lo);
+  --ui-shadow: 0 14px 28px -10px var(--_lo), inset 4px 4px 8px var(--_hi), inset -4px -4px 8px var(--_lo);
+  --ui-shadow-lg: 0 24px 40px -14px var(--_lo), inset 6px 6px 12px var(--_hi), inset -6px -6px 12px var(--_lo);
+  --ui-focus-ring: 0 0 0 4px color-mix(in srgb, var(--ui-palette-accent) 40%, transparent);
+}
+[data-theme="claymorphism"][data-mode="dark"] { --_hi: color-mix(in srgb, #ffffff 14%, transparent); --_lo: color-mix(in srgb, #000000 55%, transparent); }
+[data-theme="claymorphism"] :is(.ui-card, .ui-alert) { border-color: transparent; box-shadow: var(--ui-shadow); }
+[data-theme="claymorphism"] .ui-button { border-radius: 999px; border-color: transparent; box-shadow: var(--ui-shadow-sm); }
+[data-theme="claymorphism"] .ui-button:not(.ui-button--secondary, .ui-button--ghost) { box-shadow: 0 8px 16px -6px color-mix(in srgb, var(--ui-color-accent) 60%, transparent), inset 2px 2px 4px color-mix(in srgb, #ffffff 40%, transparent), inset -2px -3px 5px color-mix(in srgb, #000000 22%, transparent); }
+[data-theme="claymorphism"] :is(.ui-field__input, .ui-input) { border-color: transparent; background: var(--ui-color-sunken); box-shadow: inset 3px 3px 6px var(--_lo), inset -2px -2px 4px var(--_hi); }

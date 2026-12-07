@@ -1,0 +1,29 @@
+/* Neumorphism: apply with <html data-theme="neumorphism">. Style only. Surfaces share the background colour
+   and are shaped by two soft shadows, a light one up-left and a dark one down-right. Pressed and input states are inset. */
+[data-theme="neumorphism"] {
+  --_base: var(--ui-palette-bg);
+  --_light: color-mix(in srgb, var(--_base) 30%, #ffffff);
+  --_dark: color-mix(in srgb, var(--_base) 82%, #000000);
+  --ui-color-bg: var(--_base);
+  --ui-color-surface: var(--_base);
+  --ui-color-sunken: var(--_base);
+  --ui-color-border: transparent;
+  --ui-color-border-strong: color-mix(in srgb, var(--ui-palette-text) 18%, transparent);
+  --ui-radius-sm: 12px;
+  --ui-radius: 16px;
+  --ui-radius-lg: 24px;
+  --ui-shadow-sm: -3px -3px 6px var(--_light), 3px 3px 6px var(--_dark);
+  --ui-shadow: -6px -6px 14px var(--_light), 6px 6px 14px var(--_dark);
+  --ui-shadow-lg: -10px -10px 24px var(--_light), 10px 10px 24px var(--_dark);
+  --ui-shadow-in: inset -3px -3px 6px var(--_light), inset 3px 3px 6px var(--_dark);
+  --ui-focus-ring: 0 0 0 3px color-mix(in srgb, var(--ui-palette-accent) 55%, transparent);
+}
+[data-theme="neumorphism"][data-mode="dark"] {
+  --_light: color-mix(in srgb, var(--_base) 88%, #ffffff);
+  --_dark: color-mix(in srgb, var(--_base) 55%, #000000);
+}
+[data-theme="neumorphism"] :is(.ui-card, .ui-alert) { border-color: transparent; box-shadow: var(--ui-shadow); }
+[data-theme="neumorphism"] .ui-button { border-radius: 999px; box-shadow: var(--ui-shadow-sm); }
+[data-theme="neumorphism"] .ui-button:active, [data-theme="neumorphism"] .ui-button[aria-pressed="true"] { box-shadow: var(--ui-shadow-in); }
+[data-theme="neumorphism"] .ui-button--secondary, [data-theme="neumorphism"] .ui-button--ghost { background: var(--_base); border-color: transparent; }
+[data-theme="neumorphism"] :is(.ui-field__input, .ui-input) { border-color: transparent; background: var(--_base); box-shadow: var(--ui-shadow-in); }

@@ -1,0 +1,20 @@
+/* Risograph: apply with <html data-theme="risograph">. Style only. Flat spot-colour ink with paper grain and
+   slightly misregistered second-colour shadows, as if printed in two passes. Pair it with the Riso palette. */
+[data-theme="risograph"] {
+  --_ink2: var(--ui-palette-orchid);
+  --_grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ui-color-border: transparent;
+  --ui-radius-sm: 6px;
+  --ui-radius: 10px;
+  --ui-radius-lg: 14px;
+  --ui-shadow-sm: 2px 2px 0 color-mix(in srgb, var(--_ink2) 70%, transparent);
+  --ui-shadow: 4px 3px 0 color-mix(in srgb, var(--_ink2) 70%, transparent);
+  --ui-shadow-lg: 6px 5px 0 color-mix(in srgb, var(--_ink2) 70%, transparent);
+  --ui-focus-ring: 0 0 0 3px color-mix(in srgb, var(--ui-palette-electric) 70%, transparent);
+  background: var(--_grain), var(--ui-palette-bg);
+}
+[data-theme="risograph"] body.ui-demo { background: transparent; }
+[data-theme="risograph"] :is(.ui-card, .ui-alert) { background-image: var(--_grain); background-color: color-mix(in srgb, var(--ui-palette-electric) 22%, var(--ui-palette-surface)); box-shadow: var(--ui-shadow); mix-blend-mode: multiply; }
+[data-theme="risograph"] .ui-button { box-shadow: var(--ui-shadow-sm); background-image: var(--_grain); mix-blend-mode: multiply; }
+[data-theme="risograph"] :is(h1, h2, h3, .ui-card__title) { text-shadow: 1.5px 1px 0 color-mix(in srgb, var(--_ink2) 65%, transparent); }
+[data-theme="risograph"][data-mode="dark"] :is(.ui-card, .ui-alert, .ui-button) { mix-blend-mode: normal; }

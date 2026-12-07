@@ -1,0 +1,131 @@
+/* Prism glass: apply with <html data-theme="prism-glass">. Style only: every surface colour comes from the palette.
+   Thick optical glass over moving light. Behind the page, soft caustic light drifts under a film grain. Glass panels
+   bend that backdrop through an SVG filter that splits it into seven colour bands (the rainbow fringe at the edges),
+   and carry a curved, bright rim. Buttons and fields are small lenses of their own. Refraction needs the
+   #ui-prism-glass and #ui-prism-lens filters in the page and a browser that draws SVG filters in backdrop-filter
+   (Chromium); everywhere else the glass is frosted. The rim colours are the fixed colours of a spectrum. */
+[data-theme="prism-glass"] {
+  --ui-prism-tint: color-mix(in srgb, var(--ui-palette-surface) 26%, transparent);
+  --ui-prism-blur: blur(16px) saturate(170%);
+  --ui-prism-refract: url(#ui-prism-glass) blur(2px) saturate(160%) brightness(1.06);
+  --ui-prism-lens: url(#ui-prism-lens) blur(1px) saturate(170%) brightness(1.1);
+  /* Meniscus and Fresnel rim: a bright top edge, then spectral edges (cool on the left, warm on the right and below),
+     a soft inner glow where the glass curves up, and a shaded lower lip. */
+  --ui-prism-rim:
+    inset 0 1.5px 0 color-mix(in srgb, #ffffff 92%, transparent),
+    inset 1.5px 0 0 color-mix(in srgb, #7fd4ff 70%, transparent),
+    inset -1.5px 0 0 color-mix(in srgb, #ff8a6b 70%, transparent),
+    inset 0 -1.5px 0 color-mix(in srgb, #c8ff8a 65%, transparent),
+    inset 3px 3px 6px -2px color-mix(in srgb, #b9a4ff 55%, transparent),
+    inset -3px -3px 6px -2px color-mix(in srgb, #ffd27a 50%, transparent),
+    inset 0 0 22px color-mix(in srgb, #ffffff 22%, transparent),
+    inset 0 -14px 24px -14px color-mix(in srgb, #000000 28%, transparent);
+  --ui-prism-drop: 0 28px 56px -14px color-mix(in srgb, #000000 40%, transparent);
+  --ui-prism-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .8 0 0 0 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ui-prism-caustics:
+    radial-gradient(38% 30% at 30% 35%, color-mix(in srgb, var(--ui-palette-electric) 70%, transparent), transparent 70%),
+    radial-gradient(30% 38% at 70% 30%, color-mix(in srgb, var(--ui-palette-orchid) 60%, transparent), transparent 70%),
+    radial-gradient(42% 32% at 60% 72%, color-mix(in srgb, var(--ui-palette-accent) 60%, transparent), transparent 70%),
+    radial-gradient(26% 26% at 28% 74%, color-mix(in srgb, var(--ui-palette-glow) 70%, transparent), transparent 70%);
+
+  --ui-color-surface: var(--ui-prism-tint);
+  --ui-color-sunken: color-mix(in srgb, var(--ui-palette-surface) 12%, transparent);
+  --ui-color-border: color-mix(in srgb, #ffffff 40%, transparent);
+  --ui-color-border-strong: color-mix(in srgb, #ffffff 60%, transparent);
+  --ui-color-text: color-mix(in srgb, var(--ui-palette-text) 92%, #000000);
+  --ui-color-text-muted: color-mix(in srgb, var(--ui-color-text) 80%, transparent);
+  --ui-color-accent-soft: color-mix(in srgb, var(--ui-palette-accent) 18%, transparent);
+  --ui-color-success-soft: color-mix(in srgb, var(--ui-color-success) 18%, transparent);
+  --ui-radius-sm: 14px;
+  --ui-radius: 20px;
+  --ui-radius-lg: 32px;
+  --ui-shadow-sm: var(--ui-prism-rim);
+  --ui-shadow: var(--ui-prism-rim), var(--ui-prism-drop);
+  --ui-shadow-lg: var(--ui-prism-rim), 0 40px 72px -18px color-mix(in srgb, #000000 50%, transparent);
+  --ui-focus-ring: 0 0 0 2px color-mix(in srgb, #ffffff 90%, transparent), 0 0 0 4px var(--ui-palette-accent);
+
+  background-color: var(--ui-palette-bg);
+  min-height: 100%;
+}
+[data-theme="prism-glass"][data-mode="dark"] {
+  --ui-prism-tint: color-mix(in srgb, var(--ui-palette-surface) 30%, transparent);
+  --ui-prism-rim:
+    inset 0 1.5px 0 color-mix(in srgb, #ffffff 70%, transparent),
+    inset 1.5px 0 0 color-mix(in srgb, #7fd4ff 55%, transparent),
+    inset -1.5px 0 0 color-mix(in srgb, #ff8a6b 55%, transparent),
+    inset 0 -1.5px 0 color-mix(in srgb, #c8ff8a 50%, transparent),
+    inset 3px 3px 6px -2px color-mix(in srgb, #b9a4ff 45%, transparent),
+    inset -3px -3px 6px -2px color-mix(in srgb, #ffd27a 40%, transparent),
+    inset 0 0 22px color-mix(in srgb, #ffffff 8%, transparent),
+    inset 0 -14px 24px -14px color-mix(in srgb, #000000 60%, transparent);
+  --ui-prism-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .7 0 0 0 -.27'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ui-color-border: color-mix(in srgb, #ffffff 16%, transparent);
+  --ui-color-text: var(--ui-palette-text);
+}
+[data-theme="prism-glass"] body.ui-demo { background: transparent; }
+/* The scene: two fixed layers behind the page, so they always fill the window. The light is a layer larger than the
+   window that drifts with transform only, so the browser moves it on the GPU instead of repainting it every frame;
+   the grain sits still on top. Only the scene has grain; the glass blurs it away, so panels stay clean. */
+[data-theme="prism-glass"]::before,
+[data-theme="prism-glass"]::after { content: ""; position: fixed; z-index: -1; pointer-events: none; }
+[data-theme="prism-glass"]::before {
+  inset: -30%;
+  background: var(--ui-prism-caustics);
+  animation: ui-prism-caustics 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+[data-theme="prism-glass"]::after { inset: 0; background: var(--ui-prism-grain) 0 0 / 220px 220px; }
+@keyframes ui-prism-caustics {
+  0% { transform: translate(-8%, -6%) rotate(0deg) scale(1); }
+  50% { transform: translate(7%, 5%) rotate(14deg) scale(1.08); }
+  100% { transform: translate(-3%, 9%) rotate(-10deg) scale(.96); }
+}
+
+/* Glass surfaces: frosted by default. */
+[data-theme="prism-glass"] :is(.ui-card, .ui-alert, .ui-field__input, .ui-input, .ui-button, .ui-modal__panel) {
+  border-color: transparent;
+  background-color: var(--ui-prism-tint);
+  box-shadow: var(--ui-shadow);
+  -webkit-backdrop-filter: var(--ui-prism-blur);
+  backdrop-filter: var(--ui-prism-blur);
+}
+/* Buttons and fields are lenses: fully round, with their own rim. Solid buttons are tinted with their colour. */
+[data-theme="prism-glass"] :is(.ui-button, .ui-field__input, .ui-input) { border-radius: 999px; box-shadow: var(--ui-prism-rim), 0 10px 20px -10px color-mix(in srgb, #000000 45%, transparent); }
+[data-theme="prism-glass"] :is(.ui-field__input, .ui-input) { padding-inline: var(--ui-space-4); }
+[data-theme="prism-glass"] .ui-button:not(.ui-button--secondary, .ui-button--ghost) { background-color: color-mix(in srgb, var(--ui-color-accent) 72%, transparent); }
+[data-theme="prism-glass"] .ui-button.ui-button--danger { background-color: color-mix(in srgb, var(--ui-color-danger) 78%, transparent); }
+[data-theme="prism-glass"] .ui-button:active { transform: scale(.97); }
+
+/* Refraction and dispersion: only when the filters are in the page, and only in browsers that apply SVG filters
+   to the backdrop. (Safari and Firefox parse url() in backdrop-filter but do not draw it, so they stay frosted.) */
+@supports (backdrop-filter: url(#a)) and (not (font: -apple-system-body)) and (not (-moz-appearance: none)) {
+  [data-theme="prism-glass"]:has(#ui-prism-glass) :is(.ui-card, .ui-alert, .ui-modal__panel) { backdrop-filter: var(--ui-prism-refract); }
+  [data-theme="prism-glass"]:has(#ui-prism-lens) :is(.ui-button, .ui-field__input, .ui-input) { backdrop-filter: var(--ui-prism-lens); }
+}
+
+/* A control inside a glass panel has no backdrop of its own to bend (the panel already took it), so it becomes
+   a tinted lens without a filter. */
+[data-theme="prism-glass"] :is(.ui-card, .ui-alert, .ui-modal__panel) :is(.ui-button, .ui-field__input, .ui-input),
+[data-theme="prism-glass"]:has(#ui-prism-lens) :is(.ui-card, .ui-alert, .ui-modal__panel) :is(.ui-button, .ui-field__input, .ui-input) {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+[data-theme="prism-glass"] :is(.ui-card, .ui-alert, .ui-modal__panel) :is(.ui-button, .ui-field__input, .ui-input) { background-color: color-mix(in srgb, var(--ui-palette-surface) 38%, transparent); }
+[data-theme="prism-glass"] :is(.ui-card, .ui-alert, .ui-modal__panel) .ui-button:not(.ui-button--secondary, .ui-button--ghost) { background-color: color-mix(in srgb, var(--ui-color-accent) 85%, transparent); }
+[data-theme="prism-glass"] :is(.ui-card, .ui-alert, .ui-modal__panel) .ui-button.ui-button--danger { background-color: color-mix(in srgb, var(--ui-color-danger) 88%, transparent); }
+
+/* Without backdrop filters, or when people ask for less transparency, the glass turns solid and the light stops. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-theme="prism-glass"] { --ui-prism-tint: color-mix(in srgb, var(--ui-palette-surface) 92%, transparent); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  [data-theme="prism-glass"] { --ui-prism-tint: var(--ui-palette-surface); }
+  [data-theme="prism-glass"]::before, [data-theme="prism-glass"]::after { content: none; }
+  [data-theme="prism-glass"] :is(.ui-card, .ui-alert, .ui-field__input, .ui-input, .ui-button, .ui-modal__panel) { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  [data-theme="prism-glass"] .ui-button:not(.ui-button--secondary, .ui-button--ghost) { background-color: var(--ui-color-accent); }
+  [data-theme="prism-glass"] .ui-button.ui-button--danger { background-color: var(--ui-color-danger); }
+}
+/* Reduced motion: the light stays where it is. */
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="prism-glass"]::before { animation: none; }
+  [data-theme="prism-glass"] .ui-button:active { transform: none; }
+}

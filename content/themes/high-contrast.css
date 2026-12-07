@@ -1,4 +1,5 @@
-/* High-contrast theme: apply with <html data-theme="high-contrast"> */
+/* High-contrast theme: apply with <html data-theme="high-contrast">.
+   Neutrals go to pure black and white; the palette's accent is darkened (or lightened in dark mode) for contrast. */
 [data-theme="high-contrast"] {
   --ui-color-bg: #ffffff;
   --ui-color-surface: #ffffff;
@@ -7,19 +8,41 @@
   --ui-color-text-muted: #2b2b2b;
   --ui-color-border: #000000;
   --ui-color-border-strong: #000000;
-  --ui-color-accent: #4b0082;
-  --ui-color-accent-hover: #2e0052;
+  --ui-color-accent: color-mix(in srgb, var(--ui-palette-accent) 60%, #000000);
+  --ui-color-accent-hover: color-mix(in srgb, var(--ui-palette-accent) 40%, #000000);
   --ui-color-accent-contrast: #ffffff;
-  --ui-color-accent-soft: #ecdffa;
+  --ui-color-accent-soft: color-mix(in srgb, var(--ui-palette-accent) 12%, #ffffff);
   --ui-color-info: #003f87;
   --ui-color-success: #00563b;
   --ui-color-warning: #6b3d00;
   --ui-color-danger: #a00000;
   --ui-color-danger-hover: #700000;
+  --ui-color-on-status: #ffffff;
   --ui-radius-sm: 3px;
   --ui-radius: 4px;
   --ui-radius-lg: 6px;
   --ui-shadow-sm: none;
   --ui-shadow: none;
+  --ui-shadow-lg: none;
   --ui-focus-ring: 0 0 0 2px #ffffff, 0 0 0 5px #000000;
+}
+[data-theme="high-contrast"][data-mode="dark"] {
+  --ui-color-bg: #000000;
+  --ui-color-surface: #000000;
+  --ui-color-sunken: #141414;
+  --ui-color-text: #ffffff;
+  --ui-color-text-muted: #e6e6e6;
+  --ui-color-border: #ffffff;
+  --ui-color-border-strong: #ffffff;
+  --ui-color-accent: color-mix(in srgb, var(--ui-palette-accent) 45%, #ffffff);
+  --ui-color-accent-hover: color-mix(in srgb, var(--ui-palette-accent) 30%, #ffffff);
+  --ui-color-accent-contrast: #000000;
+  --ui-color-accent-soft: color-mix(in srgb, var(--ui-palette-accent) 30%, #000000);
+  --ui-color-info: #9cc8ff;
+  --ui-color-success: #7ee2b0;
+  --ui-color-warning: #ffd27a;
+  --ui-color-danger: #ff9a8f;
+  --ui-color-danger-hover: #ffbdb5;
+  --ui-color-on-status: #000000;
+  --ui-focus-ring: 0 0 0 2px #000000, 0 0 0 5px #ffffff;
 }

@@ -1,0 +1,72 @@
+/* Real glass: apply with <html data-theme="real-glass">. Style only: every colour comes from the palette.
+   Clear glass that refracts: an SVG displacement filter bends the backdrop at the edges, with a slight colour fringe,
+   under a bright rim and an inner shadow. Refraction needs the #ui-real-glass SVG filter in the page and a browser that
+   applies SVG filters to backdrop-filter (Chromium); everywhere else it falls back to frosted glass. */
+[data-theme="real-glass"] {
+  --ui-glass-tint: color-mix(in srgb, var(--ui-palette-surface) 32%, transparent);
+  --ui-glass-blur: blur(14px) saturate(170%);
+  --ui-glass-refract: url(#ui-real-glass) blur(1.5px) saturate(150%) brightness(1.05);
+  --ui-glass-rim: inset 0 1px 0 color-mix(in srgb, #ffffff 85%, transparent), inset 0 0 0 1px color-mix(in srgb, #ffffff 35%, transparent), inset 0 -10px 20px -12px color-mix(in srgb, #000000 30%, transparent);
+  --ui-glass-drop: 0 24px 48px -12px color-mix(in srgb, #000000 35%, transparent);
+  --ui-glass-scene:
+    radial-gradient(50% 55% at 12% 10%, color-mix(in srgb, var(--ui-palette-electric) 55%, transparent), transparent 70%),
+    radial-gradient(45% 50% at 92% 18%, color-mix(in srgb, var(--ui-palette-orchid) 45%, transparent), transparent 70%),
+    radial-gradient(55% 50% at 72% 92%, color-mix(in srgb, var(--ui-palette-glow) 45%, transparent), transparent 70%),
+    radial-gradient(40% 45% at 20% 86%, color-mix(in srgb, var(--ui-palette-accent) 35%, transparent), transparent 70%),
+    var(--ui-palette-bg);
+
+  --ui-color-surface: var(--ui-glass-tint);
+  --ui-color-sunken: color-mix(in srgb, var(--ui-palette-surface) 10%, transparent);
+  --ui-color-border: color-mix(in srgb, #ffffff 40%, transparent);
+  --ui-color-border-strong: color-mix(in srgb, #ffffff 60%, transparent);
+  --ui-color-text: color-mix(in srgb, var(--ui-palette-text) 92%, #000000);
+  --ui-color-text-muted: color-mix(in srgb, var(--ui-color-text) 80%, transparent);
+  --ui-color-accent-soft: color-mix(in srgb, var(--ui-palette-accent) 18%, transparent);
+  --ui-color-success-soft: color-mix(in srgb, var(--ui-color-success) 18%, transparent);
+  --ui-radius-sm: 12px;
+  --ui-radius: 18px;
+  --ui-radius-lg: 28px;
+  --ui-shadow-sm: var(--ui-glass-rim);
+  --ui-shadow: var(--ui-glass-rim), var(--ui-glass-drop);
+  --ui-shadow-lg: var(--ui-glass-rim), 0 36px 64px -16px color-mix(in srgb, #000000 45%, transparent);
+  --ui-focus-ring: 0 0 0 2px color-mix(in srgb, #ffffff 90%, transparent), 0 0 0 4px var(--ui-palette-accent);
+  background: var(--ui-palette-bg);
+  min-height: 100%;
+}
+/* The scene is a fixed layer behind the page: it always fills the window, and scrolling moves no background,
+   so the browser does not repaint it (a fixed background on <html> repaints the whole window on every scroll). */
+[data-theme="real-glass"]::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--ui-glass-scene); pointer-events: none; }
+[data-theme="real-glass"][data-mode="dark"] {
+  --ui-glass-tint: color-mix(in srgb, var(--ui-palette-surface) 30%, transparent);
+  --ui-glass-rim: inset 0 1px 0 color-mix(in srgb, #ffffff 35%, transparent), inset 0 0 0 1px color-mix(in srgb, #ffffff 14%, transparent), inset 0 -10px 20px -12px color-mix(in srgb, #000000 60%, transparent);
+  --ui-color-border: color-mix(in srgb, #ffffff 16%, transparent);
+  --ui-color-text: var(--ui-palette-text);
+}
+[data-theme="real-glass"] body.ui-demo { background: transparent; }
+
+/* Glass surfaces: frosted by default. */
+[data-theme="real-glass"] :is(.ui-card, .ui-alert, .ui-field__input, .ui-input, .ui-button--secondary, .ui-button--ghost, .ui-modal__panel) {
+  border-color: transparent;
+  background-color: var(--ui-glass-tint);
+  box-shadow: var(--ui-shadow);
+  -webkit-backdrop-filter: var(--ui-glass-blur);
+  backdrop-filter: var(--ui-glass-blur);
+}
+[data-theme="real-glass"] :is(.ui-button) { border-radius: 999px; }
+[data-theme="real-glass"] .ui-button:not(.ui-button--secondary, .ui-button--ghost) { box-shadow: inset 0 1px 0 color-mix(in srgb, #ffffff 50%, transparent), 0 10px 20px -8px color-mix(in srgb, var(--ui-color-accent) 70%, transparent); }
+
+/* Refraction: only when the filter is in the page, and only in browsers that apply SVG filters to the backdrop.
+   (Safari and Firefox parse url() in backdrop-filter but do not draw it, so they keep the frosted look.) */
+@supports (backdrop-filter: url(#a)) and (not (font: -apple-system-body)) and (not (-moz-appearance: none)) {
+  [data-theme="real-glass"]:has(#ui-real-glass) :is(.ui-card, .ui-alert) { backdrop-filter: var(--ui-glass-refract); }
+}
+
+/* Without backdrop filters, or when people ask for less transparency, the glass turns solid. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-theme="real-glass"] { --ui-glass-tint: color-mix(in srgb, var(--ui-palette-surface) 92%, transparent); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  [data-theme="real-glass"] { --ui-glass-tint: var(--ui-palette-surface); }
+  [data-theme="real-glass"]::before { content: none; }
+  [data-theme="real-glass"] :is(.ui-card, .ui-alert, .ui-field__input, .ui-input, .ui-button--secondary, .ui-button--ghost) { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}

@@ -2,28 +2,28 @@
 title: Dark
 type: theme
 status: beta
-summary: A dark mode for every component, with deep midnight-violet surfaces, a lighter violet accent and orchid focus rings.
+summary: Dark mode for every component, palette and theme. Each palette brings its own dark values; this file holds Ultraviolet's midnight-violet ones.
 tags: [dark, mode, night]
 related: [ultraviolet, high-contrast]
 specs:
-  Applies with: data-theme="dark"
-  Based on: Ultraviolet
-  Tokens changed: colours, shadows, focus ring
+  Layer: Mode (combines with any theme and palette)
+  Tokens changed: palette colours, status colours, shadows
   Auto: Optional prefers-color-scheme snippet
+mode: dark
 previewHeight: 420
 updated: 2026-12-06
 ---
 ## Usage {#usage}
 
-Load `dark.css` after `tokens.css` and set the attribute on the page:
+Dark is a mode, not a style, so it combines with any theme and palette. Load `dark.css` after `tokens.css` and set the attribute on the page:
 
 ```html
-<html data-theme="dark">
+<html data-mode="dark" data-theme="liquid-glass" data-palette="glass-sky">
 ```
 
-To follow the visitor's system setting, add the attribute with a little script, or copy the variables into a `@media (prefers-color-scheme: dark) { :root { … } }` block.
+`dark.css` switches the palette tokens (`--ui-palette-*`) to Ultraviolet's dark values and darkens the status colours and shadows. Every other palette's CSS has its own `[data-palette="<id>"][data-mode="dark"]` block, and themes such as [[liquid-glass]] and [[high-contrast]] add their own dark adjustments.
 
-The accent is lighter than in the light theme (`--ui-color-accent`) so it keeps its contrast on dark surfaces, and `--ui-color-accent-contrast` flips to dark text on it.
+To follow the visitor's system setting, add the attribute with a little script, or copy the variables into a `@media (prefers-color-scheme: dark) { :root { … } }` block. On this site, the light/dark switch in the top bar sets the mode.
 
 ## Accessibility {#accessibility}
 

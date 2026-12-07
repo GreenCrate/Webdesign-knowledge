@@ -1,0 +1,23 @@
+/* Skeuomorphic hardware: apply with <html data-theme="skeuomorphic-hardware">. Style only. Panels like a piece of
+   studio gear: brushed surfaces, bevelled edges, recessed fields with a lit lip, and keys that sink when pressed. */
+[data-theme="skeuomorphic-hardware"] {
+  --_lip: color-mix(in srgb, #ffffff 65%, transparent);
+  --_shade: color-mix(in srgb, #000000 28%, transparent);
+  --ui-color-surface: color-mix(in srgb, var(--ui-palette-surface) 85%, var(--ui-palette-sunken));
+  --ui-color-border: color-mix(in srgb, var(--ui-palette-text) 28%, transparent);
+  --ui-color-border-strong: color-mix(in srgb, var(--ui-palette-text) 45%, transparent);
+  --ui-radius-sm: 4px;
+  --ui-radius: 6px;
+  --ui-radius-lg: 10px;
+  --ui-shadow-sm: inset 0 1px 0 var(--_lip), 0 1px 2px var(--_shade);
+  --ui-shadow: inset 0 1px 0 var(--_lip), inset 0 -2px 0 var(--_shade), 0 3px 6px var(--_shade);
+  --ui-shadow-lg: inset 0 1px 0 var(--_lip), inset 0 -3px 0 var(--_shade), 0 10px 24px var(--_shade);
+  --ui-focus-ring: 0 0 0 2px var(--ui-palette-surface), 0 0 0 4px var(--ui-palette-accent);
+}
+[data-theme="skeuomorphic-hardware"][data-mode="dark"] { --_lip: color-mix(in srgb, #ffffff 12%, transparent); --_shade: color-mix(in srgb, #000000 60%, transparent); }
+[data-theme="skeuomorphic-hardware"] :is(.ui-card, .ui-alert) { background-image: linear-gradient(color-mix(in srgb, #ffffff 18%, transparent), transparent 40%), repeating-linear-gradient(90deg, transparent 0 2px, color-mix(in srgb, var(--ui-palette-text) 2%, transparent) 2px 3px); box-shadow: var(--ui-shadow); }
+[data-theme="skeuomorphic-hardware"] .ui-card__eyebrow { font-family: var(--ui-font-mono); letter-spacing: .12em; }
+[data-theme="skeuomorphic-hardware"] .ui-button { background-image: linear-gradient(color-mix(in srgb, #ffffff 28%, transparent), color-mix(in srgb, #000000 10%, transparent)); box-shadow: inset 0 1px 0 var(--_lip), 0 3px 0 var(--_shade), 0 4px 6px var(--_shade); transition: transform 80ms, box-shadow 80ms; }
+[data-theme="skeuomorphic-hardware"] .ui-button:active { transform: translateY(2px); box-shadow: inset 0 1px 0 var(--_lip), 0 1px 0 var(--_shade); }
+[data-theme="skeuomorphic-hardware"] :is(.ui-field__input, .ui-input) { background: var(--ui-palette-sunken); box-shadow: inset 0 2px 4px var(--_shade), 0 1px 0 var(--_lip); }
+@media (prefers-reduced-motion: reduce) { [data-theme="skeuomorphic-hardware"] .ui-button { transition: none; } }

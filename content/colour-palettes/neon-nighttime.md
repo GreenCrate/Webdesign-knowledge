@@ -12,9 +12,8 @@ colors:
   Pink: "#d958a8"
   Cyan: "#22d3ee"
 specs:
-  Colours: 4
-  Gradient: 4 stops, 180°
   Mood: Night, energetic, synthwave
+  Use for: Background Ink, accents Violet and Pink, highlight Cyan
 source: https://one.design
 credit: one.design, "Folder papers" series, no. 50 (Nighttime)
 updated: 2026-12-06

@@ -1,0 +1,21 @@
+/* Swiss editorial: apply with <html data-theme="swiss-editorial">. Style only. A typographic grid: hairline rules,
+   no rounding or shadows, a serif for headlines over a grotesk for text, and one strong accent. Pair it with the Swiss palette. */
+[data-theme="swiss-editorial"] {
+  --ui-font: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --ui-font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --ui-color-border: color-mix(in srgb, var(--ui-palette-text) 80%, transparent);
+  --ui-color-border-strong: var(--ui-palette-text);
+  --ui-radius-sm: 0;
+  --ui-radius: 0;
+  --ui-radius-lg: 0;
+  --ui-shadow-sm: none;
+  --ui-shadow: none;
+  --ui-shadow-lg: none;
+  --ui-focus-ring: 0 0 0 2px var(--ui-palette-surface), 0 0 0 3px var(--ui-palette-accent);
+}
+[data-theme="swiss-editorial"] :is(.ui-card, .ui-alert) { border: 0; border-top: 2px solid var(--ui-palette-text); background: transparent; padding-inline: 0; }
+[data-theme="swiss-editorial"] :is(h1, h2, h3, .ui-card__title) { font-family: var(--ui-font-display); font-weight: 400; letter-spacing: -.02em; }
+[data-theme="swiss-editorial"] .ui-card__title { font-size: 1.6rem; line-height: 1.05; }
+[data-theme="swiss-editorial"] :is(.ui-card__eyebrow, .ui-field__label) { font-size: var(--ui-text-xs); text-transform: uppercase; letter-spacing: .14em; color: var(--ui-palette-accent); }
+[data-theme="swiss-editorial"] :is(.ui-field__input, .ui-input) { border: 0; border-bottom: 1px solid var(--ui-palette-text); background: transparent; }
+[data-theme="swiss-editorial"] .ui-button--secondary { background: transparent; border-color: var(--ui-palette-text); }

@@ -12,9 +12,8 @@ colors:
   Mint: "#2dd4a3"
   Ice: "#e6fff7"
 specs:
-  Colours: 4
-  Gradient: 4 stops, 180°
   Mood: Fresh, technical
+  Use for: Accent Mint, dark surfaces Deep and Slate, background Ice
 source: https://one.design
 credit: one.design, "Folder papers" series, no. 57 (Grid)
 updated: 2026-12-06

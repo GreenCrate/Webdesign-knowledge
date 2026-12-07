@@ -1,0 +1,20 @@
+/* Plasma glow: apply with <html data-theme="plasma-glow">. Style only. Deep surfaces with neon edges: borders and
+   shadows glow in the palette's accent and electric colours. Made for dark mode; in light mode the glow softens. */
+[data-theme="plasma-glow"] {
+  --_glow: var(--ui-palette-electric);
+  --ui-color-border: color-mix(in srgb, var(--_glow) 35%, transparent);
+  --ui-color-border-strong: color-mix(in srgb, var(--_glow) 60%, transparent);
+  --ui-radius-sm: 10px;
+  --ui-radius: 14px;
+  --ui-radius-lg: 20px;
+  --ui-shadow-sm: 0 0 10px color-mix(in srgb, var(--_glow) 25%, transparent);
+  --ui-shadow: 0 0 0 1px color-mix(in srgb, var(--_glow) 25%, transparent), 0 0 24px color-mix(in srgb, var(--_glow) 22%, transparent);
+  --ui-shadow-lg: 0 0 0 1px color-mix(in srgb, var(--_glow) 35%, transparent), 0 0 48px color-mix(in srgb, var(--_glow) 30%, transparent);
+  --ui-focus-ring: 0 0 0 2px var(--ui-palette-bg), 0 0 0 4px var(--_glow), 0 0 16px var(--_glow);
+  background: radial-gradient(60% 50% at 50% 0%, color-mix(in srgb, var(--ui-palette-accent) 18%, transparent), transparent 70%), var(--ui-palette-bg);
+}
+[data-theme="plasma-glow"] body.ui-demo { background: transparent; }
+[data-theme="plasma-glow"] :is(.ui-card, .ui-alert) { box-shadow: var(--ui-shadow); }
+[data-theme="plasma-glow"] .ui-button:not(.ui-button--secondary, .ui-button--ghost) { background: linear-gradient(135deg, var(--ui-palette-accent), var(--ui-palette-electric)); border-color: transparent; box-shadow: 0 0 18px color-mix(in srgb, var(--_glow) 55%, transparent); }
+[data-theme="plasma-glow"] .ui-button.ui-button--danger { background: var(--ui-color-danger); box-shadow: 0 0 18px color-mix(in srgb, var(--ui-color-danger) 50%, transparent); }
+[data-theme="plasma-glow"] :is(.ui-field__input, .ui-input):focus { box-shadow: var(--ui-focus-ring); }

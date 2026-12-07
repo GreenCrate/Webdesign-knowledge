@@ -1,0 +1,21 @@
+/* Bauhaus: apply with <html data-theme="bauhaus">. Style only. Flat geometry: square panels, round buttons,
+   thick ink rules, no shadows and bold uppercase labels. Pair it with the Bauhaus primaries palette for red, yellow and blue. */
+[data-theme="bauhaus"] {
+  --_ink: var(--ui-palette-text);
+  --ui-color-border: var(--_ink);
+  --ui-color-border-strong: var(--_ink);
+  --ui-radius-sm: 0;
+  --ui-radius: 0;
+  --ui-radius-lg: 0;
+  --ui-shadow-sm: none;
+  --ui-shadow: none;
+  --ui-shadow-lg: none;
+  --ui-weight-bold: 800;
+  --ui-focus-ring: 0 0 0 3px var(--ui-palette-surface), 0 0 0 6px var(--_ink);
+}
+[data-theme="bauhaus"] :is(.ui-card, .ui-alert, .ui-field__input, .ui-input) { border: 3px solid var(--_ink); }
+[data-theme="bauhaus"] .ui-card { position: relative; overflow: hidden; }
+[data-theme="bauhaus"] .ui-card::after { content: ""; position: absolute; top: -24px; right: -24px; width: 72px; height: 72px; border-radius: 50%; background: var(--ui-palette-orchid); }
+[data-theme="bauhaus"] .ui-button { border: 3px solid var(--_ink); border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; font-weight: 800; }
+[data-theme="bauhaus"] .ui-button:not(.ui-button--secondary, .ui-button--ghost, .ui-button--danger) { background: var(--ui-palette-electric); color: #141414; }
+[data-theme="bauhaus"] :is(.ui-card__eyebrow, .ui-field__label) { text-transform: uppercase; letter-spacing: .1em; font-weight: 800; }

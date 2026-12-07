@@ -1,0 +1,77 @@
+<svg class="ui-prism-glass-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <!-- Prism glass panel: seven displacement passes, one per colour band from red (bent most) to violet (bent least), added back together. The spread between them is the rainbow fringe at the edges. -->
+  <filter id="ui-prism-glass" primitiveUnits="objectBoundingBox" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feImage href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22%20preserveAspectRatio=%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22x%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23000%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23f00%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22y%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23000%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%230f0%22/%3E%3C/linearGradient%3E%3Cfilter%20id=%22b%22%3E%3CfeGaussianBlur%20stdDeviation=%224%22/%3E%3C/filter%3E%3C/defs%3E%3Crect%20width=%22100%22%20height=%22100%22%20fill=%22url%28%23x%29%22/%3E%3Crect%20width=%22100%22%20height=%22100%22%20fill=%22url%28%23y%29%22%20style=%22mix-blend-mode:screen%22/%3E%3Crect%20x=%2210%22%20y=%2210%22%20width=%2280%22%20height=%2280%22%20rx=%2212%22%20fill=%22%23808000%22%20filter=%22url%28%23b%29%22/%3E%3C/svg%3E" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="0.170" xChannelSelector="R" yChannelSelector="G" result="d0"/>
+    <feColorMatrix in="d0" type="matrix" values="0.4 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="0.155" xChannelSelector="R" yChannelSelector="G" result="d1"/>
+    <feColorMatrix in="d1" type="matrix" values="0.35 0 0 0 0  0 0.1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="orange"/>
+    <feComposite in="red" in2="orange" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="s1"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="0.140" xChannelSelector="R" yChannelSelector="G" result="d2"/>
+    <feColorMatrix in="d2" type="matrix" values="0.25 0 0 0 0  0 0.25 0 0 0  0 0 0 0 0  0 0 0 1 0" result="yellow"/>
+    <feComposite in="s1" in2="yellow" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="s2"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="0.125" xChannelSelector="R" yChannelSelector="G" result="d3"/>
+    <feColorMatrix in="d3" type="matrix" values="0 0 0 0 0  0 0.4 0 0 0  0 0 0 0 0  0 0 0 1 0" result="green"/>
+    <feComposite in="s2" in2="green" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="s3"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="0.110" xChannelSelector="R" yChannelSelector="G" result="d4"/>
+    <feColorMatrix in="d4" type="matrix" values="0 0 0 0 0  0 0.25 0 0 0  0 0 0.25 0 0  0 0 0 1 0" result="cyan"/>
+    <feComposite in="s3" in2="cyan" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="s4"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="0.095" xChannelSelector="R" yChannelSelector="G" result="d5"/>
+    <feColorMatrix in="d5" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0.4 0 0  0 0 0 1 0" result="blue"/>
+    <feComposite in="s4" in2="blue" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="s5"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="0.080" xChannelSelector="R" yChannelSelector="G" result="d6"/>
+    <feColorMatrix in="d6" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0.35 0 0  0 0 0 1 0" result="violet"/>
+    <feComposite in="s5" in2="violet" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="s6"/>
+  </filter>
+  <!-- Prism lens for buttons and fields: the same seven bands over a rounder, deeper edge map, so each control magnifies and bends on its own. -->
+  <filter id="ui-prism-lens" primitiveUnits="objectBoundingBox" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feImage href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22%20preserveAspectRatio=%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22x%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23000%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23f00%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22y%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23000%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%230f0%22/%3E%3C/linearGradient%3E%3Cfilter%20id=%22b%22%3E%3CfeGaussianBlur%20stdDeviation=%228%22/%3E%3C/filter%3E%3C/defs%3E%3Crect%20width=%22100%22%20height=%22100%22%20fill=%22url%28%23x%29%22/%3E%3Crect%20width=%22100%22%20height=%22100%22%20fill=%22url%28%23y%29%22%20style=%22mix-blend-mode:screen%22/%3E%3Crect%20x=%2220%22%20y=%2220%22%20width=%2260%22%20height=%2260%22%20rx=%2230%22%20fill=%22%23808000%22%20filter=%22url%28%23b%29%22/%3E%3C/svg%3E" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="0.360" xChannelSelector="R" yChannelSelector="G" result="d0"/>
+    <feColorMatrix in="d0" type="matrix" values="0.4 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="0.330" xChannelSelector="R" yChannelSelector="G" result="d1"/>
+    <feColorMatrix in="d1" type="matrix" values="0.35 0 0 0 0  0 0.1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="orange"/>
+    <feComposite in="red" in2="orange" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="s1"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="0.300" xChannelSelector="R" yChannelSelector="G" result="d2"/>
+    <feColorMatrix in="d2" type="matrix" values="0.25 0 0 0 0  0 0.25 0 0 0  0 0 0 0 0  0 0 0 1 0" result="yellow"/>
+    <feComposite in="s1" in2="yellow" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="s2"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="0.270" xChannelSelector="R" yChannelSelector="G" result="d3"/>
+    <feColorMatrix in="d3" type="matrix" values="0 0 0 0 0  0 0.4 0 0 0  0 0 0 0 0  0 0 0 1 0" result="green"/>
+    <feComposite in="s2" in2="green" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="s3"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="0.240" xChannelSelector="R" yChannelSelector="G" result="d4"/>
+    <feColorMatrix in="d4" type="matrix" values="0 0 0 0 0  0 0.25 0 0 0  0 0 0.25 0 0  0 0 0 1 0" result="cyan"/>
+    <feComposite in="s3" in2="cyan" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="s4"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="0.210" xChannelSelector="R" yChannelSelector="G" result="d5"/>
+    <feColorMatrix in="d5" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0.4 0 0  0 0 0 1 0" result="blue"/>
+    <feComposite in="s4" in2="blue" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="s5"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="0.180" xChannelSelector="R" yChannelSelector="G" result="d6"/>
+    <feColorMatrix in="d6" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0.35 0 0  0 0 0 1 0" result="violet"/>
+    <feComposite in="s5" in2="violet" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="s6"/>
+  </filter>
+</svg>
+<div style="display:grid;gap:20px;width:min(640px,100%)">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;align-items:start">
+    <article class="ui-card">
+      <div class="ui-card__body">
+        <p class="ui-card__eyebrow">Project</p>
+        <h3 class="ui-card__title">Spring launch</h3>
+        <p class="ui-card__text">Landing page, email and social assets for the new collection.</p>
+      </div>
+      <div class="ui-card__actions">
+        <button class="ui-button ui-button--sm" type="button">Open</button>
+        <button class="ui-button ui-button--sm ui-button--secondary" type="button">Share</button>
+      </div>
+    </article>
+    <div style="display:grid;gap:14px">
+      <div class="ui-field">
+        <label class="ui-field__label" for="th-email">Email</label>
+        <input class="ui-field__input" id="th-email" type="email" placeholder="name@example.com">
+      </div>
+      <div class="ui-alert ui-alert--success" role="status"><p class="ui-alert__text">Settings saved.</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="ui-button" type="button">Primary</button>
+        <button class="ui-button ui-button--ghost" type="button">Ghost</button>
+        <button class="ui-button ui-button--danger" type="button">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>

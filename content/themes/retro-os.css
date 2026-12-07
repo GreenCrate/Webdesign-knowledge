@@ -1,0 +1,26 @@
+/* Retro OS: apply with <html data-theme="retro-os">. Style only. A 1-bit desktop: square corners, 1px ink lines,
+   hard drop shadows, striped title bars and a pixel-era system font stack. Colours come from the palette's text and surface. */
+[data-theme="retro-os"] {
+  --_ink: var(--ui-palette-text);
+  --ui-font: "Chicago", "Geneva", "Charcoal", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --ui-color-border: var(--_ink);
+  --ui-color-border-strong: var(--_ink);
+  --ui-color-accent: var(--_ink);
+  --ui-color-accent-hover: var(--_ink);
+  --ui-color-accent-contrast: var(--ui-palette-surface);
+  --ui-color-accent-soft: color-mix(in srgb, var(--_ink) 10%, var(--ui-palette-surface));
+  --ui-radius-sm: 0;
+  --ui-radius: 0;
+  --ui-radius-lg: 0;
+  --ui-shadow-sm: 1px 1px 0 var(--_ink);
+  --ui-shadow: 2px 2px 0 var(--_ink);
+  --ui-shadow-lg: 3px 3px 0 var(--_ink);
+  --ui-focus-ring: 0 0 0 1px var(--ui-palette-surface), 0 0 0 2px var(--_ink);
+  background: repeating-conic-gradient(color-mix(in srgb, var(--_ink) 14%, var(--ui-palette-bg)) 0 25%, var(--ui-palette-bg) 0 50%) 0 0 / 4px 4px;
+}
+[data-theme="retro-os"] body.ui-demo { background: transparent; }
+[data-theme="retro-os"] :is(.ui-card, .ui-alert, .ui-field__input, .ui-input) { border: 1px solid var(--_ink); box-shadow: var(--ui-shadow); }
+[data-theme="retro-os"] .ui-card { padding-top: 22px; background: linear-gradient(var(--ui-palette-surface), var(--ui-palette-surface)) 0 0 / 100% 100% no-repeat, var(--ui-palette-surface); position: relative; }
+[data-theme="retro-os"] .ui-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 18px; border-bottom: 1px solid var(--_ink); background: repeating-linear-gradient(var(--_ink) 0 1px, transparent 1px 3px) 6px 4px / calc(100% - 12px) 10px no-repeat, var(--ui-palette-surface); }
+[data-theme="retro-os"] .ui-button { border: 1px solid var(--_ink); box-shadow: inset 0 0 0 1px var(--ui-palette-surface), 0 0 0 1px var(--_ink); border-radius: 6px; }
+[data-theme="retro-os"] .ui-button:active { background: var(--_ink); color: var(--ui-palette-surface); }

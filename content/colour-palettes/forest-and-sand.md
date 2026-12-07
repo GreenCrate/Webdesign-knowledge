@@ -3,18 +3,18 @@ title: Forest and sand
 type: palette
 status: stable
 summary: Calm greens with warm neutral sand tones, for natural and trustworthy products.
-tags: [green, neutral, warm]
+tags: [green, neutral, warm, gradient]
 related: [dark, ocean-dusk]
+gradient: 180
 colors:
+  Charcoal: "#1d2320"
   Pine: "#1f5c42"
   Moss: "#2f7d5b"
   Sage: "#9fd0b5"
-  Mint: "#e5f1ea"
   Sand: "#e9dcc3"
+  Mint: "#e5f1ea"
   Paper: "#fbfaf7"
-  Charcoal: "#1d2320"
 specs:
-  Colours: 7
   Mood: Calm, natural, trustworthy
   Use for: Accent Moss, text Charcoal, background Paper
 updated: 2026-12-06
@@ -23,7 +23,7 @@ updated: 2026-12-06
 
 Moss is the accent and works for buttons and links on Paper or white. Pine is the hover and pressed shade. Sage and Mint are for soft fills, selected states and illustrations, never for text. Sand adds warmth to large background areas, and Charcoal is the body text colour.
 
-## Pairings {#pairings}
+### Pairings {#pairings}
 
 | Text | Background | Use |
 | --- | --- | --- |

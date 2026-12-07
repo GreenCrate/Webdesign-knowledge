@@ -1,0 +1,25 @@
+/* CRT terminal: apply with <html data-theme="crt-terminal">. Style only. A monospace console: square boxes,
+   1px phosphor lines, glowing text and faint scanlines. Pair it with the Phosphor palette for green on black. */
+[data-theme="crt-terminal"] {
+  --_glow: var(--ui-palette-accent);
+  --ui-font: var(--ui-font-mono);
+  --ui-color-border: color-mix(in srgb, var(--_glow) 55%, transparent);
+  --ui-color-border-strong: var(--_glow);
+  --ui-color-surface: color-mix(in srgb, var(--_glow) 4%, var(--ui-palette-bg));
+  --ui-color-sunken: color-mix(in srgb, var(--_glow) 8%, var(--ui-palette-bg));
+  --ui-radius-sm: 0;
+  --ui-radius: 0;
+  --ui-radius-lg: 0;
+  --ui-shadow-sm: none;
+  --ui-shadow: 0 0 12px color-mix(in srgb, var(--_glow) 18%, transparent);
+  --ui-shadow-lg: 0 0 24px color-mix(in srgb, var(--_glow) 25%, transparent);
+  --ui-focus-ring: 0 0 0 1px var(--ui-palette-bg), 0 0 0 3px var(--_glow);
+  text-shadow: 0 0 6px color-mix(in srgb, currentColor 45%, transparent);
+  background: repeating-linear-gradient(transparent 0 2px, color-mix(in srgb, #000000 18%, transparent) 2px 3px), var(--ui-palette-bg);
+}
+[data-theme="crt-terminal"] body.ui-demo { background: transparent; }
+[data-theme="crt-terminal"] :is(.ui-card, .ui-alert, .ui-field__input, .ui-input, .ui-button) { border: 1px solid var(--ui-color-border); }
+[data-theme="crt-terminal"] .ui-card__title::before { content: "> "; color: var(--_glow); }
+[data-theme="crt-terminal"] .ui-button { text-transform: uppercase; letter-spacing: .08em; }
+[data-theme="crt-terminal"] .ui-button:not(.ui-button--secondary, .ui-button--ghost, .ui-button--danger) { background: var(--_glow); color: var(--ui-palette-bg); text-shadow: none; box-shadow: 0 0 14px color-mix(in srgb, var(--_glow) 50%, transparent); }
+[data-theme="crt-terminal"] :is(.ui-field__input, .ui-input) { caret-color: var(--_glow); }

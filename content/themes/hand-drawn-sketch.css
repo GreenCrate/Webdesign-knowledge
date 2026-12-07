@@ -1,0 +1,23 @@
+/* Hand-drawn sketch: apply with <html data-theme="hand-drawn-sketch">. Style only. Wobbly ink outlines,
+   a handwriting font stack, a lined paper background and highlighter fills from the palette. */
+[data-theme="hand-drawn-sketch"] {
+  --_ink: var(--ui-palette-text);
+  --_wobble: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --ui-font: "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Neue", "Comic Sans MS", cursive;
+  --ui-color-border: var(--_ink);
+  --ui-color-border-strong: var(--_ink);
+  --ui-radius-sm: var(--_wobble);
+  --ui-radius: var(--_wobble);
+  --ui-radius-lg: var(--_wobble);
+  --ui-shadow-sm: 2px 3px 0 color-mix(in srgb, var(--_ink) 25%, transparent);
+  --ui-shadow: 3px 4px 0 color-mix(in srgb, var(--_ink) 25%, transparent);
+  --ui-shadow-lg: 5px 6px 0 color-mix(in srgb, var(--_ink) 25%, transparent);
+  --ui-focus-ring: 0 0 0 3px color-mix(in srgb, var(--ui-palette-electric) 55%, transparent);
+  background: repeating-linear-gradient(transparent 0 27px, color-mix(in srgb, var(--ui-palette-electric) 22%, transparent) 27px 28px), var(--ui-palette-bg);
+}
+[data-theme="hand-drawn-sketch"] body.ui-demo { background: transparent; }
+[data-theme="hand-drawn-sketch"] :is(.ui-card, .ui-alert, .ui-button, .ui-field__input, .ui-input) { border: 2px solid var(--_ink); border-radius: var(--_wobble); }
+[data-theme="hand-drawn-sketch"] .ui-card { box-shadow: var(--ui-shadow); transform: rotate(-.4deg); }
+[data-theme="hand-drawn-sketch"] .ui-alert { transform: rotate(.5deg); }
+[data-theme="hand-drawn-sketch"] .ui-button:not(.ui-button--secondary, .ui-button--ghost, .ui-button--danger) { background: color-mix(in srgb, var(--ui-palette-electric) 45%, var(--ui-palette-surface)); color: var(--_ink); }
+[data-theme="hand-drawn-sketch"] .ui-card__title { text-decoration: underline wavy color-mix(in srgb, var(--ui-palette-orchid) 70%, transparent); text-underline-offset: 4px; }

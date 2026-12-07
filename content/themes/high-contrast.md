@@ -6,7 +6,7 @@ summary: Maximum contrast with black text, white surfaces, solid borders and a t
 tags: [accessibility, contrast, a11y]
 related: [dark]
 specs:
-  Applies with: data-theme="high-contrast"
+  Layer: Theme (style only; works with any palette and with dark mode)
   Tokens changed: colours, borders, radius, focus ring
   Text contrast: 21:1 on surfaces
 previewHeight: 420
@@ -14,7 +14,7 @@ updated: 2026-12-06
 ---
 ## Usage {#usage}
 
-Load `high-contrast.css` after `tokens.css` and set `data-theme="high-contrast"` on `<html>`. It is a good opt-in setting for people with low vision, and a useful test: if a component is hard to use in this theme, it relies too much on subtle colour.
+Load `high-contrast.css` after `tokens.css` and set `data-theme="high-contrast"` on `<html>`. Neutrals become pure black and white, and the active palette's accent is darkened (lightened in dark mode) so it keeps strong contrast. It works with any palette and with `data-mode="dark"`. It is a good opt-in setting for people with low vision, and a useful test: if a component is hard to use in this theme, it relies too much on subtle colour.
 
 ## Accessibility {#accessibility}
 

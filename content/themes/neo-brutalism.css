@@ -1,0 +1,24 @@
+/* Neo-brutalism: apply with <html data-theme="neo-brutalism">. Style only. Thick ink outlines, hard offset
+   shadows with no blur, square-ish corners, bold type and loud flat fills from the palette. Pair it with the Brutal palette. */
+[data-theme="neo-brutalism"] {
+  --_ink: var(--ui-palette-text);
+  --ui-color-border: var(--_ink);
+  --ui-color-border-strong: var(--_ink);
+  --ui-color-accent-soft: color-mix(in srgb, var(--ui-palette-electric) 35%, var(--ui-palette-surface));
+  --ui-radius-sm: 4px;
+  --ui-radius: 6px;
+  --ui-radius-lg: 8px;
+  --ui-shadow-sm: 2px 2px 0 var(--_ink);
+  --ui-shadow: 4px 4px 0 var(--_ink);
+  --ui-shadow-lg: 6px 6px 0 var(--_ink);
+  --ui-weight-medium: 700;
+  --ui-focus-ring: 0 0 0 3px var(--ui-palette-surface), 0 0 0 6px var(--_ink);
+}
+[data-theme="neo-brutalism"] :is(.ui-card, .ui-alert, .ui-field__input, .ui-input) { border: 2px solid var(--_ink); box-shadow: var(--ui-shadow); }
+[data-theme="neo-brutalism"] .ui-card { background: color-mix(in srgb, var(--ui-palette-orchid) 22%, var(--ui-palette-surface)); }
+[data-theme="neo-brutalism"] .ui-button { border: 2px solid var(--_ink); box-shadow: var(--ui-shadow-sm); font-weight: 800; transition: transform 120ms, box-shadow 120ms; }
+[data-theme="neo-brutalism"] .ui-button:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--_ink); }
+[data-theme="neo-brutalism"] .ui-button:active { transform: translate(2px, 2px); box-shadow: none; }
+[data-theme="neo-brutalism"] .ui-button:not(.ui-button--secondary, .ui-button--ghost, .ui-button--danger) { background: var(--ui-palette-electric); color: #141414; }
+[data-theme="neo-brutalism"] :is(h1, h2, h3, .ui-card__title) { font-weight: 900; letter-spacing: -.02em; }
+@media (prefers-reduced-motion: reduce) { [data-theme="neo-brutalism"] .ui-button { transition: none; } [data-theme="neo-brutalism"] .ui-button:hover { transform: none; } }

@@ -12,9 +12,8 @@ colors:
   Leaf: "#52b788"
   Dew: "#d8f3dc"
 specs:
-  Colours: 4
-  Gradient: 4 stops, 180°
   Mood: Natural, calm
+  Use for: Accent Leaf, dark surfaces Night and Moss, background Dew
 source: https://one.design
 credit: one.design, "Folder papers" series, no. 56 (Stripes)
 updated: 2026-12-06
