@@ -1,0 +1,2 @@
+/* Skeleton previews only. */
+.ui-skeleton-demo { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--ui-space-5); align-items: start; width: min(680px, 100%); }

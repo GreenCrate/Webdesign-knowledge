@@ -1,0 +1,24 @@
+/* Snow cap: on hover or focus, snow falls on the button and piles up along its top edge. Builds on .ui-button. */
+.ui-snowcap { position: relative; overflow: visible; isolation: isolate; border-radius: var(--ui-radius-pill); }
+.ui-snowcap__cap {
+  position: absolute; z-index: 1; left: 10px; right: 10px; top: -6px; height: 9px; pointer-events: none;
+  background: var(--ui-color-on-media); border-radius: 12px 12px 3px 3px / 9px 9px 3px 3px;
+  filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--ui-color-shadow) 25%, transparent));
+  transform: scale(.6, 0); transform-origin: bottom; transition: transform 1.4s cubic-bezier(.2, .7, .2, 1);
+}
+/* The uneven lower edge of the drift: two rows of soft lumps of different sizes. */
+.ui-snowcap__cap::after {
+  content: ""; position: absolute; left: 4px; right: 4px; top: calc(100% - 1px); height: 7px;
+  background: radial-gradient(circle at 50% 0, var(--ui-color-on-media) 4px, transparent 4.5px) 3px 0 / 19px 7px repeat-x, radial-gradient(circle at 50% 0, var(--ui-color-on-media) 6px, transparent 6.5px) 11px 0 / 47px 7px repeat-x;
+}
+.ui-snowcap__flakes {
+  position: absolute; z-index: -1; left: -12px; right: -12px; bottom: calc(100% - 2px); height: 80px; pointer-events: none; opacity: 0; transition: opacity 400ms;
+  background-image: radial-gradient(2px 2px at 15% 20%, var(--ui-color-on-media) 50%, transparent 55%), radial-gradient(3px 3px at 45% 60%, var(--ui-color-on-media) 50%, transparent 55%), radial-gradient(2px 2px at 80% 35%, var(--ui-color-on-media) 50%, transparent 55%), radial-gradient(1.5px 1.5px at 60% 90%, var(--ui-color-on-media) 50%, transparent 55%);
+  background-size: 90px 80px; animation: ui-snowcap-fall 3s linear infinite paused;
+}
+.ui-snowcap:is(:hover, :focus-visible) .ui-snowcap__cap { transform: none; }
+.ui-snowcap:is(:hover, :focus-visible) .ui-snowcap__flakes { opacity: 1; animation-play-state: running; }
+.ui-snowcap:not(:hover, :focus-visible) .ui-snowcap__cap { transition-duration: 500ms; }
+@keyframes ui-snowcap-fall { to { background-position: 10px 80px, -6px 80px, 6px 80px, -10px 80px; } }
+/* Reduced motion: the cap appears without growing and the flakes stay still. */
+@media (prefers-reduced-motion: reduce) { .ui-snowcap__cap { transition: none; } .ui-snowcap__flakes { animation: none; } }

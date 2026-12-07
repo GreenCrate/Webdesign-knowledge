@@ -1,0 +1,11 @@
+/* Input fields previews only: the small form screens around each pattern. */
+.ui-if-screen { display: flex; flex-direction: column; gap: var(--ui-space-3); min-height: 300px; padding: var(--ui-space-4); overflow: visible; }
+.ui-if-screen__head { margin: 0 0 var(--ui-space-1); font-size: var(--ui-text-xs); font-weight: var(--ui-weight-bold); letter-spacing: .08em; text-transform: uppercase; color: var(--ui-color-text-muted); }
+.ui-if-btn { margin-top: auto; border-radius: var(--ui-radius-pill); }
+.ui-if-sub { display: block; margin-top: 2px; font-weight: 400; font-size: var(--ui-text-xs); color: var(--ui-color-text-muted); }
+.ui-if-item { display: flex; align-items: center; gap: var(--ui-space-3); padding: var(--ui-space-2); border-radius: var(--ui-radius); background: var(--ui-color-surface); font-size: var(--ui-text-sm); color: var(--ui-color-text); }
+.ui-if-item b, .ui-if-item small { display: block; }
+.ui-if-item small { color: var(--ui-color-text-muted); }
+.ui-if-item__img { width: 44px; height: 44px; border-radius: var(--ui-radius); background: var(--ui-gradient-brand); }
+.ui-if-total { display: flex; justify-content: space-between; margin: auto 0 0; font-size: var(--ui-text-sm); color: var(--ui-color-text-muted); }
+.ui-if-total output { font-weight: var(--ui-weight-bold); font-size: var(--ui-text-lg); color: var(--ui-color-accent); }

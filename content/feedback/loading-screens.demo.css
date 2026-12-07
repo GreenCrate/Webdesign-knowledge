@@ -1,0 +1,4 @@
+/* Loading screens previews only: the Replay button in each frame. */
+.ui-loader-demo-replay { position: absolute; top: var(--ui-space-3); right: var(--ui-space-3); z-index: 2; padding: 4px 12px; border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-pill); background: var(--ui-color-surface); color: var(--ui-color-text); font: var(--ui-text-xs) var(--ui-font); cursor: pointer; }
+.ui-loader-demo-replay:focus-visible { outline: none; box-shadow: var(--ui-focus-ring); }
+.ui-demo-screen > .ui-loader--game { padding-top: 52px; }

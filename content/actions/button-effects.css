@@ -1,0 +1,146 @@
+/* Button effects: twelve hover, motion, reveal and feedback interactions on one pill button base. */
+.ui-btnfx {
+  --_bg: var(--ui-color-surface);
+  --_fg: var(--ui-color-text);
+  --_line: var(--ui-color-border-strong);
+  --_fill: var(--ui-color-accent);
+  --_fill-fg: var(--ui-color-accent-contrast);
+  --_t: .28s cubic-bezier(.2, .7, .2, 1);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-2);
+  min-height: 48px;
+  padding: 0 var(--ui-space-5);
+  border: 1px solid var(--_line);
+  border-radius: var(--ui-radius-pill);
+  background: var(--_bg);
+  color: var(--_fg);
+  font: var(--ui-weight-bold) var(--ui-text-sm) / 1 var(--ui-font);
+  white-space: nowrap;
+  cursor: pointer;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--_t), background-color var(--_t), color var(--_t), box-shadow var(--_t), border-color var(--_t);
+}
+.ui-btnfx:focus-visible { outline: 2px solid var(--ui-color-accent); outline-offset: 3px; }
+.ui-btnfx svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ui-btnfx--primary { --_bg: var(--ui-color-accent); --_fg: var(--ui-color-accent-contrast); --_line: transparent; --_fill: var(--ui-color-text); --_fill-fg: var(--ui-color-surface); }
+
+/* 01 Hover ---------------------------------------------------------------- */
+/* Magnetic: the script pulls the button (and its icon a bit more) towards the pointer */
+.ui-btnfx--magnetic { transform: translate(var(--_mx, 0px), var(--_my, 0px)); }
+.ui-btnfx--magnetic svg { transform: translate(var(--_mx, 0px), var(--_my, 0px)); transition: transform var(--_t); }
+.ui-btnfx--magnetic:is(:hover, :focus-visible) { border-color: var(--ui-color-accent); }
+
+/* Liquid fill: a circle floods in from where the pointer entered */
+.ui-btnfx--liquid::before {
+  content: ""; position: absolute; z-index: -1; left: var(--_x, 50%); top: var(--_y, 50%);
+  width: 300%; aspect-ratio: 1; border-radius: 50%; background: var(--_fill);
+  transform: translate(-50%, -50%) scale(0); transition: transform .5s cubic-bezier(.3, .6, .2, 1);
+}
+.ui-btnfx--liquid:is(:hover, :focus-visible) { color: var(--_fill-fg); }
+.ui-btnfx--liquid:is(:hover, :focus-visible)::before { transform: translate(-50%, -50%) scale(1); }
+
+/* 3D press: a solid edge below that the button sinks into */
+.ui-btnfx--press { --_edge: color-mix(in srgb, var(--_bg) 60%, var(--ui-color-shadow)); overflow: visible; box-shadow: 0 6px 0 var(--_edge); }
+.ui-btnfx--press:hover { transform: translateY(-1px); box-shadow: 0 7px 0 var(--_edge); }
+.ui-btnfx--press:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--_edge); transition-duration: .06s; }
+
+/* 02 Motion --------------------------------------------------------------- */
+/* Morphing: the pill folds into a round arrow; the hit area keeps its size */
+.ui-btnfx--morph { border-color: transparent; background: none; }
+.ui-btnfx--morph::before {
+  content: ""; position: absolute; z-index: -1; inset: 0; border: 1px solid var(--_line); border-radius: inherit; background: var(--_bg);
+  transition: inset .45s cubic-bezier(.5, 0, .2, 1), background-color var(--_t);
+}
+.ui-btnfx--morph .ui-btnfx__label { transition: opacity .2s, transform .35s; }
+.ui-btnfx--morph svg { position: absolute; left: 50%; top: 50%; opacity: 0; transform: translate(-50%, -50%) rotate(-45deg) scale(.6); transition: opacity .25s .1s, transform .4s .1s; }
+.ui-btnfx--morph:is(:hover, :focus-visible) { color: var(--_fill-fg); }
+.ui-btnfx--morph:is(:hover, :focus-visible)::before { inset: 0 calc(50% - 24px); background: var(--_fill); border-color: transparent; }
+.ui-btnfx--morph:is(:hover, :focus-visible) .ui-btnfx__label { opacity: 0; transform: scale(.7); }
+.ui-btnfx--morph:is(:hover, :focus-visible) svg { opacity: 1; transform: translate(-50%, -50%); }
+
+/* Elastic: a jelly squash on hover; the heart pops when toggled */
+.ui-btnfx--elastic:hover { animation: ui-btnfx-jelly .6s both; }
+.ui-btnfx--elastic[aria-pressed="true"] { border-color: var(--ui-color-accent); }
+.ui-btnfx--elastic[aria-pressed="true"] svg { fill: var(--ui-color-accent); stroke: var(--ui-color-accent); animation: ui-btnfx-pop .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes ui-btnfx-jelly { 30% { transform: scale(1.1, .9); } 50% { transform: scale(.95, 1.05); } 70% { transform: scale(1.03, .97); } 100% { transform: none; } }
+@keyframes ui-btnfx-pop { 0% { transform: scale(.4); } 100% { transform: none; } }
+
+/* Border chase: a bright segment runs around the outline */
+@property --_a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.ui-btnfx--chase::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 2px;
+  background: conic-gradient(from var(--_a), transparent 0 70%, var(--ui-color-accent) 88%, var(--ui-color-orchid) 96%, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0; transition: opacity var(--_t);
+}
+.ui-btnfx--chase:is(:hover, :focus-visible)::before { opacity: 1; animation: ui-btnfx-chase 1.6s linear infinite; }
+@keyframes ui-btnfx-chase { to { --_a: 360deg; } }
+
+/* 03 Reveal --------------------------------------------------------------- */
+/* Text roll: the label rolls up and a copy rolls in from below */
+.ui-btnfx__roll { position: relative; display: inline-block; overflow: hidden; line-height: 1.3; }
+.ui-btnfx__roll > span { display: inline-block; transition: transform .35s cubic-bezier(.6, 0, .2, 1); }
+.ui-btnfx__roll::after { content: attr(data-text) / ""; position: absolute; left: 0; top: 100%; transition: transform .35s cubic-bezier(.6, 0, .2, 1); }
+.ui-btnfx--roll:is(:hover, :focus-visible) .ui-btnfx__roll > span,
+.ui-btnfx--roll:is(:hover, :focus-visible) .ui-btnfx__roll::after { transform: translateY(-100%); }
+
+/* Ripple: rings spread from the tap point (spans added by the script) */
+.ui-btnfx__ripple { position: absolute; z-index: -1; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: color-mix(in srgb, var(--ui-color-accent) 35%, transparent); pointer-events: none; animation: ui-btnfx-ripple .65s ease-out forwards; }
+@keyframes ui-btnfx-ripple { to { transform: scale(var(--_r, 30)); opacity: 0; } }
+
+/* Split reveal: the words part and an arrow appears between them */
+.ui-btnfx--split .ui-btnfx__part { transition: transform .35s cubic-bezier(.3, .7, .2, 1); }
+.ui-btnfx--split svg { width: 0; opacity: 0; transform: scale(.4); transition: width .35s cubic-bezier(.3, .7, .2, 1), opacity .25s, transform .35s; }
+.ui-btnfx--split:is(:hover, :focus-visible) svg { width: 18px; opacity: 1; transform: none; }
+.ui-btnfx--split:is(:hover, :focus-visible) .ui-btnfx__part:first-child { transform: translateX(-4px); }
+.ui-btnfx--split:is(:hover, :focus-visible) .ui-btnfx__part:last-child { transform: translateX(4px); }
+
+/* 04 Feedback ------------------------------------------------------------- */
+/* Spotlight: a soft light follows the pointer, plus a shine sweep on entry */
+.ui-btnfx--spotlight::before {
+  content: ""; position: absolute; z-index: -1; inset: 0;
+  background: radial-gradient(90px circle at var(--_x, 50%) var(--_y, 50%), color-mix(in srgb, var(--ui-color-accent) 30%, transparent), transparent 70%);
+  opacity: 0; transition: opacity var(--_t);
+}
+.ui-btnfx--spotlight::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--ui-color-on-media) 45%, transparent) 50%, transparent 65%); transform: translateX(-110%); pointer-events: none; }
+.ui-btnfx--spotlight:is(:hover, :focus-visible)::before { opacity: 1; }
+.ui-btnfx--spotlight:is(:hover, :focus-visible)::after { transform: translateX(110%); transition: transform .7s ease; }
+
+/* Progress morph: the button becomes a progress bar while it works */
+.ui-btnfx--progress { min-width: 200px; }
+.ui-btnfx--progress .ui-btnfx__status { display: none; width: 100%; font-variant-numeric: tabular-nums; }
+.ui-btnfx--progress .ui-btnfx__status span:last-child { margin-left: auto; }
+.ui-btnfx--progress .ui-btnfx__bar { position: absolute; left: var(--ui-space-5); right: var(--ui-space-5); bottom: 9px; height: 4px; border-radius: 2px; background: var(--ui-color-sunken); opacity: 0; overflow: hidden; }
+.ui-btnfx--progress .ui-btnfx__bar::after { content: ""; position: absolute; inset: 0; width: calc(var(--_p, 0) * 1%); border-radius: inherit; background: var(--ui-color-accent); transition: width .2s linear; }
+.ui-btnfx--progress[data-state="busy"] { cursor: progress; padding-bottom: 8px; }
+.ui-btnfx--progress[data-state="busy"] .ui-btnfx__label { display: none; }
+.ui-btnfx--progress[data-state="busy"] .ui-btnfx__status { display: flex; gap: var(--ui-space-3); }
+.ui-btnfx--progress[data-state="busy"] .ui-btnfx__bar { opacity: 1; }
+.ui-btnfx--progress[data-state="done"] { border-color: var(--ui-color-success); color: var(--ui-color-success); }
+
+/* Success transition: label → spinner → tick */
+.ui-btnfx--success { min-width: 160px; }
+.ui-btnfx--success .ui-btnfx__spin, .ui-btnfx--success .ui-btnfx__done { display: none; }
+.ui-btnfx--success .ui-btnfx__spin { width: 18px; height: 18px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: ui-btnfx-spin .7s linear infinite; }
+.ui-btnfx--success[data-state="busy"] .ui-btnfx__label { display: none; }
+.ui-btnfx--success[data-state="busy"] .ui-btnfx__spin { display: block; }
+.ui-btnfx--success[data-state="done"] { --_bg: var(--ui-color-success); --_fg: var(--ui-color-on-status); --_line: transparent; }
+.ui-btnfx--success[data-state="done"] .ui-btnfx__label { display: none; }
+.ui-btnfx--success[data-state="done"] .ui-btnfx__done { display: inline-flex; align-items: center; gap: var(--ui-space-2); animation: ui-btnfx-pop .4s cubic-bezier(.3, 1.6, .5, 1); }
+.ui-btnfx--success[data-state="done"] .ui-btnfx__done path { stroke-dasharray: 20; stroke-dashoffset: 20; animation: ui-btnfx-tick .4s .1s forwards; }
+@keyframes ui-btnfx-spin { to { transform: rotate(360deg); } }
+@keyframes ui-btnfx-tick { to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-btnfx, .ui-btnfx *, .ui-btnfx::before, .ui-btnfx::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .ui-btnfx--magnetic, .ui-btnfx--magnetic svg { transform: none; }
+  .ui-btnfx--chase:is(:hover, :focus-visible)::before { --_a: 200deg; }
+  .ui-btnfx--success .ui-btnfx__spin { animation: none; border-right-color: currentColor; opacity: .5; }
+  .ui-btnfx__ripple { display: none; }
+}

@@ -1,0 +1,128 @@
+<div class="ui-demo-gallery">
+  <figure class="ui-demo-item">
+    <div class="ui-demo-screen ui-if-screen">
+      <p class="ui-if-screen__head">Profile</p>
+      <div class="ui-input ui-input--float"><input id="if-name" type="text" placeholder=" " value="Example User" autocomplete="name"><label for="if-name">Full name</label></div>
+      <div class="ui-input ui-input--float"><input id="if-job" type="text" placeholder=" " autocomplete="organization-title"><label for="if-job">Job title</label></div>
+    </div>
+    <figcaption><span>01</span>Float label</figcaption>
+  </figure>
+
+  <figure class="ui-demo-item">
+    <div class="ui-demo-screen ui-if-screen">
+      <p class="ui-if-screen__head">Sign in</p>
+      <div class="ui-input"><input type="email" aria-label="Email" value="name@example.com" autocomplete="username"></div>
+      <div class="ui-field">
+        <div class="ui-input" data-ui-password>
+          <input id="if-pass" type="password" aria-label="Password" value="sunset42!" autocomplete="new-password" aria-describedby="if-pass-msg">
+          <button class="ui-input__btn" type="button" aria-pressed="false" aria-label="Show password">
+            <svg class="ui-eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="ui-eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A9.7 9.7 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7c1.7 0 3.2-.5 4.5-1.2M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+          </button>
+        </div>
+        <div class="ui-strength" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p class="ui-field__hint" id="if-pass-msg" aria-live="polite"></p>
+      </div>
+      <button class="ui-button ui-if-btn" type="button">Sign in</button>
+    </div>
+    <figcaption><span>02</span>Password</figcaption>
+  </figure>
+
+  <figure class="ui-demo-item">
+    <div class="ui-demo-screen ui-if-screen">
+      <p class="ui-if-screen__head">Explore</p>
+      <div class="ui-combo" data-ui-combo="Design, Desk, Desert, Description, Destination, Developer, Device, Diagram, Dashboard">
+        <div class="ui-input ui-input--pill">
+          <svg class="ui-input__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
+          <input type="search" role="combobox" aria-label="Search" aria-autocomplete="list" aria-expanded="false" aria-controls="if-combo-list" placeholder="Search" value="Des" autocomplete="off">
+        </div>
+        <ul class="ui-combo__list" id="if-combo-list" role="listbox" aria-label="Suggestions" hidden></ul>
+      </div>
+    </div>
+    <figcaption><span>03</span>Search</figcaption>
+  </figure>
+
+  <figure class="ui-demo-item">
+    <div class="ui-demo-screen ui-if-screen">
+      <p class="ui-if-screen__head">Newsletter</p>
+      <div class="ui-field">
+        <label class="ui-field__label" for="if-email">Email</label>
+        <div class="ui-input" data-ui-validate>
+          <input id="if-email" type="email" required value="user@example.com" autocomplete="email" aria-describedby="if-email-msg">
+          <span class="ui-input__status" aria-hidden="true">
+            <svg class="ui-icon-ok" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>
+            <svg class="ui-icon-bad" viewBox="0 0 24 24"><path d="M12 6v7M12 17.5v.5"/></svg>
+          </span>
+        </div>
+        <p class="ui-field__hint" id="if-email-msg" aria-live="polite" data-ok="Looks good" data-bad="Enter an email like name@example.com">We'll send one email a week.</p>
+      </div>
+      <button class="ui-button ui-if-btn" type="button">Subscribe</button>
+    </div>
+    <figcaption><span>04</span>Validation</figcaption>
+  </figure>
+
+  <figure class="ui-demo-item">
+    <div class="ui-demo-screen ui-if-screen">
+      <p class="ui-if-screen__head">Verify</p>
+      <div class="ui-field">
+        <fieldset class="ui-otp" data-ui-otp>
+          <legend>Enter the code <span class="ui-if-sub">Sent to •••• 4821</span></legend>
+          <input type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="Digit 1" placeholder=" " value="2">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" placeholder=" " value="8">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" placeholder=" " value="4">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" placeholder=" ">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" placeholder=" ">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" placeholder=" ">
+        </fieldset>
+        <p class="ui-field__hint" aria-live="polite">Resend in 0:24</p>
+      </div>
+    </div>
+    <figcaption><span>05</span>Code</figcaption>
+  </figure>
+
+  <figure class="ui-demo-item">
+    <div class="ui-demo-screen ui-if-screen">
+      <p class="ui-if-screen__head">Cart</p>
+      <div class="ui-if-item"><span class="ui-if-item__img" aria-hidden="true"></span><span><b>Desk lamp</b><small>$24 each</small></span></div>
+      <div class="ui-stepper" data-ui-stepper="if-total">
+        <button type="button" aria-label="Decrease quantity">−</button>
+        <input type="text" inputmode="numeric" role="spinbutton" aria-label="Quantity" aria-valuemin="1" aria-valuemax="9" min="1" max="9" value="4">
+        <button type="button" aria-label="Increase quantity">+</button>
+      </div>
+      <p class="ui-if-total">Total <output id="if-total" data-price="24" aria-live="polite">$96</output></p>
+    </div>
+    <figcaption><span>06</span>Stepper</figcaption>
+  </figure>
+
+  <figure class="ui-demo-item">
+    <div class="ui-demo-screen ui-if-screen">
+      <p class="ui-if-screen__head">New project</p>
+      <div class="ui-field">
+        <label class="ui-field__label" for="if-tags">Skills</label>
+        <div class="ui-input ui-tags" data-ui-tags>
+          <ul class="ui-tags__list" aria-label="Added skills">
+            <li class="ui-tag"><span>UI</span><button type="button" aria-label="Remove UI">×</button></li>
+            <li class="ui-tag"><span>Figma</span><button type="button" aria-label="Remove Figma">×</button></li>
+          </ul>
+          <input id="if-tags" type="text" placeholder="Add a skill">
+          <span class="ui-visually-hidden" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+    <figcaption><span>07</span>Tags</figcaption>
+  </figure>
+
+  <figure class="ui-demo-item">
+    <div class="ui-demo-screen ui-if-screen">
+      <p class="ui-if-screen__head">Booking</p>
+      <div class="ui-field">
+        <label class="ui-field__label" for="if-date">Date of birth</label>
+        <div class="ui-input ui-input--mask" data-ui-mask="date">
+          <input id="if-date" type="text" inputmode="numeric" placeholder="DD / MM / YYYY" value="16 / 11 / 2026" autocomplete="bday" aria-describedby="if-date-msg">
+        </div>
+        <p class="ui-field__hint" id="if-date-msg" aria-live="polite">Day / month / year</p>
+      </div>
+    </div>
+    <figcaption><span>08</span>Date mask</figcaption>
+  </figure>
+</div>

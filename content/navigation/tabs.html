@@ -1,16 +1,94 @@
-<div class="ui-tabs" data-ui-tabs>
-  <div class="ui-tabs__list" role="tablist" aria-label="Project">
-    <button class="ui-tabs__tab" role="tab" id="t-overview" aria-controls="t-overview-panel" aria-selected="true">Overview</button>
-    <button class="ui-tabs__tab" role="tab" id="t-activity" aria-controls="t-activity-panel" aria-selected="false" tabindex="-1">Activity</button>
-    <button class="ui-tabs__tab" role="tab" id="t-settings" aria-controls="t-settings-panel" aria-selected="false" tabindex="-1">Settings</button>
-  </div>
-  <div class="ui-tabs__panel" role="tabpanel" id="t-overview-panel" aria-labelledby="t-overview" tabindex="0">
-    <p>The overview shows a summary of the project. Use the arrow keys to move between tabs.</p>
-  </div>
-  <div class="ui-tabs__panel" role="tabpanel" id="t-activity-panel" aria-labelledby="t-activity" tabindex="0" hidden>
-    <p>Recent activity: 3 components added this week.</p>
-  </div>
-  <div class="ui-tabs__panel" role="tabpanel" id="t-settings-panel" aria-labelledby="t-settings" tabindex="0" hidden>
-    <p>Settings for notifications and access.</p>
-  </div>
+<div class="ui-demo-gallery" style="--ui-demo-min:300px; --ui-demo-max:1100px">
+  <figure class="ui-demo-item">
+    <div class="ui-demo-tile">
+      <div class="ui-tabs" data-ui-tabs data-style="underline">
+        <div class="ui-tabs__list" role="tablist" aria-label="Project">
+          <button class="ui-tabs__tab" type="button" role="tab" id="tb1-0" aria-controls="tb1-p0" aria-selected="true">Overview</button>
+          <button class="ui-tabs__tab" type="button" role="tab" id="tb1-1" aria-controls="tb1-p1" aria-selected="false" tabindex="-1">Projects</button>
+          <button class="ui-tabs__tab" type="button" role="tab" id="tb1-2" aria-controls="tb1-p2" aria-selected="false" tabindex="-1">Settings</button>
+        </div>
+        <div class="ui-tabs__panel" role="tabpanel" id="tb1-p0" aria-labelledby="tb1-0" tabindex="0">Overview content</div>
+        <div class="ui-tabs__panel" role="tabpanel" id="tb1-p1" aria-labelledby="tb1-1" tabindex="0" hidden>Projects content</div>
+        <div class="ui-tabs__panel" role="tabpanel" id="tb1-p2" aria-labelledby="tb1-2" tabindex="0" hidden>Settings content</div>
+      </div>
+    </div>
+    <figcaption><span>01</span>Sliding underline<small>web navigation</small></figcaption>
+  </figure>
+  <figure class="ui-demo-item">
+    <div class="ui-demo-tile">
+      <div class="ui-tabs" data-ui-tabs data-style="pill">
+        <div class="ui-tabs__list" role="tablist" aria-label="Activity">
+          <button class="ui-tabs__tab" type="button" role="tab" id="tb2-0" aria-controls="tb2-p0" aria-selected="true">Overview</button>
+          <button class="ui-tabs__tab" type="button" role="tab" id="tb2-1" aria-controls="tb2-p1" aria-selected="false" tabindex="-1">Activity</button>
+          <button class="ui-tabs__tab" type="button" role="tab" id="tb2-2" aria-controls="tb2-p2" aria-selected="false" tabindex="-1">Reports</button>
+        </div>
+        <div class="ui-tabs__panel" role="tabpanel" id="tb2-p0" aria-labelledby="tb2-0" tabindex="0">Overview content</div>
+        <div class="ui-tabs__panel" role="tabpanel" id="tb2-p1" aria-labelledby="tb2-1" tabindex="0" hidden>Activity content</div>
+        <div class="ui-tabs__panel" role="tabpanel" id="tb2-p2" aria-labelledby="tb2-2" tabindex="0" hidden>Reports content</div>
+      </div>
+    </div>
+    <figcaption><span>02</span>Floating pill<small>product navigation</small></figcaption>
+  </figure>
+  <figure class="ui-demo-item">
+    <div class="ui-demo-tile">
+      <div class="ui-tabs" data-ui-tabs data-style="elastic">
+        <div class="ui-tabs__list" role="tablist" aria-label="Design tool">
+          <button class="ui-tabs__tab" type="button" role="tab" id="tb3-0" aria-controls="tb3-p0" aria-selected="true">Design</button>
+          <button class="ui-tabs__tab" type="button" role="tab" id="tb3-1" aria-controls="tb3-p1" aria-selected="false" tabindex="-1">Prototype</button>
+          <button class="ui-tabs__tab" type="button" role="tab" id="tb3-2" aria-controls="tb3-p2" aria-selected="false" tabindex="-1">Inspect</button>
+        </div>
+        <div class="ui-tabs__panel" role="tabpanel" id="tb3-p0" aria-labelledby="tb3-0" tabindex="0">Design content</div>
+        <div class="ui-tabs__panel" role="tabpanel" id="tb3-p1" aria-labelledby="tb3-1" tabindex="0" hidden>Prototype content</div>
+        <div class="ui-tabs__panel" role="tabpanel" id="tb3-p2" aria-labelledby="tb3-2" tabindex="0" hidden>Inspect content</div>
+      </div>
+    </div>
+    <figcaption><span>03</span>Elastic indicator<small>dynamic tabs</small></figcaption>
+  </figure>
+  <figure class="ui-demo-item">
+    <div class="ui-demo-tile">
+      <div class="ui-tabs" data-ui-tabs data-style="expanding">
+        <div class="ui-tabs__list" role="tablist" aria-label="Sections">
+          <button class="ui-tabs__tab" type="button" role="tab" id="tb4-0" aria-controls="tb4-p0" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span class="ui-tabs__label"><span>Home</span></span></button>
+          <button class="ui-tabs__tab" type="button" role="tab" id="tb4-1" aria-controls="tb4-p1" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a1 1 0 0 1 1-1h4.5l2 2H19a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7Z"/></svg><span class="ui-tabs__label"><span>Projects</span></span></button>
+          <button class="ui-tabs__tab" type="button" role="tab" id="tb4-2" aria-controls="tb4-p2" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18V12M10 18V7M15 18v-4M20 18V5"/></svg><span class="ui-tabs__label"><span>Insights</span></span></button>
+          <button class="ui-tabs__tab" type="button" role="tab" id="tb4-3" aria-controls="tb4-p3" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span class="ui-tabs__label"><span>Goals</span></span></button>
+        </div>
+        <div class="ui-tabs__panel" role="tabpanel" id="tb4-p0" aria-labelledby="tb4-0" tabindex="0" hidden>Home content</div>
+        <div class="ui-tabs__panel" role="tabpanel" id="tb4-p1" aria-labelledby="tb4-1" tabindex="0">Projects content</div>
+        <div class="ui-tabs__panel" role="tabpanel" id="tb4-p2" aria-labelledby="tb4-2" tabindex="0" hidden>Insights content</div>
+        <div class="ui-tabs__panel" role="tabpanel" id="tb4-p3" aria-labelledby="tb4-3" tabindex="0" hidden>Goals content</div>
+      </div>
+    </div>
+    <figcaption><span>04</span>Expanding tab<small>compact navigation</small></figcaption>
+  </figure>
+  <figure class="ui-demo-item">
+    <div class="ui-demo-tile">
+      <div class="ui-tabs" data-ui-tabs data-style="segmented">
+        <div class="ui-tabs__list" role="tablist" aria-label="Calendar view">
+          <button class="ui-tabs__tab" type="button" role="tab" id="tb5-0" aria-controls="tb5-p0" aria-selected="false" tabindex="-1">Day</button>
+          <button class="ui-tabs__tab" type="button" role="tab" id="tb5-1" aria-controls="tb5-p1" aria-selected="true">Week</button>
+          <button class="ui-tabs__tab" type="button" role="tab" id="tb5-2" aria-controls="tb5-p2" aria-selected="false" tabindex="-1">Month</button>
+        </div>
+        <div class="ui-tabs__panel" role="tabpanel" id="tb5-p0" aria-labelledby="tb5-0" tabindex="0" hidden>Day content</div>
+        <div class="ui-tabs__panel" role="tabpanel" id="tb5-p1" aria-labelledby="tb5-1" tabindex="0">Week content</div>
+        <div class="ui-tabs__panel" role="tabpanel" id="tb5-p2" aria-labelledby="tb5-2" tabindex="0" hidden>Month content</div>
+      </div>
+    </div>
+    <figcaption><span>05</span>Segmented control<small>view switcher</small></figcaption>
+  </figure>
+  <figure class="ui-demo-item">
+    <div class="ui-demo-tile">
+      <div class="ui-tabs" data-ui-tabs data-style="morph">
+        <div class="ui-tabs__list" role="tablist" aria-label="Workspace">
+          <button class="ui-tabs__tab" type="button" role="tab" id="tb6-0" aria-controls="tb6-p0" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span class="ui-tabs__label">Home</span></button>
+          <button class="ui-tabs__tab" type="button" role="tab" id="tb6-1" aria-controls="tb6-p1" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a1 1 0 0 1 1-1h4.5l2 2H19a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7Z"/></svg><span class="ui-tabs__label">Work</span></button>
+          <button class="ui-tabs__tab" type="button" role="tab" id="tb6-2" aria-controls="tb6-p2" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18V12M10 18V7M15 18v-4M20 18V5"/></svg><span class="ui-tabs__label">Stats</span></button>
+        </div>
+        <div class="ui-tabs__panel" role="tabpanel" id="tb6-p0" aria-labelledby="tb6-0" tabindex="0" hidden>Home content</div>
+        <div class="ui-tabs__panel" role="tabpanel" id="tb6-p1" aria-labelledby="tb6-1" tabindex="0">Work content</div>
+        <div class="ui-tabs__panel" role="tabpanel" id="tb6-p2" aria-labelledby="tb6-2" tabindex="0" hidden>Stats content</div>
+      </div>
+    </div>
+    <figcaption><span>06</span>Icon morph<small>icon navigation</small></figcaption>
+  </figure>
 </div>

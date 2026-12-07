@@ -1,0 +1,25 @@
+/* Spacing page previews only: mock content and markers for the scale and the before/after pairs.
+   The pairs, tags and tabs come from the shared demo kit (static/demo.css). */
+.ui-spacing-demo__frame { position: relative; display: flex; flex-direction: column; border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-lg); background: var(--ui-color-surface); }
+/* Tints the padding so it can be seen and compared */
+.ui-spacing-demo__frame--show-padding { background: linear-gradient(var(--ui-color-surface), var(--ui-color-surface)) content-box, color-mix(in srgb, var(--ui-color-accent) 16%, var(--ui-color-surface)); }
+.ui-spacing-demo__frame--show-padding > * { position: relative; }
+/* A dashed line where content should start */
+.ui-spacing-demo__guide { position: absolute; inset-block: 0; left: var(--_x, 16px); border-left: 1px dashed color-mix(in srgb, var(--ui-color-accent) 70%, transparent); pointer-events: none; }
+
+
+/* Mock content */
+.ui-spacing-demo__row { display: flex; align-items: center; }
+.ui-spacing-demo__avatar { flex: none; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(140deg, var(--ui-color-accent), var(--ui-color-electric)); }
+.ui-spacing-demo__title { margin: 0; font-size: var(--ui-text-md); font-weight: var(--ui-weight-bold); line-height: 1.25; }
+.ui-spacing-demo__text { margin: 0; font-size: var(--ui-text-sm); line-height: 1.45; color: var(--ui-color-text-muted); }
+.ui-spacing-demo__label { font-size: var(--ui-text-xs); font-weight: var(--ui-weight-bold); }
+.ui-spacing-demo__input { height: 36px; border: 1px solid var(--ui-color-border-strong); border-radius: var(--ui-radius); background: var(--ui-color-surface); }
+.ui-spacing-demo__btn { display: grid; place-items: center; height: var(--_h, 48px); border-radius: var(--ui-radius); background: var(--ui-color-accent); color: var(--ui-color-accent-contrast); font-size: var(--ui-text-sm); font-weight: var(--ui-weight-bold); }
+.ui-spacing-demo__btn--quiet { background: var(--ui-color-sunken); color: var(--ui-color-text); }
+
+/* Spacing scale */
+.ui-spacing-scale { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-family: var(--ui-font); color: var(--ui-color-text); }
+.ui-spacing-scale li { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 16px; font-size: var(--ui-text-sm); }
+.ui-spacing-scale li > span { height: 16px; width: var(--_s); border-radius: 4px; background: var(--ui-color-accent); }
+.ui-spacing-scale code { font-family: var(--ui-font-mono); color: var(--ui-color-text-muted); }

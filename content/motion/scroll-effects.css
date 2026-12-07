@@ -1,0 +1,129 @@
+/* Scroll effects. scroll-effects.js sets --ui-scroll-p (0 to 1) on every [data-ui-scroll-fx] element. */
+.ui-scroll-fx { --_p: var(--ui-scroll-p, 1); }
+.ui-scroll-fx--zoom-out,
+.ui-scroll-fx--parallax,
+.ui-scroll-fx--stack,
+.ui-scroll-fx--shrink-header { --_p: var(--ui-scroll-p, 0); }
+
+/* 1 Zoom out: the hero shrinks into the page as it scrolls away */
+.ui-scroll-fx--zoom-out {
+  transform: scale(calc(1 - .14 * var(--_p)));
+  transform-origin: 50% 0;
+  border-radius: calc(var(--ui-radius-lg) + 20px * var(--_p));
+  opacity: calc(1 - .4 * var(--_p));
+  will-change: transform;
+}
+
+/* 2 Blur in: content sharpens and rises into place */
+.ui-scroll-fx--blur-in {
+  filter: blur(calc((1 - var(--_p)) * 10px));
+  opacity: calc(.15 + .85 * var(--_p));
+  transform: translateY(calc((1 - var(--_p)) * 24px));
+}
+
+/* 3 Snap: a scroller that rests on whole panels */
+.ui-scroll-snap { overflow-y: auto; scroll-snap-type: y mandatory; }
+.ui-scroll-snap__panel { scroll-snap-align: start; scroll-snap-stop: always; min-height: 100%; box-sizing: border-box; }
+
+/* 4 Stacking: sticky cards pile up and the covered ones sink back */
+.ui-scroll-fx--stack {
+  position: sticky;
+  top: calc(var(--ui-scroll-stack-top, var(--ui-space-4)) + var(--_i, 0) * 14px);
+  transform: scale(calc(1 - .06 * var(--_p)));
+  transform-origin: 50% 0;
+  filter: brightness(calc(1 - .3 * var(--_p)));
+}
+
+/* 5 Shrink header: a tall header compacts once the page scrolls */
+.ui-scroll-fx--shrink-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding-block: calc(28px - 18px * var(--_p));
+  background: color-mix(in srgb, var(--ui-color-surface) calc(70% + 25% * var(--_p)), transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--ui-color-border) calc(100% * var(--_p)), transparent), 0 calc(8px * var(--_p)) calc(24px * var(--_p)) color-mix(in srgb, var(--ui-color-shadow) calc(10% * var(--_p)), transparent);
+}
+.ui-scroll-fx--shrink-header .ui-scroll-fx__title { min-width: 0; margin: 0; overflow: hidden; font-size: calc(1.75rem - .65rem * var(--_p)); line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 6 Tilt in: cards swing up from a backward tilt */
+.ui-scroll-fx--tilt-in {
+  transform: perspective(900px) rotateX(calc((1 - var(--_p)) * 30deg)) translateY(calc((1 - var(--_p)) * 32px));
+  transform-origin: 50% 100%;
+  opacity: calc(.25 + .75 * var(--_p));
+}
+
+/* 7 Count up: numbers count to their value and bars fill once in view */
+.ui-scroll-fx__count { font-variant-numeric: tabular-nums; }
+.ui-scroll-fx__bar { position: relative; height: 4px; overflow: hidden; border-radius: 2px; background: var(--ui-color-sunken); }
+.ui-scroll-fx__bar::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--ui-scroll-bar, 100%); border-radius: inherit; background: var(--ui-color-accent); transition: width 1.2s var(--ui-ease); }
+[data-ui-count-state="waiting"] .ui-scroll-fx__bar::after { width: 0; }
+
+/* 8 Mask reveal: a growing window uncovers the content */
+.ui-scroll-fx--mask-reveal {
+  clip-path: inset(calc((1 - var(--_p)) * 45%) calc((1 - var(--_p)) * 14%) round var(--ui-radius-lg));
+}
+
+/* Pinned effects (9 to 12, 14, 16): a wrapper --ui-scroll-pin screens tall (default 3) holds a sticky __stage,
+   and progress runs while the stage is pinned. The script sets --ui-scroll-vh to the scroll root's height. */
+.ui-scroll-fx--pin { --_p: var(--ui-scroll-p, 0); position: relative; height: calc(var(--ui-scroll-vh, 100vh) * var(--ui-scroll-pin, 3)); }
+.ui-scroll-fx__stage { position: sticky; top: 0; height: var(--ui-scroll-vh, 100vh); overflow: hidden; container-type: inline-size; box-sizing: border-box; }
+
+/* 9 Pinned horizontal scroll: scrolling down slides a row sideways */
+.ui-scroll-fx--sideways .ui-scroll-fx__stage { display: grid; align-content: center; gap: var(--ui-space-4); }
+.ui-scroll-fx__track { display: flex; gap: var(--ui-space-4); width: max-content; margin: 0; padding: 0 var(--ui-space-5); list-style: none; transform: translateX(calc(var(--_p) * (100cqw - 100%))); will-change: transform; }
+
+/* 10 Text mask zoom: the scene shows through big letters, which grow until the scene fills the screen */
+.ui-scroll-fx--mask-zoom { --_scene: var(--ui-scroll-scene, linear-gradient(180deg, var(--ui-color-electric), var(--ui-color-accent) 55%, var(--ui-color-orchid))); }
+.ui-scroll-fx--mask-zoom .ui-scroll-fx__stage { display: grid; place-items: center; background: var(--ui-color-surface); }
+.ui-scroll-fx__mask { margin: 0; font-size: 26cqw; font-weight: 900; line-height: 1; letter-spacing: -.04em; color: transparent; background: var(--_scene); -webkit-background-clip: text; background-clip: text;
+  transform: scale(calc(1 + var(--_p) * var(--_p) * 28)); transform-origin: var(--ui-scroll-origin, 50% 55%); will-change: transform; }
+.ui-scroll-fx__scene { position: absolute; inset: 0; display: grid; align-content: end; padding: var(--ui-space-5); background: var(--_scene); color: var(--ui-color-on-media); opacity: clamp(0, (var(--_p) - .6) * 4, 1); }
+
+/* 11 Image sequence scrub: the object turns with the scroll and the caption steps through */
+.ui-scroll-fx--scrub .ui-scroll-fx__stage { display: grid; grid-template-rows: auto 1fr; padding: var(--ui-space-5); perspective: 800px; }
+.ui-scroll-fx__steps { display: grid; }
+.ui-scroll-fx__step { grid-area: 1 / 1; opacity: 0; transform: translateY(8px); transition: opacity var(--ui-duration) var(--ui-ease), transform var(--ui-duration) var(--ui-ease); }
+.ui-scroll-fx__step[data-active], .ui-scroll-fx:not([style*="--ui-scroll-p"]) .ui-scroll-fx__step:first-child { opacity: 1; transform: none; }
+.ui-scroll-fx__object { align-self: center; justify-self: center; transform: rotateX(12deg) rotateY(calc(var(--_p) * 320deg)); transform-style: preserve-3d; will-change: transform; }
+
+/* 12 Scroll text fill: words fill in one after another while the text is pinned (the script wraps them) */
+.ui-scroll-fx--fill .ui-scroll-fx__stage { display: grid; align-content: center; padding: var(--ui-space-5); }
+.ui-scroll-fx__words span { color: color-mix(in srgb, var(--ui-color-text) calc(clamp(0, var(--_p) * (var(--_n, 1) + 2) - var(--i), 1) * 100%), color-mix(in srgb, var(--ui-color-text) 20%, transparent)); }
+
+/* 13 Velocity marquee: rows run in opposite directions at your scroll speed */
+.ui-scroll-fx--marquee { overflow: hidden; }
+.ui-scroll-fx__row { display: flex; width: max-content; white-space: nowrap; transform: translateX(var(--ui-scroll-x, 0px)); will-change: transform; }
+
+/* 14 SVG path drawing: the line draws itself (give the path pathLength="1") and values count with it */
+.ui-scroll-fx__path { fill: none; stroke: var(--ui-color-accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--_p)); }
+.ui-scroll-fx__marker { offset-distance: calc(var(--_p) * 100%); offset-rotate: 0deg; }
+
+/* 15 Curtain footer reveal: the page lifts away like a curtain from a footer that waits underneath */
+.ui-scroll-curtain { position: relative; z-index: 1; background: var(--ui-color-bg); box-shadow: 0 24px 40px -24px color-mix(in srgb, var(--ui-color-shadow) 45%, transparent); }
+.ui-scroll-curtain__footer { position: sticky; bottom: 0; z-index: 0; }
+
+/* 16 Z-axis depth scroll: the camera flies through layers set at --z = 0, 1, 2 … (--_layers deep) */
+.ui-scroll-fx--depth .ui-scroll-fx__stage { perspective: 500px; perspective-origin: 50% 45%; }
+.ui-scroll-fx__layer { --_d: calc(var(--_p) * var(--_layers, 4) - var(--z, 0)); position: absolute; left: var(--x, 30%); top: var(--y, 30%); width: var(--w, 40%);
+  transform: translate(-50%, -50%) translateZ(calc(var(--_d) * 360px)); opacity: min(clamp(0, (1.1 - var(--_d)) * 3, 1), clamp(0, 1.4 + var(--_d) * .5, 1)); will-change: transform; }
+
+/* 17 Parallax: layers move at different speeds as the scene scrolls away. --plx is how far a layer lags (0 moves with the page, 1 stays put). */
+.ui-scroll-fx--parallax { position: relative; overflow: hidden; isolation: isolate; }
+.ui-scroll-fx__plx { position: absolute; inset: 0; transform: translateY(calc(var(--_p) * var(--plx, 0) * 90%)); will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-scroll-fx--blur-in, .ui-scroll-fx--tilt-in, .ui-scroll-fx--mask-reveal { --_p: 1 !important; }
+  .ui-scroll-fx--zoom-out, .ui-scroll-fx--stack, .ui-scroll-fx--parallax { --_p: 0 !important; }
+  .ui-scroll-fx__bar::after { transition: none; }
+  /* Pinned effects become plain blocks: the row scrolls sideways by hand, layers stack, words and lines show in full. */
+  .ui-scroll-fx--pin { --_p: 1 !important; height: auto; }
+  .ui-scroll-fx--pin .ui-scroll-fx__stage { position: relative; height: auto; min-height: var(--ui-scroll-vh, 100vh); }
+  .ui-scroll-fx--sideways .ui-scroll-fx__stage { overflow-x: auto; }
+  .ui-scroll-fx__track, .ui-scroll-fx__object { transform: none; }
+  .ui-scroll-fx--mask-zoom .ui-scroll-fx__mask { display: none; }
+  .ui-scroll-fx--depth .ui-scroll-fx__stage { display: grid; gap: var(--ui-space-3); padding: var(--ui-space-4); perspective: none; }
+  .ui-scroll-fx__layer { position: static; width: auto; transform: none; opacity: 1; }
+  .ui-scroll-fx__step { transition: none; }
+}

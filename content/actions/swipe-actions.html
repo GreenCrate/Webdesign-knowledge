@@ -1,0 +1,245 @@
+<div class="ui-demo-gallery" style="--ui-demo-min:300px; --ui-demo-max:1100px">
+  <figure class="ui-demo-item">
+    <div class="ui-demo-tile">
+      <div class="ui-swipe-deck" data-ui-swipe-deck>
+        <button class="ui-swipe-deck__button" type="button" data-ui-swipe-deck-pass aria-label="Pass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <ul class="ui-swipe-deck__stack" aria-label="Places near you">
+          <li class="ui-swipe-deck__card">
+            <span class="ui-swipe-deck__art" style="--art: linear-gradient(var(--ui-color-electric), var(--ui-color-accent))" aria-hidden="true"></span>
+            <span class="ui-swipe-deck__caption"><strong>Lake day</strong><small>2 km away</small></span>
+            <span class="ui-swipe-deck__stamp ui-swipe-deck__stamp--like" aria-hidden="true">Like</span>
+            <span class="ui-swipe-deck__stamp ui-swipe-deck__stamp--pass" aria-hidden="true">Pass</span>
+          </li>
+          <li class="ui-swipe-deck__card">
+            <span class="ui-swipe-deck__art" style="--art: linear-gradient(160deg, var(--ui-color-orchid), var(--ui-color-electric))" aria-hidden="true"></span>
+            <span class="ui-swipe-deck__caption"><strong>Sunset hike</strong><small>5 km away</small></span>
+            <span class="ui-swipe-deck__stamp ui-swipe-deck__stamp--like" aria-hidden="true">Like</span>
+            <span class="ui-swipe-deck__stamp ui-swipe-deck__stamp--pass" aria-hidden="true">Pass</span>
+          </li>
+          <li class="ui-swipe-deck__card">
+            <span class="ui-swipe-deck__art" style="--art: linear-gradient(200deg, var(--ui-color-accent), var(--ui-color-orchid))" aria-hidden="true"></span>
+            <span class="ui-swipe-deck__caption"><strong>Flower shop</strong><small>1 km away</small></span>
+            <span class="ui-swipe-deck__stamp ui-swipe-deck__stamp--like" aria-hidden="true">Like</span>
+            <span class="ui-swipe-deck__stamp ui-swipe-deck__stamp--pass" aria-hidden="true">Pass</span>
+          </li>
+        </ul>
+        <button class="ui-swipe-deck__button ui-swipe-deck__button--like" type="button" data-ui-swipe-deck-like aria-label="Like"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5l-1.4-1.3C5.4 14.5 2.5 11.8 2.5 8.4 2.5 5.7 4.6 3.6 7.3 3.6c1.5 0 3 .7 4 1.9l.7.8.7-.8c1-1.2 2.5-1.9 4-1.900 2.7 0 4.8 2.1 4.8 4.8 0 3.4-2.9 6.1-8.1 10.8z"/></svg></button>
+        <p class="ui-visually-hidden" role="status" data-ui-swipe-deck-status data-like="Liked" data-pass="Passed"></p>
+      </div>
+    </div>
+    <figcaption><span>01</span>Card swipe<small>like or pass</small></figcaption>
+  </figure>
+  <figure class="ui-demo-item">
+    <div class="ui-demo-tile">
+      <ul class="ui-swipe" data-ui-swipe-list aria-label="Messages">
+      <li class="ui-swipe__row" data-ui-swipe="pin" data-side="start">
+        <div class="ui-swipe__content">
+          <span class="ui-swipe__avatar" aria-hidden="true">D</span>
+          <span class="ui-swipe__text"><strong>Design team</strong><small>See you at 7?</small></span>
+          <svg class="ui-swipe__pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5h0v-5zM8 3h8l-1 7 3 4H6l3-4z"/></svg>
+          <button class="ui-swipe__more" type="button" aria-expanded="false" aria-label="Actions for Design team"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+        </div>
+        <div class="ui-swipe__actions">
+          <button class="ui-swipe__action ui-swipe__action--pin" type="button" data-ui-swipe-action="pin" data-ui-swipe-commit><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5M8 3h8l-1 7 3 4H6l3-4z"/></svg><span class="ui-visually-hidden"><span data-ui-swipe-label data-on="Unpin" data-off="Pin">Pin</span> Design team</span></button>
+        </div>
+      </li>
+      <li class="ui-swipe__row" data-ui-swipe="pin" data-side="start">
+        <div class="ui-swipe__content">
+          <span class="ui-swipe__avatar" aria-hidden="true">S</span>
+          <span class="ui-swipe__text"><strong>Support</strong><small>Sent the files</small></span>
+          <svg class="ui-swipe__pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5h0v-5zM8 3h8l-1 7 3 4H6l3-4z"/></svg>
+          <button class="ui-swipe__more" type="button" aria-expanded="false" aria-label="Actions for Support"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+        </div>
+        <div class="ui-swipe__actions">
+          <button class="ui-swipe__action ui-swipe__action--pin" type="button" data-ui-swipe-action="pin" data-ui-swipe-commit><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5M8 3h8l-1 7 3 4H6l3-4z"/></svg><span class="ui-visually-hidden"><span data-ui-swipe-label data-on="Unpin" data-off="Pin">Pin</span> Support</span></button>
+        </div>
+      </li>
+      <li class="ui-swipe__row" data-ui-swipe="pin" data-side="start">
+        <div class="ui-swipe__content">
+          <span class="ui-swipe__avatar" aria-hidden="true">B</span>
+          <span class="ui-swipe__text"><strong>Billing</strong><small>Lunch tomorrow?</small></span>
+          <svg class="ui-swipe__pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5h0v-5zM8 3h8l-1 7 3 4H6l3-4z"/></svg>
+          <button class="ui-swipe__more" type="button" aria-expanded="false" aria-label="Actions for Billing"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+        </div>
+        <div class="ui-swipe__actions">
+          <button class="ui-swipe__action ui-swipe__action--pin" type="button" data-ui-swipe-action="pin" data-ui-swipe-commit><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5M8 3h8l-1 7 3 4H6l3-4z"/></svg><span class="ui-visually-hidden"><span data-ui-swipe-label data-on="Unpin" data-off="Pin">Pin</span> Billing</span></button>
+        </div>
+      </li>
+      </ul>
+    </div>
+    <figcaption><span>02</span>Swipe to pin<small>swipe right, jumps to top</small></figcaption>
+  </figure>
+  <figure class="ui-demo-item">
+    <div class="ui-demo-tile">
+      <ul class="ui-swipe" data-ui-swipe-list aria-label="Messages">
+      <li class="ui-swipe__row" data-ui-swipe="delete">
+        <div class="ui-swipe__content">
+          <span class="ui-swipe__avatar" aria-hidden="true">N</span>
+          <span class="ui-swipe__text"><strong>Newsletter</strong><small>Look at this</small></span>
+          <button class="ui-swipe__more" type="button" aria-expanded="false" aria-label="Actions for Newsletter"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+        </div>
+        <div class="ui-swipe__actions">
+          <button class="ui-swipe__action" type="button" data-ui-swipe-action="delete" data-ui-swipe-commit><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg><span class="ui-visually-hidden">Delete Newsletter</span></button>
+        </div>
+      </li>
+      <li class="ui-swipe__row" data-ui-swipe="delete" data-ui-swipe-hint>
+        <div class="ui-swipe__content">
+          <span class="ui-swipe__avatar" aria-hidden="true">T</span>
+          <span class="ui-swipe__text"><strong>Team member</strong><small>Thanks a lot!</small></span>
+          <button class="ui-swipe__more" type="button" aria-expanded="false" aria-label="Actions for Team member"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+        </div>
+        <div class="ui-swipe__actions">
+          <button class="ui-swipe__action" type="button" data-ui-swipe-action="delete" data-ui-swipe-commit><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg><span class="ui-visually-hidden">Delete Team member</span></button>
+        </div>
+        <span class="ui-swipe__hint" aria-hidden="true">Swipe for options</span>
+      </li>
+      <li class="ui-swipe__row" data-ui-swipe="delete">
+        <div class="ui-swipe__content">
+          <span class="ui-swipe__avatar" aria-hidden="true">S</span>
+          <span class="ui-swipe__text"><strong>Support</strong><small>Sent the files</small></span>
+          <button class="ui-swipe__more" type="button" aria-expanded="false" aria-label="Actions for Support"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+        </div>
+        <div class="ui-swipe__actions">
+          <button class="ui-swipe__action" type="button" data-ui-swipe-action="delete" data-ui-swipe-commit><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg><span class="ui-visually-hidden">Delete Support</span></button>
+        </div>
+      </li>
+      </ul>
+    </div>
+    <figcaption><span>03</span>Peek hint<small>shows there is more</small></figcaption>
+  </figure>
+  <figure class="ui-demo-item">
+    <div class="ui-demo-tile">
+      <ul class="ui-swipe" data-ui-swipe-list aria-label="Messages">
+      <li class="ui-swipe__row" data-ui-swipe="delete" data-style="liquid">
+        <div class="ui-swipe__content">
+          <span class="ui-swipe__avatar" aria-hidden="true">D</span>
+          <span class="ui-swipe__text"><strong>Design team</strong><small>See you at 7?</small></span>
+          <button class="ui-swipe__more" type="button" aria-expanded="false" aria-label="Actions for Design team"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+        </div>
+        <div class="ui-swipe__actions">
+          <button class="ui-swipe__action" type="button" data-ui-swipe-action="delete" data-ui-swipe-commit><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg><span class="ui-visually-hidden">Delete Design team</span></button>
+        </div>
+      </li>
+      <li class="ui-swipe__row" data-ui-swipe="delete" data-style="liquid">
+        <div class="ui-swipe__content">
+          <span class="ui-swipe__avatar" aria-hidden="true">S</span>
+          <span class="ui-swipe__text"><strong>Support</strong><small>Sent the files</small></span>
+          <button class="ui-swipe__more" type="button" aria-expanded="false" aria-label="Actions for Support"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+        </div>
+        <div class="ui-swipe__actions">
+          <button class="ui-swipe__action" type="button" data-ui-swipe-action="delete" data-ui-swipe-commit><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg><span class="ui-visually-hidden">Delete Support</span></button>
+        </div>
+      </li>
+      <li class="ui-swipe__row" data-ui-swipe="delete" data-style="liquid">
+        <div class="ui-swipe__content">
+          <span class="ui-swipe__avatar" aria-hidden="true">B</span>
+          <span class="ui-swipe__text"><strong>Billing</strong><small>Lunch tomorrow?</small></span>
+          <button class="ui-swipe__more" type="button" aria-expanded="false" aria-label="Actions for Billing"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+        </div>
+        <div class="ui-swipe__actions">
+          <button class="ui-swipe__action" type="button" data-ui-swipe-action="delete" data-ui-swipe-commit><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg><span class="ui-visually-hidden">Delete Billing</span></button>
+        </div>
+      </li>
+      </ul>
+    </div>
+    <figcaption><span>04</span>Liquid delete<small>a drop stretches and pops</small></figcaption>
+  </figure>
+  <figure class="ui-demo-item">
+    <div class="ui-demo-tile">
+      <ul class="ui-swipe" data-ui-swipe-list aria-label="Messages">
+      <li class="ui-swipe__row" data-ui-swipe="snooze">
+        <div class="ui-swipe__content">
+          <span class="ui-swipe__avatar" aria-hidden="true">D</span>
+          <span class="ui-swipe__text"><strong>Design team</strong><small>See you at 7?</small></span>
+          <span class="ui-swipe__badge"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="ui-visually-hidden">Snoozed until </span><span data-ui-swipe-value></span></span>
+          <button class="ui-swipe__more" type="button" aria-expanded="false" aria-label="Actions for Design team"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+        </div>
+        <div class="ui-swipe__actions ui-swipe__actions--snooze" role="group" aria-label="Snooze Design team">
+          <svg class="ui-swipe__clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="ui-swipe__clock-hand" d="M12 12V6.5"/><path class="ui-swipe__clock-hand ui-swipe__clock-hand--hour" d="M12 12h3.5"/></svg>
+          <button class="ui-swipe__action" type="button" data-ui-swipe-action="snooze" value="1 h">1 h</button>
+          <button class="ui-swipe__action" type="button" data-ui-swipe-action="snooze" value="3 h">3 h</button>
+          <button class="ui-swipe__action" type="button" data-ui-swipe-action="snooze" value="6 PM">6 PM</button>
+        </div>
+      </li>
+      <li class="ui-swipe__row" data-ui-swipe="snooze">
+        <div class="ui-swipe__content">
+          <span class="ui-swipe__avatar" aria-hidden="true">N</span>
+          <span class="ui-swipe__text"><strong>Newsletter</strong><small>Look at this</small></span>
+          <span class="ui-swipe__badge"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="ui-visually-hidden">Snoozed until </span><span data-ui-swipe-value></span></span>
+          <button class="ui-swipe__more" type="button" aria-expanded="false" aria-label="Actions for Newsletter"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+        </div>
+        <div class="ui-swipe__actions ui-swipe__actions--snooze" role="group" aria-label="Snooze Newsletter">
+          <svg class="ui-swipe__clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="ui-swipe__clock-hand" d="M12 12V6.5"/><path class="ui-swipe__clock-hand ui-swipe__clock-hand--hour" d="M12 12h3.5"/></svg>
+          <button class="ui-swipe__action" type="button" data-ui-swipe-action="snooze" value="1 h">1 h</button>
+          <button class="ui-swipe__action" type="button" data-ui-swipe-action="snooze" value="3 h">3 h</button>
+          <button class="ui-swipe__action" type="button" data-ui-swipe-action="snooze" value="6 PM">6 PM</button>
+        </div>
+      </li>
+      <li class="ui-swipe__row" data-ui-swipe="snooze">
+        <div class="ui-swipe__content">
+          <span class="ui-swipe__avatar" aria-hidden="true">B</span>
+          <span class="ui-swipe__text"><strong>Billing</strong><small>Lunch tomorrow?</small></span>
+          <span class="ui-swipe__badge"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="ui-visually-hidden">Snoozed until </span><span data-ui-swipe-value></span></span>
+          <button class="ui-swipe__more" type="button" aria-expanded="false" aria-label="Actions for Billing"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+        </div>
+        <div class="ui-swipe__actions ui-swipe__actions--snooze" role="group" aria-label="Snooze Billing">
+          <svg class="ui-swipe__clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="ui-swipe__clock-hand" d="M12 12V6.5"/><path class="ui-swipe__clock-hand ui-swipe__clock-hand--hour" d="M12 12h3.5"/></svg>
+          <button class="ui-swipe__action" type="button" data-ui-swipe-action="snooze" value="1 h">1 h</button>
+          <button class="ui-swipe__action" type="button" data-ui-swipe-action="snooze" value="3 h">3 h</button>
+          <button class="ui-swipe__action" type="button" data-ui-swipe-action="snooze" value="6 PM">6 PM</button>
+        </div>
+      </li>
+      </ul>
+    </div>
+    <figcaption><span>05</span>Snooze clock<small>drag further for later</small></figcaption>
+  </figure>
+  <figure class="ui-demo-item">
+    <div class="ui-demo-tile">
+      <ul class="ui-swipe" data-ui-swipe-list aria-label="Messages">
+      <li class="ui-swipe__row" data-ui-swipe="delete" data-ui-swipe-timeout="5000">
+        <div class="ui-swipe__content">
+          <span class="ui-swipe__avatar" aria-hidden="true">T</span>
+          <span class="ui-swipe__text"><strong>Team member</strong><small>Thanks a lot!</small></span>
+          <button class="ui-swipe__more" type="button" aria-expanded="false" aria-label="Actions for Team member"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+        </div>
+        <div class="ui-swipe__actions">
+          <button class="ui-swipe__action" type="button" data-ui-swipe-action="delete" data-ui-swipe-commit><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg><span class="ui-visually-hidden">Delete Team member</span></button>
+        </div>
+        <div class="ui-swipe__undo">
+          <p role="status">Conversation deleted</p>
+          <button class="ui-swipe__undo-button" type="button">Undo</button>
+        </div>
+      </li>
+      <li class="ui-swipe__row" data-ui-swipe="delete" data-ui-swipe-timeout="5000">
+        <div class="ui-swipe__content">
+          <span class="ui-swipe__avatar" aria-hidden="true">S</span>
+          <span class="ui-swipe__text"><strong>Support</strong><small>Sent the files</small></span>
+          <button class="ui-swipe__more" type="button" aria-expanded="false" aria-label="Actions for Support"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+        </div>
+        <div class="ui-swipe__actions">
+          <button class="ui-swipe__action" type="button" data-ui-swipe-action="delete" data-ui-swipe-commit><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg><span class="ui-visually-hidden">Delete Support</span></button>
+        </div>
+        <div class="ui-swipe__undo">
+          <p role="status">Conversation deleted</p>
+          <button class="ui-swipe__undo-button" type="button">Undo</button>
+        </div>
+      </li>
+      <li class="ui-swipe__row" data-ui-swipe="delete" data-ui-swipe-timeout="5000">
+        <div class="ui-swipe__content">
+          <span class="ui-swipe__avatar" aria-hidden="true">D</span>
+          <span class="ui-swipe__text"><strong>Design team</strong><small>See you at 7?</small></span>
+          <button class="ui-swipe__more" type="button" aria-expanded="false" aria-label="Actions for Design team"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+        </div>
+        <div class="ui-swipe__actions">
+          <button class="ui-swipe__action" type="button" data-ui-swipe-action="delete" data-ui-swipe-commit><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg><span class="ui-visually-hidden">Delete Design team</span></button>
+        </div>
+        <div class="ui-swipe__undo">
+          <p role="status">Conversation deleted</p>
+          <button class="ui-swipe__undo-button" type="button">Undo</button>
+        </div>
+      </li>
+      </ul>
+    </div>
+    <figcaption><span>06</span>Inline undo<small>delete, then take it back</small></figcaption>
+  </figure>
+</div>

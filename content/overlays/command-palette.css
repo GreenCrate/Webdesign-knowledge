@@ -11,7 +11,13 @@
 }
 .ui-cmdk::backdrop { background: var(--ui-color-backdrop); }
 .ui-cmdk[open] { animation: ui-cmdk-drop calc(var(--ui-duration) * 2.4) cubic-bezier(.2, 1.2, .3, 1); }
+.ui-cmdk[open]::backdrop { animation: ui-cmdk-fade calc(var(--ui-duration) * 2) var(--ui-ease); }
+/* Closing: the palette lifts away and the backdrop fades (command-palette.js closes the dialog after it). */
+.ui-cmdk[data-closing] { animation: ui-cmdk-lift calc(var(--ui-duration) * 1.4) var(--ui-ease) forwards; }
+.ui-cmdk[data-closing]::backdrop { animation: ui-cmdk-fade calc(var(--ui-duration) * 1.4) var(--ui-ease) reverse forwards; }
 @keyframes ui-cmdk-drop { from { opacity: 0; transform: translateY(-28px) scale(.97); } }
+@keyframes ui-cmdk-lift { to { opacity: 0; transform: translateY(-16px) scale(.98); } }
+@keyframes ui-cmdk-fade { from { opacity: 0; } }
 
 .ui-cmdk__search { display: flex; align-items: center; gap: var(--ui-space-3); padding: 0 var(--ui-space-3); border-bottom: 1px solid var(--ui-color-border); }
 .ui-cmdk__search svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--ui-color-text-muted); stroke-width: 1.8; stroke-linecap: round; }
@@ -30,8 +36,6 @@
 .ui-cmdk__option mark { background: none; color: inherit; font-weight: var(--ui-weight-bold); }
 .ui-cmdk__dot { flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--c, var(--ui-color-accent)); }
 .ui-cmdk__empty { margin: 0; padding: var(--ui-space-5); text-align: center; color: var(--ui-color-text-muted); font-size: var(--ui-text-sm); }
-.ui-cmdk__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-
 @media (prefers-reduced-motion: reduce) {
-  .ui-cmdk[open], .ui-cmdk__option { animation: none; }
+  .ui-cmdk[open], .ui-cmdk[open]::backdrop, .ui-cmdk[data-closing], .ui-cmdk[data-closing]::backdrop, .ui-cmdk__option { animation: none; }
 }

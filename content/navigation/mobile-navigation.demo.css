@@ -1,0 +1,8 @@
+/* Mobile navigation previews only: placeholder content inside each phone screen. */
+.ui-phone__hero { height: 96px; border-radius: 16px; background: linear-gradient(140deg, var(--ui-color-accent-soft), var(--ui-color-sunken)); }
+.ui-phone__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ui-phone__pair > i { height: 70px; border-radius: 14px; background: var(--ui-color-sunken); }
+.ui-phone__lines { display: grid; gap: 7px; padding-top: 4px; }
+.ui-phone__lines > i { height: 6px; border-radius: 3px; background: var(--ui-color-sunken); }
+.ui-phone__lines > i:nth-child(2n) { width: 78%; }
+.ui-phone__lines > i:nth-child(3n) { width: 62%; }

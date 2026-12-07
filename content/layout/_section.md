@@ -1,7 +1,7 @@
 ---
 title: Layout
-description: Building blocks that arrange other components on a page, such as stacks, grids, containers and dividers.
+description: The principles behind a calm layout, with the classes that apply them: spacing (with stack and cluster) and cards.
 icon: layout
 order: 1
 ---
-Layout components only handle spacing and placement. They have no colour or behaviour of their own, so they can wrap anything.
+Each layout page explains its principles with live before and after examples, then gives the classes that put them into code. The layout classes only handle spacing and placement, so they can wrap anything.

@@ -1,0 +1,162 @@
+/* Loading screens: full-screen loaders driven by one number. Set aria-valuenow (0 to 100) on the .ui-loader;
+   the script writes --ui-loader-p (0 to 1), the counters and the message, and data-state="done" at 100. */
+.ui-loader {
+  --p: var(--ui-loader-p, 0);
+  --_night: color-mix(in srgb, var(--ui-color-accent) 22%, var(--ui-color-shadow));
+  position: relative; display: grid; place-items: center; align-content: center; gap: var(--ui-space-3);
+  height: 100%; min-height: 0; padding: var(--ui-space-5); box-sizing: border-box; overflow: hidden;
+  background: var(--ui-color-surface); color: var(--ui-color-text); font: var(--ui-text-sm) / 1.4 var(--ui-font); text-align: center;
+}
+.ui-loader--night { background: radial-gradient(ellipse at 50% 120%, color-mix(in srgb, var(--ui-color-electric) 45%, var(--_night)), var(--_night) 60%); color: var(--ui-color-on-media); }
+.ui-loader__label { margin: 0; font-size: var(--ui-text-xs); letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+.ui-loader__msg { margin: 0; min-height: 1.4em; font-weight: var(--ui-weight-medium); }
+.ui-loader__value { font-size: 2.4rem; font-weight: var(--ui-weight-bold); line-height: 1; font-variant-numeric: tabular-nums; }
+.ui-loader__value small { font-size: .45em; opacity: .7; }
+
+/* 01 Progress ring: the ring fills, then turns into a check. */
+.ui-loader__ring { position: relative; display: grid; place-items: center; width: 150px; aspect-ratio: 1; }
+.ui-loader__ring > svg:not(.ui-loader__check) { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke-width: 7; stroke-linecap: round; }
+.ui-loader__ring .ui-loader__track { stroke: color-mix(in srgb, currentColor 15%, transparent); }
+.ui-loader__ring .ui-loader__bar { stroke: var(--ui-color-electric); stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p) * 100); transition: stroke 300ms; }
+.ui-loader__check { position: absolute; width: 56px; height: 56px; fill: none; stroke: var(--ui-color-success); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 400ms 150ms var(--ui-ease); }
+.ui-loader[data-state="done"] .ui-loader__ring .ui-loader__bar { stroke: var(--ui-color-success); }
+.ui-loader[data-state="done"] .ui-loader__ring .ui-loader__value { opacity: 0; transform: scale(.6); }
+.ui-loader[data-state="done"] .ui-loader__check { stroke-dashoffset: 0; }
+.ui-loader__ring .ui-loader__value { transition: opacity 200ms, transform 200ms; }
+
+/* 02 Liquid fill: a wave rises inside the circle, which then grows to fill the screen. */
+.ui-loader__flask { position: relative; display: grid; place-items: center; width: 150px; aspect-ratio: 1; border: 3px solid currentColor; border-radius: 50%; overflow: hidden; isolation: isolate; transition: transform 700ms var(--ui-ease), border-color 300ms; }
+.ui-loader__flask::before {
+  content: ""; position: absolute; z-index: -1; left: -50%; width: 200%; aspect-ratio: 1; top: calc(100% - var(--p) * 108%);
+  border-radius: 42%; background: var(--ui-color-electric); animation: ui-loader-spin 5s linear infinite;
+}
+.ui-loader[data-state="done"] .ui-loader__flask { transform: scale(12); border-color: transparent; }
+.ui-loader[data-state="done"] .ui-loader__flask .ui-loader__value { opacity: 0; }
+.ui-loader__flask ~ .ui-loader__msg { position: relative; z-index: 1; }
+
+/* 03 Dot wave: typing dots while an answer is written, and a row of dots in a wave. */
+.ui-loader__chat { display: grid; gap: var(--ui-space-3); width: min(100%, 560px); text-align: left; }
+.ui-loader__bubble { justify-self: end; max-width: 80%; padding: var(--ui-space-2) var(--ui-space-3); border-radius: var(--ui-radius-lg) var(--ui-radius-lg) 4px var(--ui-radius-lg); background: var(--ui-color-accent); color: var(--ui-color-accent-contrast); }
+.ui-loader__bubble--reply { justify-self: start; display: flex; align-items: center; gap: 6px; min-height: 1.4em; border-radius: var(--ui-radius-lg) var(--ui-radius-lg) var(--ui-radius-lg) 4px; background: var(--ui-color-sunken); color: var(--ui-color-text); }
+.ui-loader__typing, .ui-loader__wave { display: flex; gap: 6px; }
+.ui-loader__typing i, .ui-loader__wave i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, currentColor); animation: ui-loader-hop 1s ease-in-out calc(var(--i) * 120ms) infinite; }
+.ui-loader__wave { position: absolute; bottom: var(--ui-space-6); left: 50%; transform: translateX(-50%); gap: 10px; }
+.ui-loader__wave i { width: 14px; height: 14px; animation-duration: 1.2s; }
+.ui-loader__answer { display: none; }
+.ui-loader[data-state="done"] .ui-loader__typing { display: none; }
+.ui-loader[data-state="done"] .ui-loader__answer { display: inline; animation: ui-loader-rise 300ms var(--ui-ease); }
+.ui-loader[data-state="done"] .ui-loader__wave i { animation-iteration-count: 1; }
+
+/* 04 Morphing blob: a colour blob changes shape while something is made, then settles. */
+.ui-loader__blob {
+  width: 150px; aspect-ratio: 1; border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  background: radial-gradient(circle at 30% 30%, var(--ui-color-orchid), transparent 60%), radial-gradient(circle at 75% 70%, var(--ui-color-electric), transparent 55%), var(--ui-color-accent);
+  box-shadow: 0 0 60px color-mix(in srgb, var(--ui-color-orchid) 50%, transparent);
+  animation: ui-loader-morph 6s ease-in-out infinite, ui-loader-spin 9s linear infinite; transition: transform 600ms var(--ui-ease);
+}
+.ui-loader[data-state="done"] .ui-loader__blob { animation-play-state: paused; transform: scale(.85); }
+
+/* 05 Mini game: a small runner to play while you wait. Space, Enter or a tap jumps. */
+.ui-loader--game { align-content: stretch; grid-template-rows: auto 1fr auto; place-items: stretch; text-align: left; }
+.ui-loader__hud { display: flex; justify-content: space-between; gap: var(--ui-space-3); font: var(--ui-text-xs) var(--ui-font-mono); }
+.ui-loader__meter { height: 6px; margin-top: var(--ui-space-1); border-radius: var(--ui-radius-pill); background: var(--ui-color-sunken); overflow: hidden; }
+.ui-loader__meter span { display: block; width: calc(var(--p) * 100%); height: 100%; background: var(--ui-color-electric); }
+.ui-loader__field { position: relative; display: block; width: 100%; min-height: 120px; padding: 0; border: 0; border-bottom: 2px solid currentColor; background: none; color: inherit; overflow: hidden; cursor: pointer; }
+.ui-loader__field:focus-visible { outline: none; box-shadow: var(--ui-focus-ring); border-radius: var(--ui-radius-sm); }
+.ui-loader__runner { position: absolute; left: 12%; bottom: 0; width: 26px; height: 26px; border-radius: 6px; background: var(--ui-color-electric); transition: transform 380ms cubic-bezier(.2, .9, .3, 1); }
+.ui-loader__runner[data-jump] { transform: translateY(-64px) rotate(180deg); }
+.ui-loader__obstacle { position: absolute; bottom: 0; left: 100%; width: 14px; height: 34px; border-radius: 6px 6px 0 0; background: var(--ui-color-orchid); }
+.ui-loader__field[data-playing] .ui-loader__obstacle { animation: ui-loader-run 2.4s linear var(--d, 0s) infinite; }
+.ui-loader__field[data-hit] .ui-loader__runner { background: var(--ui-color-danger); }
+.ui-loader__hint { margin: 0; text-align: center; font-weight: var(--ui-weight-medium); }
+
+/* 06 Rocket launch: altitude climbs with progress, then the rocket leaves. */
+.ui-loader__sky { position: absolute; inset: 0; background-image: radial-gradient(1.5px 1.5px at 20% 30%, currentColor 50%, transparent), radial-gradient(1px 1px at 70% 60%, currentColor 50%, transparent), radial-gradient(1.5px 1.5px at 45% 85%, currentColor 50%, transparent), radial-gradient(1px 1px at 85% 15%, currentColor 50%, transparent); background-size: 120px 120px; opacity: .5; animation: ui-loader-stars 1.4s linear infinite; }
+.ui-loader__rocket { position: relative; width: 44px; transform: translateY(calc(40px - var(--p) * 60px)); transition: transform 700ms cubic-bezier(.6, 0, .9, .4); }
+.ui-loader__rocket svg { display: block; width: 100%; }
+.ui-loader__rocket::after { content: ""; position: absolute; left: 50%; top: 92%; width: 12px; height: calc(16px + var(--p) * 30px); border-radius: 0 0 50% 50%; background: linear-gradient(var(--ui-color-orchid), transparent); transform: translateX(-50%); animation: ui-loader-flame 120ms ease-in-out infinite alternate; }
+.ui-loader__fuel { position: absolute; right: var(--ui-space-5); top: 20%; bottom: 20%; width: 5px; border-radius: var(--ui-radius-pill); background: color-mix(in srgb, currentColor 15%, transparent); }
+.ui-loader__fuel span { position: absolute; bottom: 0; width: 100%; height: calc(var(--p) * 100%); border-radius: inherit; background: var(--ui-color-orchid); }
+.ui-loader__readout { position: absolute; left: var(--ui-space-5); bottom: var(--ui-space-5); text-align: left; }
+.ui-loader[data-state="done"] .ui-loader__rocket { transform: translateY(-600px); }
+
+/* 07 Text scramble: random characters settle into the greeting, letter by letter. */
+.ui-loader--terminal { place-items: start; align-content: center; text-align: left; font-family: var(--ui-font-mono); }
+.ui-loader__scramble { margin: 0; max-width: 100%; font: var(--ui-weight-bold) clamp(1.6rem, 6cqi, 2.6rem) / 1.1 var(--ui-font-mono); overflow-wrap: anywhere; }
+.ui-loader--terminal { container-type: inline-size; }
+.ui-loader[data-state="done"] .ui-loader__scramble { color: var(--ui-color-success); }
+.ui-loader__prompt { margin: 0; opacity: .7; }
+.ui-loader__prompt::after { content: "_"; animation: ui-loader-blink 1s steps(1) infinite; }
+
+/* 08 Orbit: planets circle a sun while the count runs. */
+.ui-loader__orbit { position: relative; width: 170px; aspect-ratio: 1; }
+.ui-loader__sun { position: absolute; inset: 36%; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--ui-color-orchid), var(--ui-color-electric)); box-shadow: 0 0 40px color-mix(in srgb, var(--ui-color-orchid) 60%, transparent); transition: transform 500ms var(--ui-ease); }
+.ui-loader__path { position: absolute; inset: var(--in); border: 1px solid color-mix(in srgb, currentColor 22%, transparent); border-radius: 50%; animation: ui-loader-spin var(--t) linear infinite; }
+.ui-loader__path::before { content: ""; position: absolute; top: -5px; left: calc(50% - 5px); width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+.ui-loader[data-state="done"] .ui-loader__sun { transform: scale(1.15); }
+
+/* 09 Curtain reveal: a brand splash, then two curtains lift off the finished page. */
+.ui-loader--curtain { padding: 0; place-items: stretch; }
+.ui-loader__page { display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: auto auto 1fr; gap: var(--ui-space-2); padding: var(--ui-space-5); text-align: left; }
+.ui-loader__page > b { grid-column: 1 / -1; }
+.ui-loader__stat { display: grid; padding: var(--ui-space-3); border-radius: var(--ui-radius); background: color-mix(in srgb, var(--c) 18%, var(--ui-color-surface)); font-size: var(--ui-text-xs); }
+.ui-loader__stat strong { font-size: var(--ui-text-lg); }
+.ui-loader__bars { grid-column: 1 / -1; display: flex; align-items: flex-end; gap: 6px; min-height: 60px; padding: var(--ui-space-3); border-radius: var(--ui-radius); background: var(--ui-color-sunken); }
+.ui-loader__bars i { flex: 1; height: var(--h); border-radius: 4px 4px 0 0; background: var(--ui-color-accent); transform: scaleY(0); transform-origin: bottom; transition: transform 500ms var(--ui-ease) calc(700ms + var(--i) * 70ms); }
+.ui-loader__curtain { position: absolute; inset: 0; display: grid; place-items: center; transition: transform 700ms cubic-bezier(.7, 0, .2, 1); }
+.ui-loader__curtain--back { background: var(--ui-color-orchid); transition-delay: 120ms; }
+.ui-loader__curtain--front { background: var(--ui-color-accent); color: var(--ui-color-accent-contrast); font-size: 2.6rem; font-weight: var(--ui-weight-bold); letter-spacing: -.03em; }
+.ui-loader__curtain--front::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: 30%; height: 3px; border-radius: var(--ui-radius-pill); background: currentColor; transform: scaleX(var(--p)); opacity: .6; }
+.ui-loader[data-state="done"] .ui-loader__curtain { transform: translateY(-101%); }
+.ui-loader[data-state="done"] .ui-loader__bars i { transform: none; }
+
+/* 10 Progress bar: a file upload with a name, a percentage and a bar. */
+.ui-loader__file { display: grid; gap: var(--ui-space-2); width: min(100%, 360px); padding: var(--ui-space-4); box-sizing: border-box; border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-lg); background: var(--ui-color-bg); text-align: left; }
+.ui-loader__file b { font-size: var(--ui-text-md); }
+.ui-loader__file .ui-loader__value { font-size: 2rem; }
+.ui-loader__track-bar { height: 8px; border-radius: var(--ui-radius-pill); background: var(--ui-color-sunken); overflow: hidden; }
+.ui-loader__track-bar span { display: block; width: calc(var(--p) * 100%); height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--ui-color-accent), var(--ui-color-electric)); transition: background-color 300ms; }
+.ui-loader[data-state="done"] .ui-loader__track-bar span { background: var(--ui-color-success); }
+
+/* 11 AI shimmer: a light sweeps across "Thinking" until the answer arrives. */
+.ui-loader__shimmer { justify-self: start; margin: 0; font-weight: var(--ui-weight-medium);
+  background: linear-gradient(90deg, var(--ui-color-text-muted) 30%, var(--ui-color-text) 50%, var(--ui-color-text-muted) 70%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: ui-loader-sweep 1.6s linear infinite; }
+.ui-loader__steps-list { display: none; margin: 0; padding: 0; list-style: none; }
+.ui-loader__steps-list li { padding: var(--ui-space-1) 0; animation: ui-loader-rise 300ms var(--ui-ease) both; animation-delay: calc(var(--i) * 120ms); }
+.ui-loader[data-state="done"] .ui-loader__shimmer { display: none; }
+.ui-loader[data-state="done"] .ui-loader__steps-list { display: grid; }
+
+/* 12 Pull to refresh: the list is held down while the spinner turns, then springs back with a new row. */
+.ui-loader--feed { place-items: stretch; align-content: start; padding-top: var(--ui-space-3); }
+.ui-loader__spin { justify-self: center; width: 22px; height: 22px; border: 2.5px solid var(--ui-color-sunken); border-top-color: var(--ui-color-accent); border-radius: 50%; animation: ui-loader-spin 800ms linear infinite; transition: opacity 200ms; }
+.ui-loader__rows { display: grid; gap: var(--ui-space-2); transform: translateY(var(--ui-space-3)); transition: transform 400ms cubic-bezier(.3, 1.5, .5, 1); }
+.ui-loader__row { display: flex; align-items: center; gap: var(--ui-space-3); padding: var(--ui-space-2) var(--ui-space-3); border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius); background: var(--ui-color-bg); text-align: left; }
+.ui-loader__row::before { content: ""; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--c, var(--ui-color-accent-soft)); }
+.ui-loader__row--new { display: none; }
+.ui-loader[data-state="done"] .ui-loader__spin { opacity: 0; animation-play-state: paused; }
+.ui-loader[data-state="done"] .ui-loader__rows { transform: translateY(calc(-22px - var(--ui-space-3))); }
+.ui-loader[data-state="done"] .ui-loader__row--new { display: flex; animation: ui-loader-rise 400ms var(--ui-ease); }
+
+@keyframes ui-loader-sweep { to { background-position: -150% 0; } }
+@keyframes ui-loader-spin { to { rotate: 360deg; } }
+@keyframes ui-loader-hop { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-8px); } }
+@keyframes ui-loader-rise { from { opacity: 0; transform: translateY(4px); } }
+@keyframes ui-loader-morph {
+  0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }
+  33% { border-radius: 63% 37% 41% 59% / 55% 62% 38% 45%; }
+  66% { border-radius: 37% 63% 52% 48% / 62% 35% 65% 38%; }
+}
+@keyframes ui-loader-run { to { left: -20px; } }
+@keyframes ui-loader-stars { to { background-position: 0 120px; } }
+@keyframes ui-loader-flame { to { scale: 1 .8; } }
+@keyframes ui-loader-blink { 50% { opacity: 0; } }
+
+/* Reduced motion: nothing loops or flies. The numbers, the message and the done state still change. */
+@media (prefers-reduced-motion: reduce) {
+  .ui-loader *, .ui-loader *::before, .ui-loader *::after { animation: none !important; transition-duration: 1ms !important; transition-delay: 0s !important; }
+  .ui-loader[data-state="done"] .ui-loader__flask { transform: none; }
+  .ui-loader[data-state="done"] .ui-loader__rocket { transform: none; }
+  .ui-loader__runner[data-jump] { transform: translateY(-64px); }
+  .ui-loader__shimmer { color: var(--ui-color-text-muted); background: none; }
+}

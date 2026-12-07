@@ -1,0 +1,70 @@
+/* Spinner: a small looping indicator for waits with no known layout. It draws in currentColor
+   (the accent by default), so it follows the palette, theme and mode, and matches the text inside buttons. */
+.ui-spinner {
+  --_s: 24px;
+  --_t: 2.5px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--_s);
+  height: var(--_s);
+  color: var(--ui-color-accent);
+  vertical-align: middle;
+}
+.ui-spinner--sm { --_s: 16px; --_t: 2px; }
+.ui-spinner--lg { --_s: 40px; --_t: 3.5px; }
+.ui-spinner--xl { --_s: 56px; --_t: 4px; }
+.ui-spinner--current { color: inherit; }
+
+/* Ring */
+.ui-spinner--ring::before {
+  content: "";
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border: var(--_t) solid color-mix(in srgb, currentColor 20%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: ui-spin .75s linear infinite;
+}
+@keyframes ui-spin { to { transform: rotate(1turn); } }
+
+/* Dots */
+.ui-spinner--dots { grid-auto-flow: column; gap: calc(var(--_s) / 8); width: auto; }
+.ui-spinner--dots > i { width: calc(var(--_s) / 3.6); height: calc(var(--_s) / 3.6); border-radius: 50%; background: currentColor; animation: ui-spin-bounce 1s ease-in-out infinite; }
+.ui-spinner--dots > i:nth-child(2) { animation-delay: .15s; }
+.ui-spinner--dots > i:nth-child(3) { animation-delay: .3s; }
+@keyframes ui-spin-bounce { 0%, 70%, 100% { transform: scale(.55); opacity: .4; } 35% { transform: scale(1); opacity: 1; } }
+
+/* Bars */
+.ui-spinner--bars { grid-auto-flow: column; align-items: center; gap: calc(var(--_s) / 10); width: auto; }
+.ui-spinner--bars > i { width: calc(var(--_s) / 7); height: 100%; border-radius: var(--ui-radius-pill); background: currentColor; animation: ui-spin-bar 1s ease-in-out infinite; }
+.ui-spinner--bars > i:nth-child(2) { animation-delay: .12s; }
+.ui-spinner--bars > i:nth-child(3) { animation-delay: .24s; }
+.ui-spinner--bars > i:nth-child(4) { animation-delay: .36s; }
+@keyframes ui-spin-bar { 0%, 60%, 100% { transform: scaleY(.35); opacity: .45; } 30% { transform: scaleY(1); opacity: 1; } }
+
+/* Pulse */
+.ui-spinner--pulse::before,
+.ui-spinner--pulse::after { content: ""; grid-area: 1 / 1; width: 100%; height: 100%; border-radius: 50%; background: currentColor; animation: ui-spin-pulse 1.6s ease-out infinite; }
+.ui-spinner--pulse::after { animation-delay: .8s; }
+@keyframes ui-spin-pulse { from { transform: scale(.15); opacity: .9; } to { transform: scale(1); opacity: 0; } }
+
+/* Loading button: a busy .ui-button already shows a small ring. Put a spinner inside to use another style;
+   it replaces the built-in ring, sizes itself to the text and takes the button's text colour. */
+.ui-button[aria-busy="true"] { cursor: progress; }
+.ui-button[aria-busy="true"]:has(> .ui-spinner)::before { display: none; }
+.ui-button > .ui-spinner { --_s: 1.1em; --_t: 2px; color: inherit; }
+
+/* Reduced motion: no spinning or bouncing; a slow fade still shows that something is happening. */
+@media (prefers-reduced-motion: reduce) {
+  .ui-spinner--ring::before { animation: ui-spin 2.4s linear infinite; }
+  .ui-spinner--dots > i, .ui-spinner--bars > i { transform: none; animation: ui-spin-fade 1.8s ease-in-out infinite; }
+  .ui-spinner--pulse::before { transform: none; animation: ui-spin-fade 1.8s ease-in-out infinite; }
+  .ui-spinner--pulse::after { display: none; }
+}
+@keyframes ui-spin-fade { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+@media (forced-colors: active) {
+  .ui-spinner { color: CanvasText; }
+}

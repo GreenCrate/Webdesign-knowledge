@@ -1,44 +1,55 @@
 ---
 title: Tabs
 type: component
-status: stable
-summary: Switch between related panels in the same place, with the full ARIA tabs pattern and arrow-key navigation.
-tags: [tabs, navigation, aria, keyboard]
-related: [card]
+status: beta
+summary: Tabs with six indicator styles: sliding underline, floating pill, elastic indicator, expanding tab, segmented control and icon morph.
+useWhen: "Switching between two to five views of the same thing that matter equally: Overview, Activity, Reports."
+avoidWhen: "Navigation between pages (use links in a nav), steps that must happen in order, or more views than fit in one row."
+tags: [tabs, tablist, segmented-control, navigation, indicator, animation]
+related: [side-navigation, mobile-navigation]
 specs:
-  Element: role=tablist / tab / tabpanel
+  Element: <div role="tablist"> with <button role="tab"> and <div role="tabpanel">
   Base class: ui-tabs
-  Variants: --pills
-  JavaScript: Required (tabs.js, 1 KB)
+  Variants: data-style = underline, pill, elastic, expanding, segmented, morph
+  Parts: __list, __tab, __label, __indicator (added by the script), __panel
+  State: aria-selected="true" on the current tab
+  JavaScript: tabs.js (tabs pattern, keyboard, moving indicator)
   Hook: data-ui-tabs
-  Keyboard: ← → Home End
-  ARIA pattern: WAI-ARIA APG Tabs (automatic activation)
+  Keyboard: ← → move and select; Home and End jump; Tab moves into the panel
+  Reduced motion: The indicator jumps and labels appear without growing
 layout: padded
-previewHeight: 240
+previewHeight: 760
+credit: Ideas from a "Tab components" post showing six tab styles; original implementation
 updated: 2026-12-06
 ---
 ## Usage {#usage}
 
-Put `data-ui-tabs` on the wrapper. Each `role="tab"` button points at its panel with `aria-controls`, and each panel points back with `aria-labelledby`. Give the first tab `aria-selected="true"` and hide the other panels with the `hidden` attribute, so the markup is correct before the script runs.
+Use tabs to switch between views of the same thing, side by side in importance: Overview, Activity, Reports. Each tab is a `<button role="tab">` in a `role="tablist"`, pointing at its `role="tabpanel"` with `aria-controls`. Mark the current one with `aria-selected="true"` and pick a look with `data-style` on the `.ui-tabs` wrapper. The script adds one `ui-tabs__indicator` to the list and slides it to the selected tab, so the movement is the same in every style.
 
-The script finds every `[data-ui-tabs]` on the page, so several tab sets can live side by side. Use tabs for switching views inside a page; if each tab is its own page, use links in a navigation bar instead.
+Keep tab labels short (one or two words) and keep their number small: two to five. For page-to-page navigation, use links in a `<nav>` instead, with `aria-current="page"`.
 
 ## Variants {#variants}
 
-```html preview "Pills"
-<div class="ui-tabs ui-tabs--pills" data-ui-tabs>
-  <div class="ui-tabs__list" role="tablist" aria-label="Billing period">
-    <button class="ui-tabs__tab" role="tab" id="p-m" aria-controls="p-m-panel" aria-selected="true">Monthly</button>
-    <button class="ui-tabs__tab" role="tab" id="p-y" aria-controls="p-y-panel" aria-selected="false" tabindex="-1">Yearly</button>
-  </div>
-  <div class="ui-tabs__panel" role="tabpanel" id="p-m-panel" aria-labelledby="p-m" tabindex="0">€12 per month, cancel any time.</div>
-  <div class="ui-tabs__panel" role="tabpanel" id="p-y-panel" aria-labelledby="p-y" tabindex="0" hidden>€120 per year, two months free.</div>
-</div>
-```
+| Variant | `data-style` | Use it for |
+| --- | --- | --- |
+| Sliding underline | `underline` | Section tabs on web pages and settings |
+| Floating pill | `pill` | Product navigation inside a card or toolbar |
+| Elastic indicator | `elastic` | Playful tool tabs; the marker stretches towards the new tab, then catches up |
+| Expanding tab | `expanding` | Compact icon bars; only the current tab shows its label (wrap it in `ui-tabs__label > span`) |
+| Segmented control | `segmented` | Switching views of the same data: day, week, month |
+| Icon morph | `morph` | Icon navigation; the current icon lifts and shows its label and a short bar |
+
+**Elastic** moves the indicator's leading edge faster than its trailing edge, the same idea as the liquid rail in [[side-navigation]].
 
 ## Accessibility {#accessibility}
 
-- Only the selected tab is in the tab order (`tabindex="0"`); the others have `tabindex="-1"`. <kbd>Tab</kbd> moves from the tab list into the panel.
-- <kbd>←</kbd> and <kbd>→</kbd> move between tabs and select them, <kbd>Home</kbd> and <kbd>End</kbd> jump to the first and last.
-- Give the tab list an `aria-label` that names what is being switched.
-- Panels have `tabindex="0"` so keyboard users can reach panels without focusable content.
+- It follows the WAI-ARIA tabs pattern: only the selected tab is in the tab order, <kbd>←</kbd> and <kbd>→</kbd> move and select, <kbd>Home</kbd> and <kbd>End</kbd> jump, and <kbd>Tab</kbd> moves into the panel.
+- In the expanding and icon morph styles the hidden labels stay in the markup, so every tab has a name ("Insights, tab, 3 of 4") even when only its icon shows.
+- The selected tab is shown by text colour as well as by the indicator, and in forced colours mode by an outline.
+- With `prefers-reduced-motion`, the indicator jumps to the new tab and labels appear without growing.
+
+## Sources {#sources}
+
+- [WAI-ARIA Authoring Practices: Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)
+- [NN/g: Tabs, used right](https://www.nngroup.com/articles/tabs-used-right/)
+- [Apple Human Interface Guidelines: Segmented controls](https://developer.apple.com/design/human-interface-guidelines/segmented-controls)

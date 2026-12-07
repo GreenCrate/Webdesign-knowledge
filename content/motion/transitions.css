@@ -1,0 +1,121 @@
+/* Transitions: eight ways to move from a list screen to a detail screen and back, between two screens in one frame.
+   Give the frame a size (the previews use a phone-shaped box).
+   Colours come from the theme tokens. With reduced motion every style becomes a short crossfade. */
+
+.ui-trans {
+  --_d: calc(var(--ui-duration) * 3);
+  --_e: cubic-bezier(.2, .8, .2, 1);
+  --_media-1: color-mix(in srgb, var(--ui-color-accent) 45%, var(--ui-color-surface));
+  --_media-2: color-mix(in srgb, var(--ui-color-electric) 40%, var(--ui-color-surface));
+  --_media-3: color-mix(in srgb, var(--ui-color-orchid) 40%, var(--ui-color-surface));
+  --x: 50%;
+  --y: 30%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--ui-color-bg);
+  perspective: 900px;
+  color: var(--ui-color-text);
+  font-family: var(--ui-font);
+}
+.ui-trans__screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  box-sizing: border-box;
+  background: var(--ui-color-bg);
+  transition: transform var(--_d) var(--_e), opacity var(--_d) var(--_e), clip-path var(--_d) var(--_e), border-radius var(--_d) var(--_e), filter var(--_d) var(--_e);
+}
+.ui-trans__screen--detail { z-index: 2; padding: 0; }
+.ui-trans:not([data-state="detail"]) .ui-trans__screen--detail { pointer-events: none; }
+
+/* Explore screen */
+.ui-trans__title { margin: 4px 2px 2px; font-size: 13px; font-weight: var(--ui-weight-bold); }
+.ui-trans__card {
+  display: grid;
+  gap: 8px;
+  padding: 6px 6px 10px;
+  border: 1px solid var(--ui-color-border);
+  border-radius: 14px;
+  background: var(--ui-color-surface);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--ui-duration) var(--ui-ease), border-color var(--ui-duration) var(--ui-ease);
+}
+.ui-trans__card:hover { border-color: var(--ui-color-accent); }
+.ui-trans__card:active { transform: scale(.97); }
+.ui-trans__card:focus-visible, .ui-trans__back:focus-visible { outline: none; box-shadow: var(--ui-focus-ring); }
+.ui-trans__media { display: block; height: 44px; border-radius: 9px; background: var(--_m, var(--_media-1)); }
+.ui-trans__card:nth-of-type(2) { --_m: var(--_media-2); }
+.ui-trans__card:nth-of-type(3) { --_m: var(--_media-3); }
+.ui-trans__line { display: block; width: var(--w, 50%); height: 5px; margin-inline: 4px; border-radius: 3px; background: color-mix(in srgb, var(--ui-color-text) 18%, transparent); }
+
+/* Detail screen */
+.ui-trans__hero { position: relative; flex: none; height: 44%; background: var(--hero, var(--_media-1)); }
+.ui-trans__body { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 14px; }
+.ui-trans__body h3 { margin: 0 0 4px; font-size: 13px; font-weight: var(--ui-weight-bold); }
+.ui-trans__body .ui-trans__line { margin: 0; }
+/* Back: a round icon button in the top-left corner, above the hero. */
+.ui-trans__back { position: absolute; top: 10px; left: 10px; z-index: 1; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--ui-color-surface) 85%, transparent); color: var(--ui-color-text); box-shadow: var(--ui-shadow); cursor: pointer; transition: transform var(--ui-duration) var(--ui-ease); }
+.ui-trans__back:hover { transform: scale(1.06); }
+.ui-trans__back:active { transform: scale(.94); }
+.ui-trans__back svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 01 Slide: the detail pushes in from the right, the list moves a little to the left. */
+[data-ui-trans="slide"] .ui-trans__screen--detail { transform: translateX(100%); }
+[data-ui-trans="slide"][data-state="detail"] .ui-trans__screen--detail { transform: none; }
+[data-ui-trans="slide"][data-state="detail"] .ui-trans__screen--explore { transform: translateX(-30%); }
+
+/* 02 Fade */
+[data-ui-trans="fade"] .ui-trans__screen--detail { opacity: 0; }
+[data-ui-trans="fade"][data-state="detail"] .ui-trans__screen--detail { opacity: 1; }
+[data-ui-trans="fade"][data-state="detail"] .ui-trans__screen--explore { opacity: 0; }
+
+/* 03 Zoom: the detail grows from where you tapped while the list zooms past. */
+[data-ui-trans="zoom"] .ui-trans__screen { transform-origin: var(--x) var(--y); }
+[data-ui-trans="zoom"] .ui-trans__screen--detail { opacity: 0; transform: scale(.4); }
+[data-ui-trans="zoom"][data-state="detail"] .ui-trans__screen--detail { opacity: 1; transform: none; }
+[data-ui-trans="zoom"][data-state="detail"] .ui-trans__screen--explore { opacity: 0; transform: scale(1.25); }
+
+/* 04 Shared element: the tapped card's image becomes the hero (moved by the script); the rest fades. */
+[data-ui-trans="shared"] .ui-trans__screen--detail { background: transparent; }
+[data-ui-trans="shared"] .ui-trans__screen--detail > :not(.ui-trans__hero) { opacity: 0; transition: opacity var(--_d) var(--_e); }
+[data-ui-trans="shared"]:not([data-state="detail"], [data-leaving]) .ui-trans__hero { opacity: 0; }
+[data-ui-trans="shared"][data-state="detail"] .ui-trans__screen--detail > * { opacity: 1; transition-delay: calc(var(--_d) * .3); }
+[data-ui-trans="shared"][data-state="detail"] .ui-trans__screen--explore { opacity: 0; }
+
+/* 05 Modal sheet: the detail rises as a sheet; the list sinks back behind it. */
+[data-ui-trans="sheet"] .ui-trans__screen--detail { top: 7%; overflow: hidden; border-radius: 22px 22px 0 0; transform: translateY(100%); box-shadow: 0 -8px 24px -12px color-mix(in srgb, var(--ui-color-shadow) 35%, transparent); }
+[data-ui-trans="sheet"][data-state="detail"] .ui-trans__screen--detail { transform: none; }
+[data-ui-trans="sheet"] .ui-trans__screen--explore { transform-origin: 50% 0; }
+[data-ui-trans="sheet"][data-state="detail"] .ui-trans__screen--explore { transform: translateY(3%) scale(.9); border-radius: 22px; filter: brightness(.82); }
+
+/* 06 Flip: the phone screen turns over like a card. */
+[data-ui-trans="flip"] .ui-trans__screen { backface-visibility: hidden; transition-duration: calc(var(--_d) * 1.5); }
+[data-ui-trans="flip"] .ui-trans__screen--detail { transform: rotateY(180deg); }
+[data-ui-trans="flip"][data-state="detail"] .ui-trans__screen--detail { transform: rotateY(0); }
+[data-ui-trans="flip"][data-state="detail"] .ui-trans__screen--explore { transform: rotateY(-180deg); }
+
+/* 07 Circle reveal: the detail opens in a circle from the tap. */
+[data-ui-trans="circle"] .ui-trans__screen--detail { clip-path: circle(0 at var(--x) var(--y)); transition-duration: calc(var(--_d) * 1.4); }
+[data-ui-trans="circle"][data-state="detail"] .ui-trans__screen--detail { clip-path: circle(150% at var(--x) var(--y)); }
+
+/* 08 Card stack: screens behave like cards; the list steps back into the stack as the detail lands on top. */
+[data-ui-trans="stack"] .ui-trans__screen--detail { opacity: 0; transform: translateY(14%) scale(.92); border-radius: 26px; }
+[data-ui-trans="stack"][data-state="detail"] .ui-trans__screen--detail { opacity: 1; transform: none; border-radius: 0; }
+[data-ui-trans="stack"] .ui-trans__screen--explore { transform-origin: 50% 0; }
+[data-ui-trans="stack"][data-state="detail"] .ui-trans__screen--explore { transform: translateY(-2%) scale(.86); border-radius: 26px; opacity: .5; }
+
+/* Reduced motion: no movement, a short crossfade for every style. */
+@media (prefers-reduced-motion: reduce) {
+  .ui-trans .ui-trans__screen { transform: none !important; clip-path: none !important; filter: none !important; transition: opacity 180ms ease; }
+  .ui-trans .ui-trans__screen--detail { opacity: 0; }
+  .ui-trans[data-state="detail"] .ui-trans__screen--detail { opacity: 1; }
+  .ui-trans[data-ui-trans="sheet"] .ui-trans__screen--detail { top: 0; border-radius: 0; }
+  .ui-trans[data-ui-trans="flip"] .ui-trans__screen { backface-visibility: visible; }
+}

@@ -1,7 +1,7 @@
 .ui-kebab { position: relative; display: inline-block; font-family: var(--ui-font); }
 .ui-kebab__button {
   display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ui-color-text-muted); cursor: pointer;
+  width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ui-color-text-muted); cursor: pointer;
 }
 .ui-kebab__button:hover { background: var(--ui-color-sunken); color: var(--ui-color-text); }
 .ui-kebab__button:focus-visible { outline: none; box-shadow: var(--ui-focus-ring); }
@@ -18,7 +18,7 @@
 }
 .ui-kebab[data-state="open"] .ui-kebab__menu { opacity: 1; transform: none; }
 .ui-kebab__item {
-  display: flex; align-items: center; gap: var(--ui-space-3); width: 100%; min-height: 36px; padding: 0 var(--ui-space-3);
+  display: flex; align-items: center; gap: var(--ui-space-3); width: 100%; min-height: 40px; padding: 0 var(--ui-space-3);
   border: 0; border-radius: var(--ui-radius-sm); background: none; color: var(--ui-color-text); font: var(--ui-text-sm) var(--ui-font); text-align: left; cursor: pointer;
 }
 .ui-kebab__item:hover, .ui-kebab__item:focus-visible { outline: none; background: var(--ui-color-sunken); }
@@ -32,3 +32,8 @@
 .ui-kebab[data-state="flying"] .ui-kebab__icon { opacity: 0; }
 .ui-kebab[data-state="open"] .ui-kebab__dot { opacity: 0; transition: none; }
 .ui-kebab[data-state="flying"] .ui-kebab__dot { width: 8px; height: 8px; position: relative; z-index: 21; }
+/* Closing: the menu fades while the dots fly back and shrink. */
+.ui-kebab[data-state="closing"] .ui-kebab__dot { position: relative; z-index: 21; }
+.ui-kebab[data-state="closing"] .ui-kebab__item { color: transparent; transition: color var(--ui-duration); }
+.ui-kebab[data-state="closing"] .ui-kebab__icon { opacity: 0; }
+@media (forced-colors: active) { .ui-kebab__item:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; } }

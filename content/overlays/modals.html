@@ -1,0 +1,184 @@
+<div class="ui-demo-gallery ui-modal-demo">
+  <figure class="ui-demo-item">
+    <div class="ui-modal-host ui-demo-screen ui-demo-screen--device" role="group" aria-label="Scale and fade">
+      <div class="ui-modal-demo-app">
+        <p class="ui-modal-demo-title">Q1 launch plan<small>Draft, edited just now</small></p>
+        <p class="ui-modal-demo-label">Goals</p>
+        <p>Ship the new onboarding to every user and lift week-one retention to 42%.</p>
+        <p class="ui-modal-demo-label">Timeline</p>
+        <p>Beta on 12 January, public launch on 3 February, recap on 17 February.</p>
+        <div class="ui-modal-demo-bar"><small>128 words</small><button class="ui-button ui-button--danger ui-button--sm" type="button" data-ui-modal-open="ui-modal-scale">Discard</button></div>
+      </div>
+      <dialog class="ui-modal" id="ui-modal-scale" data-ui-modal="scale" aria-labelledby="ui-modal-scale-t" aria-describedby="ui-modal-scale-d">
+        <div class="ui-modal__panel">
+          <h3 class="ui-modal__title" id="ui-modal-scale-t">Discard draft?</h3>
+          <p class="ui-modal__text" id="ui-modal-scale-d">Your changes to "Q1 launch plan" will be lost.</p>
+          <div class="ui-modal__actions">
+            <button class="ui-button ui-button--secondary" type="button" data-ui-modal-close autofocus>Keep editing</button>
+            <button class="ui-button ui-button--danger" type="button" data-ui-modal-close>Discard</button>
+          </div>
+        </div>
+      </dialog>
+    </div>
+    <figcaption><span>01</span>Scale and fade<small>The calm default</small></figcaption>
+  </figure>
+  <figure class="ui-demo-item">
+    <div class="ui-modal-host ui-demo-screen ui-demo-screen--device" role="group" aria-label="Bottom sheet">
+      <div class="ui-modal-demo-app ui-modal-demo-app--center">
+        <span class="ui-modal-demo-art" aria-hidden="true"></span>
+        <p class="ui-modal-demo-title">Midnight drive<small>Example artist</small></p>
+        <div class="ui-modal-demo-progress" aria-hidden="true"><span style="--p: 38%"></span></div>
+        <button class="ui-button ui-button--secondary ui-button--sm" type="button" data-ui-modal-open="ui-modal-sheet">Share</button>
+      </div>
+      <dialog class="ui-modal" id="ui-modal-sheet" data-ui-modal="sheet" aria-labelledby="ui-modal-sheet-t">
+        <div class="ui-modal__panel">
+          <span class="ui-modal__handle" aria-hidden="true"></span>
+          <h3 class="ui-modal__title" id="ui-modal-sheet-t">Share song</h3>
+          <div class="ui-modal-demo-apps">
+            <button type="button" data-ui-modal-close><span style="--c: var(--ui-color-accent)"></span>Messages</button>
+            <button type="button" data-ui-modal-close><span style="--c: var(--ui-color-electric)"></span>Mail</button>
+            <button type="button" data-ui-modal-close><span style="--c: var(--ui-color-orchid)"></span>Stories</button>
+            <button type="button" data-ui-modal-close><span style="--c: var(--ui-color-border-strong)"></span>More</button>
+          </div>
+          <div>
+            <button class="ui-modal__item" type="button" data-ui-modal-close>Copy link</button>
+            <button class="ui-modal__item" type="button" data-ui-modal-close>Add to playlist</button>
+            <button class="ui-modal__item" type="button" data-ui-modal-close>Go to album</button>
+          </div>
+        </div>
+      </dialog>
+    </div>
+    <figcaption><span>02</span>Bottom sheet<small>Easy to reach with a thumb</small></figcaption>
+  </figure>
+  <figure class="ui-demo-item">
+    <div class="ui-modal-host ui-demo-screen ui-demo-screen--device" role="group" aria-label="Spring pop">
+      <div class="ui-modal-demo-app">
+        <span class="ui-modal-demo-art ui-modal-demo-art--wide" aria-hidden="true"></span>
+        <p class="ui-modal-demo-title ui-modal-demo-row">Trail runner 2<b>$129</b></p>
+        <p class="ui-modal-demo-label">Size</p>
+        <div class="ui-modal-demo-sizes" aria-hidden="true"><span>40</span><span>41</span><span data-on>42</span><span>43</span><span>44</span></div>
+        <div class="ui-modal-demo-bar"><small>Free delivery, arrives Thursday</small><button class="ui-button ui-button--sm" type="button" data-ui-modal-open="ui-modal-spring">Add to cart</button></div>
+      </div>
+      <dialog class="ui-modal" id="ui-modal-spring" data-ui-modal="spring" aria-labelledby="ui-modal-spring-t" aria-describedby="ui-modal-spring-d">
+        <div class="ui-modal__panel ui-modal__panel--center">
+          <span class="ui-modal__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <h3 class="ui-modal__title" id="ui-modal-spring-t">Added to cart</h3>
+          <p class="ui-modal__text" id="ui-modal-spring-d">Trail runner 2, size 42</p>
+          <div class="ui-modal__actions">
+            <button class="ui-button ui-button--secondary" type="button" data-ui-modal-close>Keep shopping</button>
+            <button class="ui-button" type="button" data-ui-modal-close>View cart</button>
+          </div>
+        </div>
+      </dialog>
+    </div>
+    <figcaption><span>03</span>Spring pop<small>A little bounce for success</small></figcaption>
+  </figure>
+  <figure class="ui-demo-item">
+    <div class="ui-modal-host ui-demo-screen ui-demo-screen--device" role="group" aria-label="Zoom from tap">
+      <div class="ui-modal-demo-app">
+        <p class="ui-modal-demo-title">Projects<small>6 folders, 48 files</small></p>
+        <p class="ui-modal-demo-file" style="--c: var(--ui-color-accent)">Brand refresh<small>12 files</small></p>
+        <p class="ui-modal-demo-file" style="--c: var(--ui-color-electric)">Mobile app v3<small>9 files</small></p>
+        <p class="ui-modal-demo-file" style="--c: var(--ui-color-orchid)">Landing page<small>7 files</small></p>
+        <p class="ui-modal-demo-file" style="--c: var(--ui-color-accent)">Pitch deck<small>5 files</small></p>
+        <p class="ui-modal-demo-file" style="--c: var(--ui-color-electric)">Icon set<small>11 files</small></p>
+        <button class="ui-modal-demo-fab" type="button" aria-label="New" data-ui-modal-open="ui-modal-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+      <dialog class="ui-modal" id="ui-modal-zoom" data-ui-modal="zoom" aria-label="New">
+        <div class="ui-modal__panel">
+          <button class="ui-modal__item" type="button" data-ui-modal-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg>New note</button>
+          <button class="ui-modal__item" type="button" data-ui-modal-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg>New folder</button>
+          <button class="ui-modal__item" type="button" data-ui-modal-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M4 12h16"/></svg>Scan document</button>
+          <button class="ui-modal__item" type="button" data-ui-modal-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Upload file</button>
+        </div>
+        <button class="ui-modal__fab" type="button" aria-label="Close" data-ui-modal-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      </dialog>
+    </div>
+    <figcaption><span>04</span>Zoom from tap<small>Grows out of the button</small></figcaption>
+  </figure>
+  <figure class="ui-demo-item">
+    <div class="ui-modal-host ui-demo-screen ui-demo-screen--device" role="group" aria-label="Blur in">
+      <div class="ui-modal-demo-app ui-modal-demo-map">
+        <p class="ui-modal-demo-search">Search trails nearby</p>
+        <span class="ui-modal-demo-pin" aria-hidden="true"></span>
+        <div class="ui-modal-demo-bar"><span></span><button class="ui-button ui-button--sm" type="button" data-ui-modal-open="ui-modal-blur">Near me</button></div>
+      </div>
+      <dialog class="ui-modal" id="ui-modal-blur" data-ui-modal="blur" aria-labelledby="ui-modal-blur-t" aria-describedby="ui-modal-blur-d">
+        <div class="ui-modal__panel ui-modal__panel--center">
+          <h3 class="ui-modal__title" id="ui-modal-blur-t">Use your location?</h3>
+          <p class="ui-modal__text" id="ui-modal-blur-d">Trails near you show up first. You can change this in settings.</p>
+          <div class="ui-modal__actions ui-modal__actions--stack">
+            <button class="ui-button" type="button" data-ui-modal-close>While using the site</button>
+            <button class="ui-button ui-button--secondary" type="button" data-ui-modal-close>Only this time</button>
+            <button class="ui-button ui-button--ghost" type="button" data-ui-modal-close>Don't allow</button>
+          </div>
+        </div>
+      </dialog>
+    </div>
+    <figcaption><span>05</span>Blur in<small>Focus on the question</small></figcaption>
+  </figure>
+  <figure class="ui-demo-item">
+    <div class="ui-modal-host ui-demo-screen ui-demo-screen--device" role="group" aria-label="Top banner">
+      <div class="ui-modal-demo-app ui-modal-demo-chat">
+        <p class="ui-modal-demo-title">Example User<small>Online</small></p>
+        <p class="ui-modal-demo-msg">Are you coming to the design review?</p>
+        <p class="ui-modal-demo-msg" data-me>Yes, running five minutes late.</p>
+        <p class="ui-modal-demo-msg">No worries, we start with the navigation.</p>
+        <div class="ui-modal-demo-bar ui-modal-demo-compose"><span>On my way, see you at six</span><button class="ui-modal-demo-send" type="button" aria-label="Send" data-ui-modal-open="ui-modal-banner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2-7z"/></svg></button></div>
+      </div>
+      <div class="ui-modal" id="ui-modal-banner" data-ui-modal="banner" role="status" hidden>
+        <div class="ui-modal__panel">
+          <span class="ui-modal__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <p class="ui-modal__banner-text"><b>Message sent</b><small>Delivered to Example User, now</small></p>
+          <button class="ui-button ui-button--ghost ui-button--sm" type="button" data-ui-modal-close>Undo</button>
+        </div>
+      </div>
+    </div>
+    <figcaption><span>06</span>Top banner<small>Confirms without blocking</small></figcaption>
+  </figure>
+  <figure class="ui-demo-item">
+    <div class="ui-modal-host ui-demo-screen ui-demo-screen--device" role="group" aria-label="3D flip">
+      <div class="ui-modal-demo-app">
+        <p class="ui-modal-demo-title">Rewards<small>Level 4, 1,240 points</small></p>
+        <div class="ui-modal-demo-progress" aria-hidden="true"><span style="--p: 83%"></span></div>
+        <p class="ui-modal-demo-task" data-done>Log in seven days in a row<small>Done</small></p>
+        <p class="ui-modal-demo-task" data-done>Finish your profile<small>Done</small></p>
+        <p class="ui-modal-demo-task">Post before 8 am<small>+50 pts</small></p>
+        <div class="ui-modal-demo-bar"><small>Early bird ready</small><button class="ui-button ui-button--sm" type="button" data-ui-modal-open="ui-modal-flip">Claim +50</button></div>
+      </div>
+      <dialog class="ui-modal" id="ui-modal-flip" data-ui-modal="flip" aria-labelledby="ui-modal-flip-t" aria-describedby="ui-modal-flip-d">
+        <div class="ui-modal__panel ui-modal__panel--center">
+          <span class="ui-modal__badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span>
+          <h3 class="ui-modal__title" id="ui-modal-flip-t">Badge unlocked</h3>
+          <p class="ui-modal__text" id="ui-modal-flip-d">Early bird, +50 points</p>
+          <div class="ui-modal__actions"><button class="ui-button" type="button" data-ui-modal-close>Nice</button></div>
+        </div>
+      </dialog>
+    </div>
+    <figcaption><span>07</span>3D flip<small>Makes a reward feel earned</small></figcaption>
+  </figure>
+  <figure class="ui-demo-item">
+    <div class="ui-modal-host ui-demo-screen ui-demo-screen--device" role="group" aria-label="Morph">
+      <div class="ui-modal-demo-app">
+        <p class="ui-modal-demo-title">Your plan<small>Free, 2 of 3 projects</small></p>
+        <p class="ui-modal-demo-task" data-done>Three projects</p>
+        <p class="ui-modal-demo-task" data-done>Version history, 7 days</p>
+        <p class="ui-modal-demo-task">Export to code</p>
+        <div class="ui-modal-demo-bar"><small>Pro is $8 a month</small><button class="ui-button ui-button--sm ui-modal-demo-pill" type="button" data-ui-modal-open="ui-modal-morph">Upgrade</button></div>
+      </div>
+      <dialog class="ui-modal" id="ui-modal-morph" data-ui-modal="morph" aria-labelledby="ui-modal-morph-t">
+        <div class="ui-modal__panel">
+          <p class="ui-modal-demo-label">Pro plan</p>
+          <h3 class="ui-modal__title" id="ui-modal-morph-t">Unlock every project</h3>
+          <ul class="ui-modal__list"><li>Unlimited projects</li><li>Full version history</li><li>Export to code</li></ul>
+          <div class="ui-modal__actions ui-modal__actions--stack">
+            <button class="ui-button ui-button--secondary" type="button" data-ui-modal-close>Start free trial</button>
+            <button class="ui-button ui-button--ghost ui-modal-demo-on-accent" type="button" data-ui-modal-close>Not now</button>
+          </div>
+          <p class="ui-modal__text">7 days free, then $8 a month.</p>
+        </div>
+      </dialog>
+    </div>
+    <figcaption><span>08</span>Morph<small>The button becomes the dialog</small></figcaption>
+  </figure>
+</div>

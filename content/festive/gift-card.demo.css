@@ -1,0 +1,4 @@
+/* Festive previews only: a night stage that makes the effects visible. */
+.ui-festive-demo { display: grid; place-items: center; align-content: center; gap: var(--ui-space-4); width: min(100%, 560px); min-height: 300px; margin-inline: auto; padding: var(--ui-space-7) var(--ui-space-5) var(--ui-space-5); box-sizing: border-box; border-radius: var(--ui-radius-lg); background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--ui-color-electric) 35%, transparent), transparent 60%), color-mix(in srgb, var(--ui-color-accent) 20%, var(--ui-color-shadow)); color: var(--ui-color-on-media); font: var(--ui-text-sm) var(--ui-font); }
+.ui-festive-demo-note { margin: 0; font-size: var(--ui-text-xs); opacity: .7; }
+.ui-festive-demo .ui-gift__status { color: inherit; opacity: .75; }

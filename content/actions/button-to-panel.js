@@ -14,7 +14,8 @@
       else if (focus) trigger.focus({ preventScroll: true });
     };
     trigger.addEventListener('click', () => setOpen(true));
-    panel.querySelector('.ui-morph__close')?.addEventListener('click', () => setOpen(false));
+    // A click anywhere on the header (title or close button) closes the panel; the close button stays the keyboard route.
+    panel.querySelector('.ui-morph__head')?.addEventListener('click', () => setOpen(false));
     panel.addEventListener('click', (e) => {
       const opt = e.target.closest('.ui-morph__option');
       if (!opt) return;

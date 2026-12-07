@@ -1,6 +1,6 @@
 ---
 title: Navigation
-description: Ways to move around a site or a view, such as navbars, tabs, breadcrumbs, menus and pagination.
+description: Ways to move around an app or site: side navigation with many open styles and two rails, eight mobile navigation patterns, and tabs.
 icon: compass
 order: 2
 ---

@@ -1,0 +1,61 @@
+/* Skeleton: grey placeholder shapes with a soft shimmer while content loads.
+   Colours are mixed from the theme tokens, so they suit any palette, theme and mode (also glass). */
+.ui-skeleton-group { display: grid; gap: var(--ui-space-3); }
+.ui-skeleton {
+  --_base: color-mix(in srgb, var(--ui-color-text) 9%, transparent);
+  --_shine: color-mix(in srgb, var(--ui-color-surface) 70%, transparent);
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: 12px;
+  border-radius: var(--ui-radius-sm);
+  background: var(--_base);
+}
+.ui-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, var(--_shine) 50%, transparent 80%);
+  transform: translateX(-100%);
+  animation: ui-skeleton-shine 1.6s ease-in-out infinite;
+}
+@keyframes ui-skeleton-shine { 60%, 100% { transform: translateX(100%); } }
+
+/* Shapes */
+.ui-skeleton--line { width: var(--w, 100%); height: .8em; border-radius: var(--ui-radius-pill); }
+.ui-skeleton--title { width: var(--w, 60%); height: 1.25em; border-radius: var(--ui-radius-pill); }
+.ui-skeleton--avatar { flex: none; width: var(--s, 40px); height: var(--s, 40px); border-radius: 50%; }
+.ui-skeleton--media { width: 100%; height: auto; aspect-ratio: var(--ratio, 16 / 9); border-radius: var(--ui-radius); }
+.ui-skeleton--button { width: var(--w, 96px); height: 40px; border-radius: var(--ui-radius); }
+
+/* Ready-made layouts */
+.ui-skeleton-text { display: grid; gap: .6em; font-size: var(--ui-text-sm); }
+.ui-skeleton-text > :last-child:not(:only-child) { --w: 70%; }
+.ui-skeleton-row { display: flex; align-items: center; gap: var(--ui-space-3); }
+.ui-skeleton-row > .ui-skeleton-text { flex: 1; }
+/* Mirrors the card: full-width media, 24 px edge, smaller gaps inside. */
+.ui-skeleton-card {
+  display: grid;
+  gap: var(--ui-space-3);
+  overflow: hidden;
+  padding-bottom: var(--ui-space-5);
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-color-surface);
+  box-shadow: var(--ui-shadow-sm);
+}
+.ui-skeleton-card > * { margin-inline: var(--ui-space-5); }
+.ui-skeleton-card > :first-child:not(.ui-skeleton--media) { margin-top: var(--ui-space-5); }
+.ui-skeleton-card > .ui-skeleton--media { margin: 0 0 var(--ui-space-2); aspect-ratio: var(--ratio, 2 / 1); border-radius: 0; }
+.ui-skeleton-list { display: grid; gap: var(--ui-space-4); margin: 0; padding: 0; list-style: none; }
+
+/* Content fades in when it replaces the skeleton. */
+.ui-skeleton-loaded { animation: ui-skeleton-in calc(var(--ui-duration) * 2) var(--ui-ease) both; }
+@keyframes ui-skeleton-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-skeleton::after { animation: none; display: none; }
+}
+@media (forced-colors: active) {
+  .ui-skeleton { background: GrayText; }
+}

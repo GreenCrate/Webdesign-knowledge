@@ -1,3 +1,4 @@
+<div class="ui-demo-room" style="--ui-demo-w:420px;--ui-demo-h:200px;--ui-demo-x:stretch">
 <div class="ui-kebab-demo-row">
   <span class="ui-kebab-demo-avatar" aria-hidden="true"></span>
   <span class="ui-kebab-demo-lines" aria-hidden="true"><span></span><span></span></span>
@@ -6,16 +7,10 @@
       <span class="ui-kebab__dot"></span><span class="ui-kebab__dot"></span><span class="ui-kebab__dot"></span>
     </button>
     <ul class="ui-kebab__menu" id="kb-menu" role="menu" aria-label="Actions" hidden>
-      <li role="none"><button class="ui-kebab__item" role="menuitem" type="button" tabindex="-1"><span class="ui-kebab__icon" style="--c:#5aa9ff"></span>Edit</button></li>
-      <li role="none"><button class="ui-kebab__item" role="menuitem" type="button" tabindex="-1"><span class="ui-kebab__icon" style="--c:#9b8cff"></span>Share</button></li>
-      <li role="none"><button class="ui-kebab__item ui-kebab__item--danger" role="menuitem" type="button" tabindex="-1"><span class="ui-kebab__icon" style="--c:#ff6b9a"></span>Delete</button></li>
+      <li role="none"><button class="ui-kebab__item" role="menuitem" type="button" tabindex="-1"><span class="ui-kebab__icon" style="--c:var(--ui-color-electric)"></span>Edit</button></li>
+      <li role="none"><button class="ui-kebab__item" role="menuitem" type="button" tabindex="-1"><span class="ui-kebab__icon" style="--c:var(--ui-color-accent)"></span>Share</button></li>
+      <li role="none"><button class="ui-kebab__item ui-kebab__item--danger" role="menuitem" type="button" tabindex="-1"><span class="ui-kebab__icon" style="--c:var(--ui-color-danger)"></span>Delete</button></li>
     </ul>
   </div>
 </div>
-<style>
-  .ui-kebab-demo-row { display: flex; align-items: center; gap: 14px; width: min(420px, 100%); padding: 14px 16px; border: 1px solid var(--ui-color-border); border-radius: 16px; background: var(--ui-color-surface); margin-bottom: 140px; }
-  .ui-kebab-demo-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #d958a8, #562ea4); }
-  .ui-kebab-demo-lines { flex: 1; display: grid; gap: 8px; }
-  .ui-kebab-demo-lines span { height: 8px; border-radius: 4px; background: var(--ui-color-sunken); }
-  .ui-kebab-demo-lines span:first-child { width: 60%; background: var(--ui-color-border-strong); }
-</style>
+</div>

@@ -1,0 +1,5 @@
+/* Side navigation previews only: each shell fills its device frame, which draws the border. */
+.ui-sidenav-demo .ui-sidenav-shell { min-height: 0; border: 0; border-radius: 0; }
+/* A colourful backdrop built from the palette tokens, so the glass has something to blur in every palette, theme and mode. */
+.ui-sidenav-demo-backdrop { display: flex; align-items: center; padding: var(--ui-space-6) var(--ui-space-4);
+  background: radial-gradient(circle at 12% 42%, color-mix(in srgb, var(--ui-color-accent) 75%, transparent) 0, transparent 30%), radial-gradient(circle at 75% 22%, color-mix(in srgb, var(--ui-color-electric) 65%, transparent) 0, transparent 38%), radial-gradient(circle at 8% 85%, color-mix(in srgb, var(--ui-color-orchid) 65%, transparent) 0, transparent 28%), radial-gradient(circle at 60% 90%, color-mix(in srgb, var(--ui-color-accent) 45%, transparent) 0, transparent 40%), var(--ui-color-sunken); }

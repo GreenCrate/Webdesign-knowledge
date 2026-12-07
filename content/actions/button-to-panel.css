@@ -3,8 +3,9 @@
   --ui-morph-h: 196px;
   --_t: calc(var(--ui-duration) * 2.6) cubic-bezier(.3, 1.2, .4, 1);
   position: relative;
-  width: 112px;
+  width: var(--ui-morph-button-w, 112px);
   height: 44px;
+  max-width: 100%;
   font-family: var(--ui-font);
 }
 .ui-morph svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
@@ -26,20 +27,25 @@
 .ui-morph__trigger {
   position: relative; display: flex; align-items: center; justify-content: center; gap: var(--ui-space-2); width: 100%; height: 100%;
   padding: 0; border: 0; border-radius: var(--ui-radius-pill); background: none; color: var(--ui-color-accent-contrast);
-  font: var(--ui-weight-bold) var(--ui-text-sm) var(--ui-font); cursor: pointer; transition: opacity var(--ui-duration);
+  font: var(--ui-weight-bold) var(--ui-text-sm) var(--ui-font); cursor: pointer;
+  /* On close the label comes back once the shape has shrunk. */
+  transition: opacity var(--ui-duration) calc(var(--ui-duration) * 1.6);
 }
 .ui-morph__trigger:focus-visible { outline: none; box-shadow: var(--ui-focus-ring); }
-.ui-morph[data-open] .ui-morph__trigger { opacity: 0; pointer-events: none; }
+.ui-morph[data-open] .ui-morph__trigger { opacity: 0; pointer-events: none; transition-delay: 0s; }
 
 .ui-morph__panel {
-  position: absolute; top: 0; left: 0; display: grid; gap: var(--ui-space-1); width: var(--ui-morph-w); padding: var(--ui-space-3);
+  position: absolute; top: 0; left: 0; display: grid; gap: var(--ui-space-1); width: var(--ui-morph-w); max-width: calc(100vw - 2 * var(--ui-space-4)); padding: var(--ui-space-3);
   box-sizing: border-box; visibility: hidden; color: var(--ui-color-text);
+  /* Stay visible while the options fade out, then hide. */
+  transition: visibility 0s var(--ui-duration);
 }
-.ui-morph[data-open] .ui-morph__panel { visibility: visible; }
-.ui-morph__head { display: flex; align-items: center; justify-content: space-between; padding: 0 0 var(--ui-space-2) var(--ui-space-2); }
-.ui-morph__close { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 1px solid var(--ui-color-border-strong); border-radius: 50%; background: none; color: var(--ui-color-text-muted); cursor: pointer; }
+.ui-morph[data-open] .ui-morph__panel { visibility: visible; transition-delay: 0s; }
+.ui-morph__head { cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 0 0 var(--ui-space-2) var(--ui-space-2); }
+.ui-morph__close { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--ui-color-border-strong); border-radius: 50%; background: none; color: var(--ui-color-text-muted); cursor: pointer; }
+.ui-morph__close:hover { color: var(--ui-color-text); background: var(--ui-color-sunken); }
 .ui-morph__option {
-  display: flex; align-items: center; gap: var(--ui-space-3); min-height: 38px; padding: 0 var(--ui-space-3);
+  display: flex; align-items: center; gap: var(--ui-space-3); min-height: 40px; padding: 0 var(--ui-space-3);
   border: 0; border-radius: var(--ui-radius); background: var(--ui-color-sunken); color: var(--ui-color-text); font: var(--ui-weight-medium) var(--ui-text-sm) var(--ui-font); text-align: left; cursor: pointer;
 }
 .ui-morph__option:hover { background: var(--ui-color-accent-soft); }
@@ -49,5 +55,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ui-morph { --_t: 1ms linear; }
-  .ui-morph[data-open] :is(.ui-morph__head, .ui-morph__option) { transition-delay: 0s; }
+  .ui-morph[data-open] :is(.ui-morph__head, .ui-morph__option), .ui-morph__trigger { transition-delay: 0s; }
 }

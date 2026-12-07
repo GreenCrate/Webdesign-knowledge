@@ -1,0 +1,17 @@
+/* Festive lights: a string of bulbs hangs over the button and lights up on hover or focus. Builds on .ui-button. */
+.ui-lights { position: relative; overflow: visible; border-radius: var(--ui-radius-pill); }
+.ui-lights svg.ui-lights__arrow { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 200ms var(--ui-ease); }
+.ui-lights__wire { position: absolute; left: 4px; right: 4px; top: -12px; height: 14px; pointer-events: none; border-bottom: 1.5px solid color-mix(in srgb, currentColor 40%, transparent); border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+.ui-lights__wire i {
+  position: absolute; left: var(--x); top: calc(var(--y) * 1px); width: 7px; height: 10px; margin-left: -3.5px; border-radius: 50% 50% 45% 45%;
+  background: color-mix(in srgb, var(--c) 35%, var(--ui-color-shadow)); transition: background-color 250ms, box-shadow 250ms;
+}
+.ui-lights__wire i::before { content: ""; position: absolute; top: -3px; left: 1.5px; width: 4px; height: 3px; border-radius: 1px; background: color-mix(in srgb, currentColor 50%, transparent); }
+.ui-lights:is(:hover, :focus-visible) .ui-lights__wire i {
+  background: var(--c); box-shadow: 0 0 6px 1px var(--c), 0 0 14px 2px color-mix(in srgb, var(--c) 50%, transparent);
+  animation: ui-lights-twinkle 1.6s ease-in-out calc(var(--i) * -230ms) infinite; transition-delay: calc(var(--i) * 40ms);
+}
+.ui-lights:is(:hover, :focus-visible) .ui-lights__arrow { transform: translateX(3px); }
+@keyframes ui-lights-twinkle { 50% { opacity: .55; } }
+/* Reduced motion: the bulbs light up and stay steady. */
+@media (prefers-reduced-motion: reduce) { .ui-lights:is(:hover, :focus-visible) .ui-lights__wire i { animation: none; } .ui-lights__wire i, .ui-lights svg.ui-lights__arrow { transition: none; } }

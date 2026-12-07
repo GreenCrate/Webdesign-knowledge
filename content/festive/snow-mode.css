@@ -1,0 +1,34 @@
+/* Snow mode: a switch that lets snow fall across its card. The snow is two layers of dots, so it needs no script. */
+.ui-snow { position: relative; display: grid; place-items: center; min-height: 160px; padding: var(--ui-space-5); box-sizing: border-box; overflow: hidden; border-radius: var(--ui-radius-lg); font-family: var(--ui-font); }
+.ui-snow__flakes {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 600ms var(--ui-ease);
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, var(--ui-color-on-media) 50%, transparent 55%), radial-gradient(3px 3px at 38% 62%, var(--ui-color-on-media) 50%, transparent 55%),
+    radial-gradient(2px 2px at 66% 34%, var(--ui-color-on-media) 50%, transparent 55%), radial-gradient(3px 3px at 88% 80%, var(--ui-color-on-media) 50%, transparent 55%),
+    radial-gradient(1.5px 1.5px at 24% 86%, var(--ui-color-on-media) 50%, transparent 55%), radial-gradient(1.5px 1.5px at 76% 8%, var(--ui-color-on-media) 50%, transparent 55%);
+  background-size: 140px 140px, 140px 140px, 140px 140px, 140px 140px, 90px 90px, 90px 90px;
+  animation: ui-snow-fall 6s linear infinite;
+}
+.ui-snow:has(.ui-snow__input:checked) .ui-snow__flakes { opacity: .9; }
+.ui-snow__switch {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--ui-space-5); min-width: 220px;
+  padding: var(--ui-space-3) var(--ui-space-4); border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-lg);
+  background: color-mix(in srgb, var(--ui-color-surface) 85%, transparent); color: var(--ui-color-text); backdrop-filter: blur(8px); cursor: pointer;
+}
+.ui-snow__label { display: grid; font-size: var(--ui-text-md); font-weight: var(--ui-weight-medium); }
+.ui-snow__state { font-size: var(--ui-text-xs); font-weight: normal; color: var(--ui-color-text-muted); }
+.ui-snow__state::before { content: "Disabled"; }
+.ui-snow:has(.ui-snow__input:checked) .ui-snow__state::before { content: "Enabled"; }
+.ui-snow__input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ui-snow__track { position: relative; flex: none; width: 52px; height: 30px; border-radius: var(--ui-radius-pill); background: var(--ui-color-sunken); box-shadow: inset 0 0 0 1px var(--ui-color-border-strong); transition: background-color 250ms var(--ui-ease); }
+.ui-snow__track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--ui-color-surface); box-shadow: var(--ui-shadow-sm); transition: transform 250ms var(--ui-ease); }
+.ui-snow__input:checked + .ui-snow__track { background: var(--ui-color-accent); }
+.ui-snow__input:checked + .ui-snow__track::after { transform: translateX(22px); }
+.ui-snow__input:focus-visible + .ui-snow__track { box-shadow: var(--ui-focus-ring); }
+@keyframes ui-snow-fall {
+  from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+  to { background-position: 20px 140px, -10px 140px, 10px 140px, -20px 140px, 8px 90px, -8px 90px; }
+}
+/* Reduced motion: the snow appears and stays still. */
+@media (prefers-reduced-motion: reduce) { .ui-snow__flakes { animation: none; } .ui-snow__track, .ui-snow__track::after { transition: none; } }
+@media (forced-colors: active) { .ui-snow__track { border: 1px solid CanvasText; } }

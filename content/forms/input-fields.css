@@ -1,0 +1,139 @@
+/* Input fields: eight input patterns (floating label, password, search suggestions, inline validation,
+   one-time code, stepper, tags and date mask). Colours come from the theme tokens. */
+.ui-input {
+  --_ring: color-mix(in srgb, var(--ui-color-accent) 22%, transparent);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-2);
+  min-height: 44px;
+  padding: 0 var(--ui-space-3);
+  box-sizing: border-box;
+  border: 1px solid var(--ui-color-border-strong);
+  border-radius: var(--ui-radius);
+  background: var(--ui-color-surface);
+  color: var(--ui-color-text);
+  font-family: var(--ui-font);
+  transition: border-color var(--ui-duration) var(--ui-ease), box-shadow var(--ui-duration) var(--ui-ease), background-color var(--ui-duration) var(--ui-ease);
+}
+.ui-input:hover { border-color: var(--ui-color-text-muted); }
+.ui-input:focus-within { border-color: var(--ui-color-accent); box-shadow: var(--ui-focus-ring), 0 0 18px -4px var(--_ring); }
+.ui-input > input { flex: 1; width: 100%; min-width: 0; height: 100%; min-height: 42px; padding: 0; border: 0; outline: none; background: none; color: inherit; font: var(--ui-text-md) / 1.4 var(--ui-font); }
+.ui-input > input::placeholder { color: var(--ui-color-text-muted); opacity: .8; }
+.ui-input svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ui-input__icon { color: var(--ui-color-text-muted); }
+.ui-input__btn { display: grid; place-items: center; flex: none; width: 32px; height: 32px; margin-right: -6px; padding: 0; border: 0; border-radius: var(--ui-radius-sm); background: none; color: var(--ui-color-text-muted); cursor: pointer; }
+.ui-input__btn:hover { color: var(--ui-color-accent); background: var(--ui-color-accent-soft); }
+.ui-input__btn:focus-visible { outline: none; box-shadow: var(--ui-focus-ring); }
+/* Labels and messages are the text field's (.ui-field, __label, __hint from text-field.css).
+   Live messages keep their line so the layout does not jump when text appears. */
+.ui-field > .ui-field__hint[aria-live] { min-height: 1.5em; }
+
+/* 01 Floating label: the label sits in the box, then floats up and stays visible. */
+.ui-input--float { padding-top: 14px; }
+.ui-input--float > label {
+  position: absolute; left: var(--ui-space-3); top: 50%;
+  color: var(--ui-color-text-muted); font-size: var(--ui-text-md); pointer-events: none;
+  transform-origin: 0 50%; transform: translateY(-50%);
+  transition: transform var(--ui-duration) var(--ui-ease), color var(--ui-duration) var(--ui-ease);
+}
+.ui-input--float > input:is(:focus, :not(:placeholder-shown)) + label { transform: translateY(-122%) scale(.74); }
+.ui-input--float > input:focus + label { color: var(--ui-color-accent); }
+.ui-input--float > input::placeholder { color: transparent; }
+
+/* 02 Password: show/hide and a strength meter. */
+.ui-strength { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+.ui-strength > i { height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--ui-color-text) 12%, transparent); transition: background-color calc(var(--ui-duration) * 2) var(--ui-ease); }
+.ui-strength[data-level="1"] > i:nth-child(-n + 1) { background: var(--ui-color-danger); }
+.ui-strength[data-level="2"] > i:nth-child(-n + 2) { background: var(--ui-color-warning); }
+.ui-strength[data-level="3"] > i:nth-child(-n + 3) { background: var(--ui-color-info); }
+.ui-strength[data-level="4"] > i { background: var(--ui-color-success); }
+.ui-strength + .ui-field__hint[data-level="1"] { color: var(--ui-color-danger); }
+.ui-strength + .ui-field__hint[data-level="2"] { color: var(--ui-color-warning); }
+.ui-strength + .ui-field__hint[data-level="3"] { color: var(--ui-color-info); }
+.ui-strength + .ui-field__hint[data-level="4"] { color: var(--ui-color-success); }
+.ui-input__btn[aria-pressed="true"] .ui-eye-closed, .ui-input__btn[aria-pressed="false"] .ui-eye-open { display: none; }
+
+/* 03 Search with suggestions (combobox). */
+.ui-combo { position: relative; }
+.ui-input--pill { border-radius: var(--ui-radius-pill); }
+.ui-combo__list {
+  position: absolute; z-index: 5; top: calc(100% + 6px); left: 0; right: 0;
+  margin: 0; padding: 4px; list-style: none;
+  border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius);
+  background: var(--ui-color-surface); box-shadow: var(--ui-shadow-lg);
+  -webkit-backdrop-filter: var(--ui-glass-blur, none); backdrop-filter: var(--ui-glass-blur, none);
+  font: var(--ui-text-sm) var(--ui-font); color: var(--ui-color-text);
+  transform-origin: 50% 0; animation: ui-combo-in calc(var(--ui-duration) * 1.4) var(--ui-ease);
+}
+.ui-combo__list[hidden] { display: none; }
+@keyframes ui-combo-in { from { opacity: 0; transform: translateY(-4px) scale(.98); } }
+.ui-combo__list li { padding: 8px 10px; border-radius: var(--ui-radius-sm); cursor: pointer; }
+.ui-combo__list li:hover, .ui-combo__list li[aria-selected="true"] { background: var(--ui-color-accent-soft); }
+.ui-combo__list mark { background: none; color: var(--ui-color-accent); font-weight: var(--ui-weight-bold); }
+.ui-combo__list .ui-combo__empty { color: var(--ui-color-text-muted); cursor: default; }
+
+/* 04 Inline validation */
+.ui-input__status { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; transform: scale(0); transition: transform calc(var(--ui-duration) * 1.6) cubic-bezier(.34, 1.56, .64, 1); }
+.ui-input__status svg { width: 13px; height: 13px; stroke-width: 3; }
+.ui-input[data-valid] .ui-input__status { transform: scale(1); }
+.ui-input[data-valid="true"] { border-color: var(--ui-color-success); }
+.ui-input[data-valid="true"]:focus-within { box-shadow: 0 0 0 4px var(--ui-color-success-soft); }
+.ui-input[data-valid="true"] .ui-input__status { background: var(--ui-color-success); color: var(--ui-color-on-status); }
+.ui-input[data-valid="false"] { border-color: var(--ui-color-danger); }
+.ui-input[data-valid="false"]:focus-within { box-shadow: 0 0 0 4px var(--ui-color-danger-soft); }
+.ui-input[data-valid="false"] .ui-input__status { background: var(--ui-color-danger); color: var(--ui-color-on-status); }
+.ui-input[data-valid="true"] .ui-icon-bad, .ui-input[data-valid="false"] .ui-icon-ok, .ui-input:not([data-valid]) .ui-input__status svg { display: none; }
+.ui-input[data-valid="true"] ~ .ui-field__hint { color: var(--ui-color-success); }
+.ui-input[data-valid="false"] ~ .ui-field__hint { color: var(--ui-color-danger); }
+
+/* 05 One-time code: one box per digit. */
+.ui-otp { display: flex; gap: 8px; margin: 0; padding: 0; border: 0; }
+.ui-otp legend { padding: 0; margin-bottom: 8px; font: var(--ui-weight-medium) var(--ui-text-sm) var(--ui-font); color: var(--ui-color-text); }
+.ui-otp input {
+  width: 100%; min-width: 0; max-width: 44px; aspect-ratio: 4 / 5; padding: 0; box-sizing: border-box;
+  border: 1px solid var(--ui-color-border-strong); border-radius: var(--ui-radius-sm);
+  background: var(--ui-color-surface); color: var(--ui-color-text); caret-color: var(--ui-color-accent);
+  font: var(--ui-weight-bold) var(--ui-text-lg) var(--ui-font); text-align: center;
+  transition: border-color var(--ui-duration) var(--ui-ease), box-shadow var(--ui-duration) var(--ui-ease), transform var(--ui-duration) var(--ui-ease);
+}
+.ui-otp input:focus { outline: none; border-color: var(--ui-color-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ui-color-accent) 22%, transparent); transform: translateY(-2px); }
+.ui-otp input:not(:placeholder-shown) { border-color: color-mix(in srgb, var(--ui-color-accent) 55%, var(--ui-color-border-strong)); animation: ui-otp-pop calc(var(--ui-duration) * 1.6) var(--ui-ease); }
+@keyframes ui-otp-pop { 50% { transform: scale(1.08); } }
+.ui-otp[data-complete] input { border-color: var(--ui-color-success); }
+
+/* 06 Stepper: numbers without typing. */
+.ui-stepper { display: inline-flex; align-items: center; gap: 4px; min-height: 48px; padding: 4px; box-sizing: border-box; border: 1px solid var(--ui-color-border-strong); border-radius: var(--ui-radius-pill); background: var(--ui-color-surface); font-family: var(--ui-font); }
+.ui-stepper:focus-within { border-color: var(--ui-color-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ui-color-accent) 22%, transparent); }
+.ui-stepper button { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: var(--ui-color-sunken); color: var(--ui-color-text); font-size: 20px; line-height: 1; cursor: pointer; transition: transform var(--ui-duration) var(--ui-ease), background-color var(--ui-duration) var(--ui-ease); }
+.ui-stepper button:last-of-type { background: var(--ui-color-accent); color: var(--ui-color-accent-contrast); }
+.ui-stepper button:active { transform: scale(.9); }
+.ui-stepper button:disabled { opacity: .4; cursor: not-allowed; }
+.ui-stepper button:focus-visible { outline: none; box-shadow: var(--ui-focus-ring); }
+.ui-stepper input { width: 3.5ch; flex: 1; padding: 0; border: 0; outline: none; background: none; color: var(--ui-color-text); font: var(--ui-weight-bold) var(--ui-text-lg) var(--ui-font); text-align: center; font-variant-numeric: tabular-nums; }
+.ui-stepper input[data-bump] { animation: ui-step-bump calc(var(--ui-duration) * 1.6) var(--ui-ease); }
+@keyframes ui-step-bump { 40% { transform: translateY(var(--_dir, -3px)); opacity: .5; } }
+
+/* 07 Tags: words become chips inside the field; the text input follows the last chip. */
+.ui-tags { flex-wrap: wrap; align-content: flex-start; gap: 6px; min-height: 52px; padding: 8px; cursor: text; }
+.ui-tags__list { display: contents; }
+.ui-tags > input { flex: 1 0 90px; min-height: 30px; }
+.ui-tag {
+  display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 4px 0 10px;
+  border-radius: var(--ui-radius-pill); background: var(--ui-color-accent-soft); color: var(--ui-color-accent);
+  font: var(--ui-weight-medium) var(--ui-text-sm) var(--ui-font); animation: ui-tag-in calc(var(--ui-duration) * 1.6) cubic-bezier(.34, 1.56, .64, 1);
+}
+.ui-tag button { display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 14px; line-height: 1; cursor: pointer; }
+.ui-tag button:hover { background: color-mix(in srgb, var(--ui-color-accent) 18%, transparent); }
+.ui-tag button:focus-visible { outline: none; box-shadow: var(--ui-focus-ring); }
+.ui-tag[data-leaving] { animation: ui-tag-out var(--ui-duration) var(--ui-ease) forwards; }
+@keyframes ui-tag-in { from { opacity: 0; transform: scale(.6); } }
+@keyframes ui-tag-out { to { opacity: 0; transform: scale(.6); } }
+
+/* 08 Date mask: the slashes are added for you. */
+.ui-input--mask > input { font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-combo__list, .ui-otp input, .ui-stepper input, .ui-tag, .ui-tag[data-leaving] { animation: none !important; }
+  .ui-otp input:focus { transform: none; }
+}

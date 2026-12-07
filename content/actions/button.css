@@ -21,7 +21,7 @@
 }
 .ui-button:hover { background: var(--_bg-hover); }
 .ui-button:focus-visible { outline: none; box-shadow: var(--ui-focus-ring); }
-.ui-button:active { transform: translateY(1px); }
+.ui-button:active:not(:disabled, [aria-disabled="true"]) { transform: translateY(1px); }
 
 .ui-button--secondary {
   --_bg: var(--ui-color-surface);
@@ -37,7 +37,7 @@
 .ui-button--danger {
   --_bg: var(--ui-color-danger);
   --_bg-hover: var(--ui-color-danger-hover);
-  --_fg: #fff;
+  --_fg: var(--ui-color-on-status);
 }
 
 .ui-button--sm { min-height: 32px; padding: 0 var(--ui-space-3); font-size: var(--ui-text-xs); border-radius: var(--ui-radius-sm); }
@@ -46,8 +46,8 @@
 .ui-button__icon { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 
 .ui-button:disabled,
-.ui-button[aria-disabled="true"] { opacity: .5; cursor: not-allowed; transform: none; }
-.ui-button:disabled:hover { background: var(--_bg); }
+.ui-button[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.ui-button:is(:disabled, [aria-disabled="true"]):hover { background: var(--_bg); }
 
 .ui-button[aria-busy="true"]::before {
   content: "";
@@ -61,3 +61,4 @@
 .ui-button[aria-busy="true"] { opacity: .8; }
 @keyframes ui-button-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .ui-button[aria-busy="true"]::before { animation-duration: 2s; } }
+@media (forced-colors: active) { .ui-button:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; } }

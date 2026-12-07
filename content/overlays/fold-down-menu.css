@@ -13,7 +13,7 @@
   transition: grid-template-rows var(--_t);
   transition-delay: calc((var(--_n) - 1 - var(--i)) * var(--_step));
 }
-.ui-fold__row > a {
+.ui-fold__row > :is(a, label, button) {
   display: flex; align-items: center; gap: var(--ui-space-3); min-height: 0; overflow: hidden; padding: 0 var(--ui-space-3);
   background: var(--ui-color-surface); border-inline: 1px solid var(--ui-color-border); border-bottom: 1px solid var(--ui-color-border);
   color: var(--ui-color-text); text-decoration: none; font-size: var(--ui-text-sm); font-weight: var(--ui-weight-medium);
@@ -21,16 +21,20 @@
   transition: transform var(--_t), opacity var(--_t), padding var(--_t);
   transition-delay: inherit;
 }
-.ui-fold__row:last-child > a { border-radius: 0 0 var(--ui-radius) var(--ui-radius); }
-.ui-fold__row > a:hover { background: var(--ui-color-sunken); }
-.ui-fold__row > a:focus-visible { outline: none; box-shadow: inset var(--ui-focus-ring); }
+.ui-fold__row:last-child > :is(a, label, button) { border-radius: 0 0 var(--ui-radius) var(--ui-radius); }
+.ui-fold__row > :is(a, label, button):hover { background: var(--ui-color-sunken); }
+.ui-fold__row > :is(a, label, button):focus-visible { outline: none; box-shadow: inset var(--ui-focus-ring); }
+.ui-fold__row > :is(label, button) { width: 100%; box-sizing: border-box; border-top: 0; font-family: var(--ui-font); text-align: left; cursor: pointer; }
+.ui-fold__row input[type="checkbox"] { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--ui-color-accent); }
+.ui-fold__row > label:has(input:focus-visible) { box-shadow: inset var(--ui-focus-ring); }
+.ui-fold__row input:focus-visible { outline: none; }
 .ui-fold__swatch { flex: none; width: 12px; height: 12px; border-radius: 3px; background: var(--c); }
 .ui-fold__count { margin-left: auto; color: var(--ui-color-text-muted); font-size: var(--ui-text-xs); }
 
 .ui-fold[data-open] .ui-fold__row { grid-template-rows: 1fr; transition-delay: calc(var(--i) * var(--_step)); }
-.ui-fold[data-open] .ui-fold__row > a { transform: none; opacity: 1; padding-block: 10px; }
+.ui-fold[data-open] .ui-fold__row > :is(a, label, button) { transform: none; opacity: 1; padding-block: 10px; }
 
 @media (prefers-reduced-motion: reduce) {
   .ui-fold__row, .ui-fold[data-open] .ui-fold__row { transition-delay: 0s; }
-  .ui-fold__row > a { transform: none; }
+  .ui-fold__row > :is(a, label, button) { transform: none; }
 }

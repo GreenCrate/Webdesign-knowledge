@@ -1,0 +1,5 @@
+/* Tabs previews only: each tab set fills its tile. */
+.ui-demo-tile > .ui-tabs { width: 100%; }
+/* A white tile with tinted panels, so the tinted tab tracks stand out. */
+.ui-demo-tile:has(> .ui-tabs) { background: var(--ui-color-surface); }
+.ui-demo-tile > .ui-tabs .ui-tabs__panel { background: var(--ui-color-sunken); }

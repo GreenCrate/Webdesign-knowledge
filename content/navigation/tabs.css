@@ -1,27 +1,68 @@
-.ui-tabs { font-family: var(--ui-font); color: var(--ui-color-text); }
-.ui-tabs__list { display: flex; gap: var(--ui-space-1); border-bottom: 1px solid var(--ui-color-border); overflow-x: auto; }
+/* Tabs: one tab list, six indicator styles (data-style). The script moves one indicator with --_x and --_w. */
+.ui-tabs { --_t: 320ms cubic-bezier(.3, .9, .3, 1); display: grid; gap: var(--ui-space-3); min-width: 0; font-family: var(--ui-font); color: var(--ui-color-text); }
+.ui-tabs__list { position: relative; display: flex; gap: var(--ui-space-1); width: max-content; max-width: 100%; margin-inline: auto; padding: 4px; box-sizing: border-box; isolation: isolate; overflow-x: auto; scrollbar-width: none; }
 .ui-tabs__tab {
-  position: relative;
-  padding: var(--ui-space-3) var(--ui-space-4);
-  border: 0;
-  background: none;
-  color: var(--ui-color-text-muted);
-  font: var(--ui-weight-medium) var(--ui-text-sm) / 1 var(--ui-font);
-  white-space: nowrap;
-  cursor: pointer;
-  border-radius: var(--ui-radius-sm) var(--ui-radius-sm) 0 0;
+  position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: var(--ui-space-2); min-height: 36px; padding: 0 var(--ui-space-4);
+  border: 0; border-radius: var(--ui-radius-pill); background: none; color: var(--ui-color-text-muted); font: var(--ui-weight-medium) var(--ui-text-sm) var(--ui-font); white-space: nowrap; cursor: pointer;
+  transition: color 200ms, background-color 200ms;
 }
-.ui-tabs__tab:hover { color: var(--ui-color-text); background: var(--ui-color-sunken); }
-.ui-tabs__tab:focus-visible { outline: none; box-shadow: inset var(--ui-focus-ring); }
-.ui-tabs__tab[aria-selected="true"] { color: var(--ui-color-accent); }
-.ui-tabs__tab[aria-selected="true"]::after { content: ""; position: absolute; left: var(--ui-space-2); right: var(--ui-space-2); bottom: -1px; height: 2px; border-radius: 2px; background: currentColor; }
-.ui-tabs__panel { padding: var(--ui-space-4) var(--ui-space-1); }
-.ui-tabs__panel > :first-child { margin-top: 0; }
-.ui-tabs__panel > :last-child { margin-bottom: 0; }
-.ui-tabs__panel:focus-visible { outline: none; box-shadow: var(--ui-focus-ring); border-radius: var(--ui-radius-sm); }
+.ui-tabs__tab:hover { color: var(--ui-color-text); }
+.ui-tabs__tab[aria-selected="true"] { color: var(--ui-color-text); }
+.ui-tabs__tab:focus-visible { outline: none; box-shadow: var(--ui-focus-ring); }
+.ui-tabs__tab svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ui-tabs__indicator { position: absolute; z-index: 0; left: 0; top: 4px; bottom: 4px; width: var(--_w, 0); transform: translateX(var(--_x, 0)); border-radius: var(--ui-radius-pill); pointer-events: none; transition: transform var(--_t), width var(--_t); }
+.ui-tabs__indicator[data-instant] { transition: none; }
+.ui-tabs__panel { padding: var(--ui-space-3) var(--ui-space-4); border-radius: var(--ui-radius); background: var(--ui-color-surface); color: var(--ui-color-text-muted); font-size: var(--ui-text-sm); text-align: center; }
+.ui-tabs__panel:focus-visible { outline: none; box-shadow: var(--ui-focus-ring); }
+.ui-tabs__panel[hidden] { display: none; }
 
-.ui-tabs--pills .ui-tabs__list { display: inline-flex; border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-pill); padding: 3px; background: var(--ui-color-sunken); }
-.ui-tabs--pills .ui-tabs__tab { padding: var(--ui-space-2) var(--ui-space-4); border-radius: var(--ui-radius-pill); }
-.ui-tabs--pills .ui-tabs__tab:hover { background: transparent; }
-.ui-tabs--pills .ui-tabs__tab[aria-selected="true"] { background: var(--ui-color-surface); color: var(--ui-color-text); box-shadow: var(--ui-shadow-sm); }
-.ui-tabs--pills .ui-tabs__tab[aria-selected="true"]::after { display: none; }
+/* 01 Sliding underline: a line slides under the current tab. */
+.ui-tabs[data-style="underline"] .ui-tabs__list { gap: var(--ui-space-2); border-bottom: 1px solid var(--ui-color-border); padding: 0; }
+.ui-tabs[data-style="underline"] .ui-tabs__tab { border-radius: var(--ui-radius-sm) var(--ui-radius-sm) 0 0; padding-inline: var(--ui-space-3); }
+.ui-tabs[data-style="underline"] .ui-tabs__indicator { top: auto; bottom: -1px; height: 2px; border-radius: 2px; background: var(--ui-color-accent); }
+
+/* 02 Floating pill: a raised pill slides behind the tab. */
+.ui-tabs[data-style="pill"] .ui-tabs__list { border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-pill); background: var(--ui-color-sunken); }
+.ui-tabs[data-style="pill"] .ui-tabs__indicator { background: var(--ui-color-surface); box-shadow: var(--ui-shadow); }
+
+/* 03 Elastic indicator: the leading edge moves first and the trailing edge follows, so it stretches. */
+.ui-tabs[data-style="elastic"] .ui-tabs__list { border-radius: var(--ui-radius); background: var(--ui-color-sunken); }
+.ui-tabs[data-style="elastic"] .ui-tabs__tab { border-radius: var(--ui-radius-sm); }
+.ui-tabs[data-style="elastic"] .ui-tabs__indicator { width: auto; right: auto; left: var(--_l, 0); right: var(--_r, 100%); transform: none; border-radius: var(--ui-radius-sm); background: var(--ui-color-accent-soft); transition: left var(--_lead, 300ms) cubic-bezier(.3, .9, .3, 1), right var(--_trail, 300ms) cubic-bezier(.3, .9, .3, 1); }
+.ui-tabs[data-style="elastic"] .ui-tabs__tab[aria-selected="true"] { color: var(--ui-color-accent); }
+
+/* 04 Expanding tab: icon tabs, and the current one grows to show its label. */
+.ui-tabs[data-style="expanding"] .ui-tabs__list { border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-pill); background: var(--ui-color-sunken); }
+.ui-tabs[data-style="expanding"] .ui-tabs__tab { gap: 0; padding: 0 var(--ui-space-3); }
+.ui-tabs[data-style="expanding"] .ui-tabs__label { display: grid; grid-template-columns: 0fr; overflow: hidden; transition: grid-template-columns var(--_t), margin var(--_t); }
+.ui-tabs[data-style="expanding"] .ui-tabs__label > span { min-width: 0; }
+.ui-tabs[data-style="expanding"] .ui-tabs__tab[aria-selected="true"] { color: var(--ui-color-accent-contrast); }
+.ui-tabs[data-style="expanding"] .ui-tabs__tab[aria-selected="true"] .ui-tabs__label { grid-template-columns: 1fr; margin-left: var(--ui-space-2); }
+.ui-tabs[data-style="expanding"] .ui-tabs__indicator { background: var(--ui-color-accent); }
+
+/* 05 Segmented control: equal segments with dividers, for switching views. */
+.ui-tabs[data-style="segmented"] .ui-tabs__list { gap: 0; border-radius: var(--ui-radius); background: var(--ui-color-sunken); }
+.ui-tabs[data-style="segmented"] .ui-tabs__tab { flex: 1; min-width: 72px; border-radius: var(--ui-radius-sm); }
+.ui-tabs[data-style="segmented"] .ui-tabs__tab + .ui-tabs__tab::before { content: ""; position: absolute; left: 0; top: 25%; bottom: 25%; width: 1px; background: var(--ui-color-border-strong); transition: opacity 200ms; }
+.ui-tabs[data-style="segmented"] .ui-tabs__tab[aria-selected="true"]::before, .ui-tabs[data-style="segmented"] .ui-tabs__tab[aria-selected="true"] + .ui-tabs__tab::before { opacity: 0; }
+.ui-tabs[data-style="segmented"] .ui-tabs__indicator { border-radius: var(--ui-radius-sm); background: var(--ui-color-surface); box-shadow: var(--ui-shadow-sm); }
+
+/* 06 Icon morph: the current icon lifts and its label and a short bar appear below it. */
+.ui-tabs[data-style="morph"] .ui-tabs__list { gap: var(--ui-space-2); border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius); background: var(--ui-color-sunken); }
+.ui-tabs[data-style="morph"] .ui-tabs__tab { flex-direction: column; gap: 0; min-width: 64px; min-height: 52px; border-radius: var(--ui-radius-sm); }
+.ui-tabs[data-style="morph"] .ui-tabs__tab svg { transition: transform var(--_t); transform: translateY(7px); }
+.ui-tabs[data-style="morph"] .ui-tabs__label { font-size: var(--ui-text-xs); opacity: 0; transform: translateY(6px) scale(.8); transition: opacity 200ms, transform var(--_t); }
+.ui-tabs[data-style="morph"] .ui-tabs__tab[aria-selected="true"] svg { transform: none; }
+.ui-tabs[data-style="morph"] .ui-tabs__tab[aria-selected="true"] .ui-tabs__label { opacity: 1; transform: none; }
+.ui-tabs[data-style="morph"] .ui-tabs__indicator { background: var(--ui-color-surface); border-radius: var(--ui-radius-sm); }
+.ui-tabs[data-style="morph"] .ui-tabs__indicator::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 16px; height: 2px; margin-left: -8px; border-radius: 2px; background: var(--ui-color-accent); }
+
+/* Without the script, the current tab gets its own fill. */
+.ui-tabs:not([data-ui-ready]) .ui-tabs__tab[aria-selected="true"] { background: var(--ui-color-surface); }
+.ui-tabs[data-style="underline"]:not([data-ui-ready]) .ui-tabs__tab[aria-selected="true"] { background: none; box-shadow: inset 0 -2px 0 var(--ui-color-accent); }
+
+/* Reduced motion: the indicator jumps, labels appear without growing. */
+@media (prefers-reduced-motion: reduce) {
+  .ui-tabs__indicator, .ui-tabs[data-style] .ui-tabs__indicator, .ui-tabs__label, .ui-tabs__tab svg { transition: none !important; }
+}
+@media (forced-colors: active) { .ui-tabs__tab[aria-selected="true"] { outline: 2px solid Highlight; } }

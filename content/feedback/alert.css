@@ -7,14 +7,14 @@
   gap: var(--ui-space-3);
   padding: var(--ui-space-3) var(--ui-space-4);
   border: 1px solid color-mix(in srgb, var(--_fg) 25%, transparent);
-  border-left: 4px solid var(--_fg);
+  border-inline-start: 4px solid var(--_fg);
   border-radius: var(--ui-radius);
   background: var(--_bg);
   color: var(--ui-color-text);
   font: var(--ui-text-sm) / 1.5 var(--ui-font);
 }
 .ui-alert::before {
-  content: var(--_icon);
+  content: var(--_icon) / "";
   flex: none;
   display: grid;
   place-items: center;
@@ -23,18 +23,18 @@
   margin-top: 1px;
   border-radius: 50%;
   background: var(--_fg);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
+  color: var(--ui-color-on-status);
+  font-size: var(--ui-text-xs);
+  font-weight: var(--ui-weight-bold);
 }
-.ui-alert__content { flex: 1; display: grid; gap: 2px; }
+.ui-alert__content { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .ui-alert__title { margin: 0; font-weight: var(--ui-weight-bold); color: var(--_fg); }
-.ui-alert__text { margin: 0; flex: 1; }
+.ui-alert__text { margin: 0; flex: 1; min-width: 0; }
 .ui-alert__close {
   flex: none;
-  width: 28px;
-  height: 28px;
-  margin: -4px -6px -4px 0;
+  width: 32px;
+  height: 32px;
+  margin: -6px -8px -6px 0;
   border: 0;
   border-radius: var(--ui-radius-sm);
   background: transparent;
@@ -49,3 +49,8 @@
 .ui-alert--success { --_fg: var(--ui-color-success); --_bg: var(--ui-color-success-soft); --_icon: "✓"; }
 .ui-alert--warning { --_fg: var(--ui-color-warning); --_bg: var(--ui-color-warning-soft); --_icon: "!"; }
 .ui-alert--danger { --_fg: var(--ui-color-danger); --_bg: var(--ui-color-danger-soft); --_icon: "×"; }
+
+/* Dismissing (alert.js): fades out while the space it took folds shut. */
+.ui-alert { transition: opacity calc(var(--ui-duration) * 1.6) var(--ui-ease), transform calc(var(--ui-duration) * 1.6) var(--ui-ease), height calc(var(--ui-duration) * 2) var(--ui-ease) var(--ui-duration), padding calc(var(--ui-duration) * 2) var(--ui-ease) var(--ui-duration), margin calc(var(--ui-duration) * 2) var(--ui-ease) var(--ui-duration); }
+.ui-alert[data-leaving] { overflow: hidden; box-sizing: border-box; padding-block: 0; margin-block: 0; opacity: 0; transform: translateX(8px); pointer-events: none; }
+@media (forced-colors: active) { .ui-alert::before { forced-color-adjust: none; } }

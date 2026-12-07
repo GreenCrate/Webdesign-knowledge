@@ -9,6 +9,10 @@
     const empty = dialog.querySelector('.ui-cmdk__empty');
     const status = dialog.querySelector('.ui-cmdk__status');
     options.forEach((o) => { o.dataset.text = o.querySelector('.ui-cmdk__label').textContent; });
+    // Show the shortcut the way this platform writes it: ⌘K on Apple devices, Ctrl K elsewhere.
+    const key = (dialog.dataset.shortcut || 'k').toLowerCase();
+    const apple = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+    document.querySelectorAll(`[data-ui-cmdk-open="${dialog.id}"] .ui-cmdk__kbd, #${CSS.escape(dialog.id)} .ui-cmdk__kbd`).forEach((k) => { k.textContent = apple ? `⌘${key.toUpperCase()}` : `Ctrl ${key.toUpperCase()}`; });
     let typing;
 
     const visible = () => options.filter((o) => !o.hidden);
@@ -32,13 +36,24 @@
       if (status) status.textContent = `${n} result${n === 1 ? '' : 's'}`;
       activate(visible()[0] || null);
     };
+    // Play the closing animation, then close the dialog (instantly with reduced motion).
+    const close = () => {
+      if (!dialog.open || dialog.hasAttribute('data-closing')) return;
+      clearInterval(typing);
+      if (reduce()) return dialog.close();
+      dialog.setAttribute('data-closing', '');
+      const done = () => { dialog.removeAttribute('data-closing'); dialog.close(); };
+      dialog.addEventListener('animationend', (e) => { if (e.target === dialog) done(); }, { once: true });
+      setTimeout(() => dialog.hasAttribute('data-closing') && done(), 600);
+    };
     const run = (opt) => {
       if (!opt) return;
       dialog.dispatchEvent(new CustomEvent('ui-cmdk:select', { bubbles: true, detail: { option: opt } }));
-      dialog.close();
+      close();
     };
     const open = () => {
       if (dialog.open) return;
+      dialog.removeAttribute('data-closing');
       input.value = '';
       filter();
       dialog.showModal();
@@ -63,18 +78,18 @@
     dialog.addEventListener('click', (e) => {
       const opt = e.target.closest('[role="option"]');
       if (opt) return run(opt);
-      if (e.target === dialog) dialog.close(); // backdrop
+      if (e.target === dialog) close(); // backdrop
     });
     dialog.addEventListener('pointermove', (e) => { const o = e.target.closest('[role="option"]'); if (o) activate(o); });
+    dialog.addEventListener('cancel', (e) => { e.preventDefault(); close(); }); // Escape
     dialog.addEventListener('close', () => clearInterval(typing));
 
     document.addEventListener('click', (e) => {
       const btn = e.target.closest(`[data-ui-cmdk-open="${dialog.id}"]`);
       if (btn) open();
     });
-    const key = (dialog.dataset.shortcut || 'k').toLowerCase();
     document.addEventListener('keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === key) { e.preventDefault(); dialog.open ? dialog.close() : open(); }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === key) { e.preventDefault(); dialog.open ? close() : open(); }
     });
   });
 })();

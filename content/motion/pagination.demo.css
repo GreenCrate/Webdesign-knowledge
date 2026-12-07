@@ -1,0 +1,16 @@
+/* Pagination previews only. Artwork: gradients from the palette, so slides follow the theme. */
+[data-art="1"] { --_art: linear-gradient(170deg, color-mix(in srgb, var(--ui-color-orchid) 55%, var(--ui-color-surface)), var(--ui-color-orchid)); }
+[data-art="2"] { --_art: linear-gradient(170deg, color-mix(in srgb, var(--ui-color-electric) 60%, var(--ui-color-surface)), var(--ui-color-electric)); }
+[data-art="3"] { --_art: linear-gradient(170deg, color-mix(in srgb, var(--ui-color-accent) 55%, var(--ui-color-surface)), var(--ui-color-accent)); }
+[data-art="4"] { --_art: linear-gradient(170deg, var(--ui-color-orchid), var(--ui-color-accent)); }
+/* Equal-height windows; lists and stories fill the window and scroll inside it. */
+.ui-pagination-demo .ui-demo-screen { padding: var(--ui-space-3); }
+.ui-pagination-demo .ui-demo-screen > * { min-width: 0; min-height: 0; align-self: safe center; }
+.ui-pagination-demo .ui-loadmore { align-self: stretch; height: 100%; grid-template-rows: minmax(0, 1fr) auto auto; }
+.ui-pagination-demo .ui-loadmore > .ui-feed { align-content: start; overflow-y: auto; padding: 2px; }
+.ui-pagination-demo .ui-infinite, .ui-pagination-demo .ui-stories { align-self: stretch; height: 100% !important; min-height: 0; }
+/* Slides stretch with the frame; the artwork stops growing at 240 px so a wide frame shows a banner rather than overflowing. */
+.ui-pagination-demo { --ui-carousel-art-h: 240px; }
+/* Page numbers: a full-row screen that grows with its results. */
+.ui-pagination-demo .ui-demo-item--wide .ui-demo-screen { padding: var(--ui-space-4); }
+.ui-pagination-demo .ui-demo-item--wide .ui-feed__item i { height: 84px !important; }

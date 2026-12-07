@@ -1,0 +1,4 @@
+/* Swipe actions previews only: each list fills a white tile; rows that were removed come back after a moment. */
+.ui-demo-tile:has(> .ui-swipe, > .ui-swipe-deck) { --ui-demo-h: 230px; align-content: center; background: var(--ui-color-surface); }
+.ui-demo-tile > .ui-swipe { width: 100%; }
+.ui-demo-tile > .ui-swipe .ui-swipe__content { background: var(--ui-color-bg); }

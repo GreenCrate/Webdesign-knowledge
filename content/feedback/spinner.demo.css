@@ -1,0 +1,5 @@
+/* Spinner previews only. */
+.ui-spinner-demo { display: grid; gap: var(--ui-space-5); }
+.ui-spinner-demo__row { display: grid; grid-template-columns: 48px 64px 88px auto; align-items: center; justify-items: center; min-height: 40px; }
+.ui-spinner-demo__row--buttons { display: flex; flex-wrap: wrap; gap: var(--ui-space-4); }
+.ui-spinner-demo__name { justify-self: start; margin-left: var(--ui-space-4); font-size: var(--ui-text-sm); color: var(--ui-color-text-muted); }

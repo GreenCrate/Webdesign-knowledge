@@ -1,0 +1,130 @@
+/* Swipe actions: list rows that slide sideways to show or run an action, and a card deck you swipe through.
+   Every action is also a real button behind the row; the "more" button and Tab reveal it, so nothing needs a drag.
+   The script sets --ui-swipe-x (how far the row is dragged) and --ui-swipe-p (0 to 1, how close it is to running). */
+.ui-swipe { margin: 0; padding: 0; list-style: none; font-family: var(--ui-font); color: var(--ui-color-text); }
+.ui-swipe__row {
+  --ui-swipe-x: 0px; --ui-swipe-p: 0;
+  position: relative; overflow: hidden; border-radius: var(--ui-radius); background: var(--ui-color-sunken);
+  transition: height 260ms var(--ui-ease), margin 260ms var(--ui-ease), opacity 200ms;
+}
+.ui-swipe__row + .ui-swipe__row { margin-top: var(--ui-space-2); }
+.ui-swipe__row[hidden] { display: none; }
+.ui-swipe__row[data-state="gone"] { margin-top: 0; opacity: 0; }
+.ui-swipe__content {
+  position: relative; z-index: 1; display: flex; align-items: center; gap: var(--ui-space-3); min-height: 56px; padding: var(--ui-space-2) var(--ui-space-2) var(--ui-space-2) var(--ui-space-3); box-sizing: border-box;
+  border: 1px solid var(--ui-color-border); border-radius: inherit; background: var(--ui-color-surface);
+  transform: translateX(var(--ui-swipe-x)); transition: transform 300ms cubic-bezier(.2, .8, .2, 1), opacity 200ms;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab;
+}
+.ui-swipe__row[data-dragging] .ui-swipe__content { transition: none; cursor: grabbing; }
+.ui-swipe__row[data-dragging] .ui-swipe__actions--snooze { transition: none; }
+.ui-swipe__avatar { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ui-color-accent-soft); color: var(--ui-color-accent); font-size: var(--ui-text-sm); font-weight: var(--ui-weight-bold); }
+.ui-swipe__text { display: grid; flex: 1; min-width: 0; font-size: var(--ui-text-sm); line-height: 1.35; }
+.ui-swipe__text strong, .ui-swipe__text small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-swipe__text small { color: var(--ui-color-text-muted); font-size: var(--ui-text-xs); }
+.ui-swipe__more {
+  flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ui-color-text-muted); cursor: pointer;
+}
+.ui-swipe__more:hover { background: var(--ui-color-sunken); color: var(--ui-color-text); }
+.ui-swipe__more:focus-visible, .ui-swipe__action:focus-visible, .ui-swipe__undo-button:focus-visible, .ui-swipe-deck__button:focus-visible { outline: none; box-shadow: var(--ui-focus-ring); }
+.ui-swipe__more svg { width: 18px; height: 18px; fill: currentColor; }
+
+/* The actions wait behind the row, on the side the row moves away from. */
+.ui-swipe__actions { position: absolute; top: 0; bottom: 0; right: 0; display: flex; align-items: stretch; border-radius: inherit; overflow: hidden; }
+.ui-swipe__row[data-side="start"] .ui-swipe__actions { right: auto; left: 0; }
+/* Hidden while the row is closed, so no edge of it shows at the corners and Tab skips it. */
+.ui-swipe__row:not([data-open], [data-dragging], [data-hinting], [data-state="leaving"]) .ui-swipe__actions { visibility: hidden; transition: visibility 0s 300ms; }
+.ui-swipe__action {
+  display: grid; place-items: center; align-content: center; gap: 2px; width: 64px; padding: 0; border: 0; background: var(--ui-color-danger); color: var(--ui-color-on-status);
+  font: var(--ui-weight-medium) var(--ui-text-xs) var(--ui-font); cursor: pointer;
+}
+.ui-swipe__action svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transform: scale(calc(.8 + var(--ui-swipe-p) * .35)); }
+.ui-swipe__action:focus-visible { box-shadow: inset 0 0 0 2px var(--ui-color-on-status); }
+
+/* Pin: swipe right. The pin pops onto the row and the row moves to the top (the script animates the move). */
+.ui-swipe__action--pin { background: var(--ui-color-accent); color: var(--ui-color-accent-contrast); }
+.ui-swipe__pin { flex: none; width: 16px; height: 16px; fill: var(--ui-color-accent); transform: scale(0) rotate(-40deg); transition: transform 380ms cubic-bezier(.3, 1.6, .5, 1); }
+.ui-swipe__row[data-pinned] .ui-swipe__pin { transform: rotate(20deg); }
+.ui-swipe__row[data-pinned] .ui-swipe__content { border-color: var(--ui-color-accent); }
+
+/* Peek hint: the row slides open a little, twice, to show that something is behind it. */
+.ui-swipe__hint { position: absolute; z-index: 2; right: 52px; top: 50%; padding: 1px var(--ui-space-2); border-radius: var(--ui-radius-pill); background: var(--ui-color-accent-soft); color: var(--ui-color-accent); font-size: 10px; font-weight: var(--ui-weight-medium); white-space: nowrap; pointer-events: none; opacity: 0; transform: translateY(-50%); }
+.ui-swipe__row[data-hinting] .ui-swipe__content { animation: ui-swipe-peek 1.8s cubic-bezier(.4, 0, .2, 1) 300ms; }
+.ui-swipe__row[data-hinting] .ui-swipe__hint { animation: ui-swipe-hint 3.4s ease 300ms; }
+@keyframes ui-swipe-peek { 0%, 42%, 100% { transform: none; } 18%, 68% { transform: translateX(-44px); } }
+@keyframes ui-swipe-hint { 0%, 100% { opacity: 0; } 12%, 80% { opacity: 1; } }
+
+/* Liquid delete: a red drop stretches out of the edge as you drag, then snaps off and pops. */
+.ui-swipe__row[data-style="liquid"] .ui-swipe__actions { align-items: center; justify-content: flex-start; width: max(64px, calc(var(--ui-swipe-x) * -1)); overflow: visible; }
+.ui-swipe__row[data-style="liquid"] .ui-swipe__actions::before {
+  content: ""; position: absolute; left: 32px; right: -12px; top: 50%; height: calc(34px - var(--ui-swipe-p) * 22px); border-radius: var(--ui-radius-pill);
+  background: var(--ui-color-danger); transform: translateY(-50%); transform-origin: right; transition: transform 200ms cubic-bezier(.5, 0, 1, .5);
+}
+.ui-swipe__row[data-style="liquid"] .ui-swipe__action { position: relative; flex: none; width: 44px; height: 44px; margin-left: 10px; border-radius: 50%; }
+.ui-swipe__row[data-style="liquid"][data-state="leaving"] .ui-swipe__actions::before { transform: translateY(-50%) scaleX(0); }
+.ui-swipe__row[data-style="liquid"][data-state="leaving"] .ui-swipe__action { animation: ui-swipe-pop 460ms cubic-bezier(.3, 1.4, .6, 1) 120ms both; }
+@keyframes ui-swipe-pop { 0% { transform: none; opacity: 1; } 55% { transform: scale(1.35); opacity: 1; } 100% { transform: scale(1.7); opacity: 0; } }
+.ui-swipe__row[data-state="leaving"] .ui-swipe__content { opacity: 0; }
+
+/* Snooze: the further you drag, the later the time; the clock hands turn with the drag. */
+.ui-swipe__actions--snooze { transform: translateX(calc(100% + var(--ui-swipe-x))); transition: transform 300ms cubic-bezier(.2, .8, .2, 1); align-items: center; gap: 2px; padding-inline: var(--ui-space-2); background: var(--ui-color-warning); color: var(--ui-color-on-status); }
+.ui-swipe__clock { flex: none; width: 24px; height: 24px; margin-right: 2px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.ui-swipe__clock-hand { transform-origin: 12px 12px; transform: rotate(calc(var(--ui-swipe-p) * 720deg)); }
+.ui-swipe__clock-hand--hour { transform: rotate(calc(var(--ui-swipe-p) * 60deg)); }
+.ui-swipe__actions--snooze .ui-swipe__action { width: auto; min-width: 40px; height: 32px; padding: 0 var(--ui-space-2); border-radius: var(--ui-radius-pill); background: none; color: inherit; opacity: .75; transition: background-color 150ms, opacity 150ms; }
+.ui-swipe__actions--snooze .ui-swipe__action:hover, .ui-swipe__actions--snooze .ui-swipe__action[data-active] { background: color-mix(in srgb, var(--ui-color-on-status) 24%, transparent); opacity: 1; }
+.ui-swipe__badge { flex: none; display: none; align-items: center; gap: 4px; padding: 2px var(--ui-space-2); border-radius: var(--ui-radius-pill); background: var(--ui-color-warning-soft); color: var(--ui-color-warning); font-size: var(--ui-text-xs); font-weight: var(--ui-weight-medium); }
+.ui-swipe__row[data-snoozed] .ui-swipe__badge { display: inline-flex; }
+.ui-swipe__row[data-snoozed] :is(.ui-swipe__avatar, .ui-swipe__text) { opacity: .55; }
+
+/* Inline undo: the deleted row leaves a strip with an Undo button and a bar that runs out. */
+.ui-swipe__undo {
+  position: absolute; inset: 0; z-index: 2; display: none; align-items: center; justify-content: space-between; gap: var(--ui-space-3); padding: 0 var(--ui-space-2) 0 var(--ui-space-4); border-radius: inherit;
+  background: var(--ui-color-sunken); color: var(--ui-color-text-muted); font-size: var(--ui-text-sm);
+}
+.ui-swipe__undo p { margin: 0; }
+.ui-swipe__row[data-state="deleted"] .ui-swipe__undo { display: flex; animation: ui-swipe-fade 200ms; }
+.ui-swipe__row[data-state="deleted"] .ui-swipe__content { transform: translateX(-105%); }
+.ui-swipe__row[data-state="deleted"] .ui-swipe__actions { visibility: hidden; }
+.ui-swipe__undo-button { min-height: 36px; padding: 0 var(--ui-space-3); border: 0; border-radius: var(--ui-radius-pill); background: none; color: var(--ui-color-accent); font: var(--ui-weight-bold) var(--ui-text-sm) var(--ui-font); cursor: pointer; }
+.ui-swipe__undo-button:hover { background: var(--ui-color-accent-soft); }
+.ui-swipe__undo::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--ui-color-accent); transform-origin: left; }
+.ui-swipe__row[data-state="deleted"][data-counting] .ui-swipe__undo::after { animation: ui-swipe-count var(--ui-swipe-timeout, 5000ms) linear forwards; }
+@keyframes ui-swipe-count { to { transform: scaleX(0); } }
+@keyframes ui-swipe-fade { from { opacity: 0; } }
+
+/* Card deck: drag the top card right to like it or left to pass; the round buttons do the same. */
+.ui-swipe-deck { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--ui-space-3); width: 100%; font-family: var(--ui-font); color: var(--ui-color-text); }
+.ui-swipe-deck__stack { position: relative; width: min(100%, 200px); aspect-ratio: 5 / 4; margin: 0 auto var(--ui-space-4); padding: 0; list-style: none; }
+.ui-swipe-deck__card {
+  --_i: 0; --_x: 0px; --_r: 0deg; --_like: 0; --_pass: 0;
+  position: absolute; inset: 0; z-index: calc(10 - var(--_i)); display: grid; grid-template-rows: 1fr auto; overflow: hidden; border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-lg);
+  background: var(--ui-color-surface); box-shadow: var(--ui-shadow);
+  transform: translate(var(--_x), calc(var(--_i) * 9px)) rotate(var(--_r)) scale(calc(1 - var(--_i) * .06)); opacity: calc(1 - var(--_i) * .3);
+  transition: transform 360ms cubic-bezier(.2, .8, .2, 1), opacity 300ms; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.ui-swipe-deck__card[data-top] { cursor: grab; }
+.ui-swipe-deck__card[data-dragging] { transition: none; cursor: grabbing; }
+.ui-swipe-deck__card[data-rest] { opacity: 0; pointer-events: none; }
+.ui-swipe-deck__art { background: var(--art, var(--ui-gradient-brand)); }
+.ui-swipe-deck__caption { display: grid; padding: var(--ui-space-2) var(--ui-space-3); font-size: var(--ui-text-sm); line-height: 1.3; }
+.ui-swipe-deck__caption small { color: var(--ui-color-text-muted); font-size: var(--ui-text-xs); }
+.ui-swipe-deck__stamp { position: absolute; top: var(--ui-space-3); padding: 2px var(--ui-space-2); border: 2px solid currentColor; border-radius: var(--ui-radius-sm); background: var(--ui-color-surface); font-size: var(--ui-text-xs); font-weight: var(--ui-weight-bold); letter-spacing: .08em; text-transform: uppercase; }
+.ui-swipe-deck__stamp--like { left: var(--ui-space-3); color: var(--ui-color-success); opacity: var(--_like); transform: rotate(-12deg); }
+.ui-swipe-deck__stamp--pass { right: var(--ui-space-3); color: var(--ui-color-danger); opacity: var(--_pass); transform: rotate(12deg); }
+.ui-swipe-deck__button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--ui-color-border); border-radius: 50%; background: var(--ui-color-surface); color: var(--ui-color-danger); cursor: pointer; transition: transform 150ms; }
+.ui-swipe-deck__button--like { color: var(--ui-color-success); }
+.ui-swipe-deck__button:hover { transform: scale(1.08); }
+.ui-swipe-deck__button:active { transform: scale(.94); }
+.ui-swipe-deck__button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.ui-swipe-deck__button--like svg { fill: currentColor; stroke: none; }
+
+/* Reduced motion: rows and cards change place without sliding, the hint shows as a label only, nothing pops or spins. */
+@media (prefers-reduced-motion: reduce) {
+  .ui-swipe__row, .ui-swipe__content, .ui-swipe__actions--snooze, .ui-swipe__pin, .ui-swipe-deck__card, .ui-swipe-deck__button, .ui-swipe__row[data-style="liquid"] .ui-swipe__actions::before { transition: none; }
+  .ui-swipe__row[data-hinting] .ui-swipe__content, .ui-swipe__row[data-style="liquid"][data-state="leaving"] .ui-swipe__action, .ui-swipe__row[data-state="deleted"] .ui-swipe__undo { animation: none; }
+  .ui-swipe__row[data-state="deleted"][data-counting] .ui-swipe__undo::after { animation: none; transform: scaleX(0); }
+  .ui-swipe__clock-hand, .ui-swipe__clock-hand--hour { transform: none; }
+  .ui-swipe__action svg { transform: none; }
+}
+@media (forced-colors: active) { .ui-swipe__action, .ui-swipe__actions--snooze { border: 1px solid CanvasText; } .ui-swipe__actions--snooze .ui-swipe__action[data-active] { outline: 2px solid Highlight; outline-offset: -2px; } }
