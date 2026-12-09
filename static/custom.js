@@ -38,7 +38,8 @@
     html.setAttribute('data-palette', palette);
     theme ? html.setAttribute('data-theme', theme) : html.removeAttribute('data-theme');
     isDark ? html.setAttribute('data-mode', ownMode || 'dark') : html.removeAttribute('data-mode');
-    if (doc.body) glassGl(doc, theme);
+    // No glass shader in frames: each would be its own WebGL context, and a page of thumbnails would start dozens
+    // (WebKit keeps 16 and mobile Safari runs out of memory). Frames keep the CSS glass; the page itself draws the shader.
   };
   const styleFrames = () => document.querySelectorAll('iframe').forEach(styleFrame);
 
@@ -91,20 +92,25 @@
 
   const ready = (fn) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn());
   ready(() => {
+    // Phone menu: a tap outside the drawer, a link in it or Escape closes it (the engine only toggles it from its button).
+    const closeNav = () => {
+      if (!document.body.classList.contains('nav-open')) return;
+      document.body.classList.remove('nav-open');
+      document.querySelector('.menu-toggle')?.setAttribute('aria-expanded', 'false');
+    };
+    document.addEventListener('click', (e) => { if (!e.target.closest('.sidebar, .menu-toggle') || e.target.closest('.sidebar a')) closeNav(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNav(); });
     document.querySelectorAll('iframe').forEach((f) => f.addEventListener('load', () => styleFrame(f)));
     styleFrames();
-    // Card thumbnails are live demos: each one loads when its card comes near the viewport and unloads when it
-    // leaves. Keeping every thumbnail alive (88 on the home page) runs mobile Safari out of memory, and it then
-    // reloads the page mid-scroll.
+    // Card thumbnails are live demos: each one loads when its card comes near the viewport, not all at once, and
+    // stays loaded. Unloading them off screen made WebKit's memory climb on every scroll pass (a new document each
+    // time a card came back) until mobile Safari reloaded the page.
     const thumbs = document.querySelectorAll('iframe[data-src]');
-    const show = (f, on) => {
-      const src = on ? f.dataset.src : 'about:blank';
-      if (f.getAttribute('src') !== src && (on || f.hasAttribute('src'))) f.src = src;
-    };
+    const start = (f) => { f.src = f.dataset.src; f.removeAttribute('data-src'); };
     if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => entries.forEach((e) => show(e.target, e.isIntersecting)), { rootMargin: '300px' });
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); start(e.target); } }), { rootMargin: '300px' });
       thumbs.forEach((f) => io.observe(f));
-    } else thumbs.forEach((f) => show(f, true));
+    } else thumbs.forEach(start);
 
     const pal = (id) => data.palettes.find((p) => p.id === (id || data.defaultPalette));
     const dot = (colors) => `<span class="look-dot" aria-hidden="true" style="background:linear-gradient(135deg, ${colors.join(', ')})"></span>`;
