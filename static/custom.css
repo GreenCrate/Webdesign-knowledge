@@ -134,6 +134,8 @@
 .look-apply__reset:hover { color: var(--ink); border-color: var(--line-strong); }
 .look-apply__note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 820px) { .look-switch__name { display: none; } .look-switch__btn { padding: 0 6px 0 8px; } }
+/* Phones: the menu drawer opens below the top bar, so the menu button stays in reach to close it. */
+@media (max-width: 820px) { .sidebar { top: 60px; } }
 
 /* Glass themes on the site (Liquid, Real and Prism glass): the theme's scene is a fixed layer behind the page, panels
    are frosted. The site uses blur only, never the SVG refraction, which is too costly for this many panels.
