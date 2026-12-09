@@ -14,8 +14,8 @@
     'prism-glass': { scene: '--ui-prism-caustics', frost: '--ui-prism-blur', refract: '--ui-prism-refract', lensFilter: '--ui-prism-lens', panel: 2, layer: 0.3, drift: true, grain: true },
   };
   // Surfaces that keep CSS blur: content scrolls under them (the site's top bar) or they float over other content
-  // (modals), and the canvas only knows the background.
-  const KEEP = '.topbar, .ui-modal__panel, [data-ui-glass-keep]';
+  // (modals, the site's sidebar, a drawer on phones), and the canvas only knows the background.
+  const KEEP = '.topbar, .sidebar, .ui-modal__panel, [data-ui-glass-keep]';
   const PANELS = '.ui-card, .ui-alert';
   const CONTROLS = '.ui-button, .ui-field__input, .ui-input';
   const MAX = 48;

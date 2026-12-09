@@ -149,6 +149,8 @@
 :root[data-ui-site-theme="prism-glass"] :is(.card, .stack-item, .side-block, .table-wrap, .playground, .example, .callout, .empty-state) { background-color: color-mix(in srgb, var(--ui-palette-surface) 62%, transparent); }
 :root[data-ui-site-theme$="-glass"] :is(.sidebar, .topbar) { background: var(--ui-glass-panel); -webkit-backdrop-filter: var(--ui-glass-blur); backdrop-filter: var(--ui-glass-blur); }
 :root[data-ui-site-theme$="-glass"] .sidebar { border-right-color: var(--ui-color-border); box-shadow: inset -1px 0 0 color-mix(in srgb, var(--ui-palette-surface) 35%, transparent); }
+/* On phones the sidebar is a drawer over the page: tint it nearly solid so the page under it cannot show through. */
+:root[data-ui-site-theme$="-glass"] body.nav-open .sidebar { background: color-mix(in srgb, var(--ui-palette-surface) 88%, transparent); }
 /* Only the bars blur. Panels in the page are tinted, not blurred: each blurred panel is redrawn on every frame while the
    page scrolls (Chrome dropped to ~40 fps with them), and the soft scene behind them looks the same either way. */
 :root[data-ui-site-theme$="-glass"] :is(.card, .stack-item, .side-block, .table-wrap, .playground, .example, .callout, .nav-filter, .look-switch__btn, .theme-switch, .menu-toggle, .empty-state, .look-apply__reset) {
