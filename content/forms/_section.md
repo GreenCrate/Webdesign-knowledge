@@ -1,6 +1,6 @@
 ---
 title: Forms & inputs
-description: Controls for entering data: the labelled text field and eight richer input patterns built on it.
+description: Controls for entering data: the labelled text field, eight richer input patterns built on it, and an animated toggle switch.
 icon: input
 order: 5
 ---

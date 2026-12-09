@@ -1,0 +1,2 @@
+/* Preview only: raised cards like the reference. */
+.ui-demo-tile:has(.ui-switch) { background: var(--ui-color-surface); box-shadow: var(--ui-shadow); --ui-demo-h: 130px; }
