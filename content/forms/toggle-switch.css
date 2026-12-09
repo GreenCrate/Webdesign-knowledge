@@ -9,11 +9,13 @@
 .ui-switch__track {
   position: relative; flex: none; width: 56px; height: 32px; border-radius: var(--ui-radius-pill);
   background: var(--ui-color-sunken);
-  box-shadow: inset 0 2px 4px color-mix(in srgb, var(--ui-color-shadow) 14%, transparent), inset 0 0 0 1px var(--ui-color-border);
+  /* Soft raised bezel around a slightly sunken track. */
+  --_bezel: 0 0 0 4px var(--ui-color-surface), 0 3px 8px 3px color-mix(in srgb, var(--ui-color-shadow) 12%, transparent);
+  box-shadow: inset 0 2px 4px color-mix(in srgb, var(--ui-color-shadow) 14%, transparent), var(--_bezel);
   transition: background-color var(--ui-switch-duration) var(--ui-ease);
 }
 .ui-switch__track::after {
-  content: ""; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%;
+  content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%;
   background: var(--ui-color-surface);
   box-shadow: 0 2px 6px color-mix(in srgb, var(--ui-color-shadow) 22%, transparent), 0 0 0 .5px color-mix(in srgb, var(--ui-color-shadow) 8%, transparent);
   transition: transform var(--ui-switch-duration) var(--ui-switch-ease);
@@ -21,7 +23,7 @@
 .ui-switch__input:checked + .ui-switch__track { background: var(--ui-color-accent); }
 .ui-switch__input:checked + .ui-switch__track::after { transform: translateX(24px); }
 .ui-switch__input:checked:dir(rtl) + .ui-switch__track::after { transform: translateX(-24px); }
-.ui-switch__input:focus-visible + .ui-switch__track { box-shadow: var(--ui-focus-ring); }
+.ui-switch__input:focus-visible + .ui-switch__track { box-shadow: var(--_bezel), 0 0 0 7px color-mix(in srgb, var(--ui-palette-electric) 45%, transparent); }
 .ui-switch__input:disabled + .ui-switch__track { opacity: .5; cursor: not-allowed; }
 
 /* Animation variants. Spring and bounce overshoot, so they need a little more time. */
