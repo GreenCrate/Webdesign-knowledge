@@ -18,7 +18,7 @@ Load `glass-shader.js` at the end of `<body>` on a page using [[liquid-glass]], 
 
 CSS glass redraws every `backdrop-filter` surface whenever anything behind it moves, and Real and Prism glass add SVG displacement filters with three or seven passes per surface. The shader draws the background and all the glass in one full-screen pass, so the cost no longer grows with the number of surfaces. It reads the scene and filter values from the theme's CSS, and takes over every element the theme gives a `backdrop-filter`: tint, border and text stay in the page.
 
-The canvas only knows the theme's background, so surfaces that page content passes under keep their CSS blur: `.topbar`, `.ui-modal__panel` and anything with `data-ui-glass-keep`.
+The canvas only knows the theme's background, so surfaces that page content passes under keep their CSS blur: `.topbar`, `.sidebar`, `.ui-modal__panel` and anything with `data-ui-glass-keep`.
 
 ## Accessibility {#accessibility}
 
