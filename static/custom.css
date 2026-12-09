@@ -40,6 +40,8 @@
 .stack-item { position: relative; overflow: hidden; }
 .stack-item .live-thumb iframe { width: 300%; height: 300%; transform: scale(.3333); }
 .card-preview .live-thumb { border-radius: inherit; }
+/* Touch screens show the card's own backdrop instead of a live thumbnail (static/custom.js does not load them). */
+@media (pointer: coarse) { .live-thumb { display: none; } }
 
 /* Status ------------------------------------------------------------------ */
 .status { display: inline-flex; align-items: center; gap: 5px; font-size: .78rem; font-weight: 600; padding: 1px 9px; border-radius: 999px; background: var(--sunken); color: var(--ink-2); }

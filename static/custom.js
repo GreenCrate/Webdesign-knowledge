@@ -15,8 +15,11 @@
   const dark = () => root.dataset.theme === 'dark' || (root.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
   const css = (id) => new URL(`data/components/${id}.css`, base).href;
   // Glass themes draw through the glass shader (content/themes/glass-shader.js) where it runs: load it once per page.
+  // Touch screens (phones, tablets) get a lighter site: no glass shader and no live card thumbnails, which together
+  // ran mobile Safari out of memory and made it reload the page while scrolling (see static/custom.css).
+  const lite = matchMedia('(pointer: coarse)').matches;
   const glassGl = (doc, theme) => {
-    if (!/-glass$/.test(theme || '') || doc.querySelector('script[data-ui-glass-gl]')) return;
+    if (lite || !/-glass$/.test(theme || '') || doc.querySelector('script[data-ui-glass-gl]')) return;
     const s = doc.createElement('script'); s.src = new URL('data/components/glass-shader.js', base).href; s.setAttribute('data-ui-glass-gl', ''); doc.body.append(s);
   };
 
@@ -105,7 +108,7 @@
     // Card thumbnails are live demos: each one loads when its card comes near the viewport, not all at once, and
     // stays loaded. Unloading them off screen made WebKit's memory climb on every scroll pass (a new document each
     // time a card came back) until mobile Safari reloaded the page.
-    const thumbs = document.querySelectorAll('iframe[data-src]');
+    const thumbs = lite ? [] : document.querySelectorAll('iframe[data-src]');
     const start = (f) => { f.src = f.dataset.src; f.removeAttribute('data-src'); };
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); start(e.target); } }), { rootMargin: '300px' });
