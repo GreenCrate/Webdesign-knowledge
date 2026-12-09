@@ -129,3 +129,6 @@
   [data-theme="prism-glass"]::before { animation: none; }
   [data-theme="prism-glass"] .ui-button:active { transform: none; }
 }
+
+/* With the glass shader (glass-shader.js) running, its canvas draws the scene and the glass: the CSS layers step aside. */
+[data-theme="prism-glass"][data-ui-glass-gl]::before, [data-theme="prism-glass"][data-ui-glass-gl]::after { content: none; }
