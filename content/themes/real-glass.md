@@ -5,7 +5,7 @@ status: beta
 summary: Clear glass that refracts: an SVG displacement filter bends the background at the edges with a slight colour fringe, under a bright rim; frosted glass where refraction is not supported.
 tags: [glass, refraction, svg-filter, translucent, lens]
 related: [liquid-glass, glass-sky, reef-glass]
-requires: [button, text-field, alert, cards]
+requires: [button, text-field, alert, cards, glass-shader]
 specs:
   Layer: Theme (style only; colours come from the palette)
   Tokens changed: surfaces, borders, text, radius, shadows, focus ring, background

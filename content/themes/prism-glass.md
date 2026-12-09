@@ -5,7 +5,7 @@ status: beta
 summary: Thick optical glass over drifting caustic light and film grain: panels bend the backdrop and split it into a seven-band rainbow fringe, with curved bright rims, and every button and field is its own small lens.
 tags: [glass, prism, refraction, dispersion, caustics, grain, lens, svg-filter]
 related: [real-glass, liquid-glass, glass-sky]
-requires: [button, text-field, alert, cards]
+requires: [button, text-field, alert, cards, glass-shader]
 specs:
   Layer: Theme (style only; colours come from the palette, rim colours are a fixed spectrum)
   Tokens changed: surfaces, borders, text, radius, shadows, focus ring, background

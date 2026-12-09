@@ -14,6 +14,11 @@
   if (state.palette === data.defaultPalette) state.palette = '';
   const dark = () => root.dataset.theme === 'dark' || (root.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
   const css = (id) => new URL(`data/components/${id}.css`, base).href;
+  // Glass themes draw through the glass shader (content/themes/glass-shader.js) where it runs: load it once per page.
+  const glassGl = (doc, theme) => {
+    if (!/-glass$/.test(theme || '') || doc.querySelector('script[data-ui-glass-gl]')) return;
+    const s = doc.createElement('script'); s.src = new URL('data/components/glass-shader.js', base).href; s.setAttribute('data-ui-glass-gl', ''); doc.body.append(s);
+  };
 
   // Component previews are same-origin frames: they get the palette, the mode and (unless they show a theme of their own) the theme.
   const styleFrame = (f) => {
@@ -33,6 +38,7 @@
     html.setAttribute('data-palette', palette);
     theme ? html.setAttribute('data-theme', theme) : html.removeAttribute('data-theme');
     isDark ? html.setAttribute('data-mode', ownMode || 'dark') : html.removeAttribute('data-mode');
+    if (doc.body) glassGl(doc, theme);
   };
   const styleFrames = () => document.querySelectorAll('iframe').forEach(styleFrame);
 
@@ -60,6 +66,7 @@
     state.theme ? root.setAttribute('data-ui-site-theme', state.theme) : root.removeAttribute('data-ui-site-theme');
     state.palette ? root.setAttribute('data-ui-site-palette', state.palette) : root.removeAttribute('data-ui-site-palette');
     styleFrames();
+    if (document.body) glassGl(document, state.theme);
     document.dispatchEvent(new CustomEvent('ui-look:change'));
   };
   const set = (kind, id) => {
@@ -86,13 +93,18 @@
   ready(() => {
     document.querySelectorAll('iframe').forEach((f) => f.addEventListener('load', () => styleFrame(f)));
     styleFrames();
-    // Card thumbnails are live demos: each one loads when its card comes near the viewport, not all at once.
+    // Card thumbnails are live demos: each one loads when its card comes near the viewport and unloads when it
+    // leaves. Keeping every thumbnail alive (88 on the home page) runs mobile Safari out of memory, and it then
+    // reloads the page mid-scroll.
     const thumbs = document.querySelectorAll('iframe[data-src]');
-    const start = (f) => { f.src = f.dataset.src; f.removeAttribute('data-src'); };
+    const show = (f, on) => {
+      const src = on ? f.dataset.src : 'about:blank';
+      if (f.getAttribute('src') !== src && (on || f.hasAttribute('src'))) f.src = src;
+    };
     if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); start(e.target); } }), { rootMargin: '300px' });
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => show(e.target, e.isIntersecting)), { rootMargin: '300px' });
       thumbs.forEach((f) => io.observe(f));
-    } else thumbs.forEach(start);
+    } else thumbs.forEach((f) => show(f, true));
 
     const pal = (id) => data.palettes.find((p) => p.id === (id || data.defaultPalette));
     const dot = (colors) => `<span class="look-dot" aria-hidden="true" style="background:linear-gradient(135deg, ${colors.join(', ')})"></span>`;

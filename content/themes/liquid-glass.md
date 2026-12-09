@@ -4,7 +4,8 @@ type: theme
 status: beta
 summary: Frosted, translucent surfaces over a soft colour field from the active palette, with a bright specular top edge, a light inner rim and glossy buttons.
 tags: [glass, frosted, translucent, blur]
-related: [glass-sky, side-navigation, dark]
+related: [glass-sky, side-navigation, dark, glass-shader]
+requires: [button, text-field, alert, cards, glass-shader]
 specs:
   Layer: Theme (style only; colours come from the palette)
   Tokens changed: surfaces, borders, radius, shadows, focus ring
