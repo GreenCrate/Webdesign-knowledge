@@ -86,13 +86,18 @@
   ready(() => {
     document.querySelectorAll('iframe').forEach((f) => f.addEventListener('load', () => styleFrame(f)));
     styleFrames();
-    // Card thumbnails are live demos: each one loads when its card comes near the viewport, not all at once.
+    // Card thumbnails are live demos: each one loads when its card comes near the viewport and unloads when it
+    // leaves. Keeping every thumbnail alive (88 on the home page) runs mobile Safari out of memory, and it then
+    // reloads the page mid-scroll.
     const thumbs = document.querySelectorAll('iframe[data-src]');
-    const start = (f) => { f.src = f.dataset.src; f.removeAttribute('data-src'); };
+    const show = (f, on) => {
+      const src = on ? f.dataset.src : 'about:blank';
+      if (f.getAttribute('src') !== src && (on || f.hasAttribute('src'))) f.src = src;
+    };
     if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); start(e.target); } }), { rootMargin: '300px' });
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => show(e.target, e.isIntersecting)), { rootMargin: '300px' });
       thumbs.forEach((f) => io.observe(f));
-    } else thumbs.forEach(start);
+    } else thumbs.forEach((f) => show(f, true));
 
     const pal = (id) => data.palettes.find((p) => p.id === (id || data.defaultPalette));
     const dot = (colors) => `<span class="look-dot" aria-hidden="true" style="background:linear-gradient(135deg, ${colors.join(', ')})"></span>`;
